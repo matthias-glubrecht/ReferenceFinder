@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Solution xmlns="http://schemas.microsoft.com/sharepoint/"
+          SolutionId="{1E994633-083C-4AE5-B754-C1C0944AA52D}"
+          SharePointProductVersion="16.0">
+  <Assemblies>
+    <Assembly Location="ReferenceFinder.dll" DeploymentTarget="GlobalAssemblyCache" />
+  </Assemblies>
+  <RootFiles>
+    <!-- Wird nach {SharePointRoot}\ISAPI\... bereitgestellt und ist damit unter
+         https://<host>/<website>/_vti_bin/ReferenceFinder/FindReferences.ashx erreichbar. -->
+    <RootFile Location="ISAPI\ReferenceFinder\FindReferences.ashx" />
+    <!-- Anwendungsseite: erreichbar unter
+         https://<host>/<website>/_layouts/15/ReferenceFinder/Default.aspx. Die Website ergibt
+         sich dabei aus der Adresse, genau wie bei sitemanager.aspx. -->
+    <RootFile Location="TEMPLATE\LAYOUTS\ReferenceFinder\Default.aspx" />
+    <RootFile Location="TEMPLATE\LAYOUTS\ReferenceFinder\reference-finder-page.js" />
+    <RootFile Location="TEMPLATE\LAYOUTS\ReferenceFinder\reference-finder-page.css" />
+  </RootFiles>
+  <FeatureManifests>
+    <FeatureManifest Location="ReferenceFinderSiteLink\Feature.xml" />
+  </FeatureManifests>
+</Solution>

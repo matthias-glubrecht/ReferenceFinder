@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Rights schränkt nur die Sichtbarkeit des Verweises ein: Wer nirgends löschen darf, hat für
+       das Werkzeug keine Verwendung. Die Seite selbst prüft nichts zusätzlich - jeder REST-Aufruf
+       läuft weiterhin mit den Rechten des Aufrufers. -->
+  <CustomAction Id="ReferenceFinder.SiteSettingsLink"
+                GroupId="SiteAdministration"
+                Location="Microsoft.SharePoint.SiteSettings"
+                Rights="DeleteListItems"
+                Sequence="1000"
+                Title="Verweise und Referenzen"
+                Description="Zeigt an, welche Seiten eine Datei verwenden, und löscht nicht mehr benötigte Dateien sicher.">
+    <UrlAction Url="~site/_layouts/15/ReferenceFinder/Default.aspx" />
+  </CustomAction>
+</Elements>

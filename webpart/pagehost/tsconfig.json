@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "jsx": "react",
+    "lib": [ "dom", "es5", "es2015.promise", "es2015.collection", "es2015.iterable" ],
+    "types": [],
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "experimentalDecorators": true,
+    "sourceMap": false,
+    "declaration": false,
+    "noEmitOnError": true,
+    "rootDir": "..",
+    "outDir": "../temp/pagehost-lib"
+  },
+  "files": [
+    "index.tsx",
+    "globals.d.ts",
+    "../src/webparts/referenceFinder/loc/mystrings.d.ts"
+  ]
+}

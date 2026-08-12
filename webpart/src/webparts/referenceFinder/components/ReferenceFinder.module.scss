@@ -1,0 +1,37 @@
+@import '~@microsoft/sp-office-ui-fabric-core/dist/sass/SPFabricCore.scss';
+
+.referenceFinder {
+  // Klassische Seiten setzen box-sizing nicht global, moderne schon. Fabric rechnet mit
+  // border-box: die Navigationseinträge bekommen ihre Einrückung als padding-left bei
+  // width 100 Prozent. Ohne diese Regel wird jeder Eintrag breiter als die Spalte, der Baum
+  // bekommt eine Bildlaufleiste und die Beschriftungen werden links abgeschnitten.
+  &,
+  * {
+    box-sizing: border-box;
+  }
+
+  .layout {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .tree {
+    flex: 0 0 260px;
+    max-width: 260px;
+    border-right: 1px solid $ms-color-neutralLight;
+    padding-right: 8px;
+  }
+
+  .content {
+    flex: 1 1 auto;
+    padding-left: 12px;
+    min-width: 0;
+  }
+}
+
+// Fabric setzt die Dialogbreite hart auf 288px. Der doppelte Selektor gewinnt unabhängig davon,
+// in welcher Reihenfolge die Stilblöcke geladen werden.
+.deleteDialog.deleteDialog {
+  width: 560px;
+  max-width: calc(100vw - 32px);
+}

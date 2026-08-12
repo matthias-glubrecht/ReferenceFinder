@@ -1,0 +1,18 @@
+.OPTION EXPLICIT
+.Set CabinetNameTemplate=ReferenceFinder.wsp
+.Set DiskDirectoryTemplate=.
+.Set DiskDirectory1=dist
+.Set CompressionType=MSZIP
+.Set Cabinet=on
+.Set Compress=on
+.Set MaxDiskSize=0
+
+; Quelle (von build.ps1 bereitgestellt)            ; Ziel innerhalb des .wsp (CAB)
+build\manifest.xml                                  manifest.xml
+build\ReferenceFinder.dll                           ReferenceFinder.dll
+build\ISAPI\ReferenceFinder\FindReferences.ashx     ISAPI\ReferenceFinder\FindReferences.ashx
+build\TEMPLATE\LAYOUTS\ReferenceFinder\Default.aspx TEMPLATE\LAYOUTS\ReferenceFinder\Default.aspx
+build\TEMPLATE\LAYOUTS\ReferenceFinder\reference-finder-page.js TEMPLATE\LAYOUTS\ReferenceFinder\reference-finder-page.js
+build\TEMPLATE\LAYOUTS\ReferenceFinder\reference-finder-page.css TEMPLATE\LAYOUTS\ReferenceFinder\reference-finder-page.css
+build\FEATURES\ReferenceFinderSiteLink\Feature.xml  ReferenceFinderSiteLink\Feature.xml
+build\FEATURES\ReferenceFinderSiteLink\Elements.xml ReferenceFinderSiteLink\Elements.xml

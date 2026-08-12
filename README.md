@@ -1,0 +1,125 @@
+# ReferenceFinder
+
+Redakteure in SharePoint 2019 und Subscription Edition sehen, **welche Seiten eine Datei
+verwenden**, und löschen sie erst nach ausdrücklicher Warnung.
+
+Damit wird die Lücke neben „Websiteinhalt und -struktur" (`sitemanager.aspx`) geschlossen: Der
+Site Manager zeigt den Baum und kann kopieren, verschieben und löschen, sagt aber nie, wer eine
+Datei verwendet. ReferenceFinder ergänzt genau diese Auskunft und **ersetzt den Site Manager
+nicht** — Kopieren und Verschieben bleiben dort.
+
+Das Projekt besteht aus zwei Teilen mit klarer Aufgabenteilung:
+
+| Teil | Was es macht | Ergebnis |
+|---|---|---|
+| [`service\`](service) | Handler für die **Verweistabelle**, die Anwendungsseite unter `_layouts` und der Verweis in den Websiteeinstellungen | `ReferenceFinder.wsp` |
+| [`webpart\`](webpart) | Oberfläche: Durchsuchen, Verweise prüfen, sicher löschen — als Web Part **und** als Bündel für die Anwendungsseite | `reference-finder.sppkg` |
+
+## Zwei Wege zur selben Oberfläche
+
+Dieselben Komponenten laufen an zwei Orten. Welchen man benutzt, ist Geschmackssache; beide
+können nebeneinander bestehen.
+
+| | Anwendungsseite | Web Part |
+|---|---|---|
+| Adresse | `https://<host>/<website>/_layouts/15/ReferenceFinder/Default.aspx` | eine Seite, auf die jemand das Web Part setzt |
+| Zu finden über | Websiteeinstellungen → Websiteverwaltung → „Verweise und Referenzen" | dort, wo das Web Part platziert wurde |
+| Bereitstellung | kommt mit dem WSP, danach in **jeder** Websitesammlung vorhanden | `.sppkg` in den App-Katalog, App je Website hinzufügen |
+| Websitesammlung | ergibt sich aus der Adresse | ergibt sich aus der Seite |
+
+Der gemeinsame Quelltext liegt unter `webpart/src/webparts/referenceFinder/`. Die einzige
+Unterscheidung ist der HTTP-Zugriff: Das Web Part reicht `SPHttpClient` durch, die
+Anwendungsseite benutzt `fetch` und holt sich den Formulardigest über `/_api/contextinfo`.
+Beide erfüllen dieselbe schmale Schnittstelle `IHttpClient`.
+
+## Warum überhaupt ein Farmdienst?
+
+Die Frage „welche Seiten verweisen auf diese Datei?" beantwortet `SPFile.BackwardLinks` — dieselbe
+Verweistabelle, aus der SharePoint beim Verschieben und Umbenennen die Verweise nachzieht. Dafür
+gibt es **kein Gegenstück in REST oder CSOM**. Nur das Server-Objektmodell kommt an diese Daten,
+und das läuft ausschließlich serverseitig.
+
+Deshalb der Handler im `_vti_bin`-Ordner: Er existiert unter jedem Hostnamen der Webanwendung,
+ein Browseraufruf ist damit immer gleichen Ursprungs — kein CORS, kein Proxy.
+
+Alles Übrige braucht keinen Dienst. Durchsuchen und Löschen laufen im Web Part über normales
+SharePoint-REST. Der Dienst bleibt dadurch **streng nur lesend**: kein Schreibpfad, keine
+Rechteerhöhung, keine zusätzliche Überwachungsfläche.
+
+## Sicherheit
+
+- Gelesen wird über `SPContext.Current.Site`, also **als der aufrufende Benutzer**. Es wird
+  niemals ein `SPSite` mit fremdem Token geöffnet und nichts erhöht.
+- **Die Verweistabelle selbst ist nicht rechtegefiltert.** Der Dienst löst deshalb jede
+  gefundene Zeile erneut als aufrufender Benutzer auf und verwirft, was dieser nicht lesen darf.
+  Die Anzahl steht als `trimmedCount` in der Antwort — der Redakteur erfährt also, dass es
+  weitere Verweise gibt, ohne zu erfahren, welche. Nachgewiesen mit zwei Konten: Wer die
+  verweisende Seite nicht lesen darf, bekommt null Zeilen und `trimmedCount = 1`.
+- Nur `GET`, keine Schreibvorgänge. Anonyme Aufrufe werden abgewiesen.
+- Gelöscht wird ausschließlich in den **Papierkorb** (`recycle()`), nie endgültig.
+
+## Geltungsbereich und Grenzen
+
+**Eine Websitesammlung** — derselbe Bereich, den auch `sitemanager.aspx` hat. Die Dokumentation
+zu `BackwardLinks` sagt es deutlich: *„Pages that link to the current file from another Web site
+or site collection are not included."*
+
+> **Wichtige Einschränkung:** Wird ein Bild von einer Seite in einer **anderen** Websitesammlung
+> verwendet, zeigt dieses Werkzeug keinen Verweis. Der Redakteur kann es also löschen und dabei
+> die fremde Seite beschädigen. Das lässt sich mit der Verweistabelle grundsätzlich nicht
+> auflösen.
+
+Weitere Grenzen:
+
+- Die Verweistabelle wird beim Speichern beziehungsweise Veröffentlichen gefüllt. Inhalte, die
+  nie gespeichert wurden, tauchen nicht auf.
+- Verweise, die erst zur Laufzeit per Skript entstehen, kann die Verweistabelle nicht kennen.
+
+## Was nachweislich erfasst wird
+
+Auf einer echten Farm (SharePoint SE, deutsche Oberfläche) gegen eigens angelegte Testinhalte
+gemessen:
+
+| Fall | Erfasst | Anmerkung |
+|---|---|---|
+| Wikiseite verwendet ein Bild | ja | |
+| Publishing-Seite verwendet ein Bild | ja | Bibliotheksvorlage 850 |
+| **Moderne Seite mit Titelbild** | **ja** | Nach dem Löschen des Bildes erscheint die Seite im Bericht über defekte Verweise |
+| **Listenelement mit Bild im Rich-Text-Feld** | **ja** | Erscheint als `<ID>_.000`, nicht als `DispForm.aspx` |
+| Defekter Verweis | ja | `IsBroken` |
+| Mehrfachverweis (`<img>` und `<a>`) | ja | Zwei Rohzeilen, zusammengefasst mit `OccurrenceCount` |
+
+Der Fall mit dem Listenelement ist der tückischste: Die Verweistabelle führt es als
+Pseudodokument `<ID>_.000`. Ein Filter auf `.aspx` würde es verschlucken — der Redakteur bekäme
+„keine Verweise" gemeldet, obwohl das Bild in Gebrauch ist. Der Dienst behandelt diesen Fall
+ausdrücklich und liefert stattdessen die Adresse des Anzeigeformulars.
+
+## Bereitstellen
+
+Ausführliche Anleitung mit allen Befehlen: [`INSTALL.md`](INSTALL.md).
+
+In zwei Sätzen: Das **WSP** geht über `service\deploy.ps1` in die Farm und bringt Handler,
+Anwendungsseite und Feature mit. Das **`.sppkg`** muss **über die Oberfläche** in den
+App-Katalog — `Import-SPAppPackage` lehnt clientseitige Lösungen ab, und ein Upload über das
+Objektmodell löst die Verarbeitung nicht aus.
+
+## Aufrufen
+
+```
+GET https://<host>/sites/<website>/_vti_bin/ReferenceFinder/FindReferences.ashx?file=/sites/<website>/Bilder/logo.png
+```
+
+Der Endpunkt muss **unter der Websitesammlung** aufgerufen werden, welche die Datei enthält —
+die Websitesammlung ergibt sich aus der aufgerufenen URL. Ein Aufruf über die Wurzel mit einer
+Datei aus `/sites/…` wird mit `400` und einem Hinweis abgewiesen.
+
+Vollständige Beschreibung aller Parameter und Antwortfelder:
+[`service\ReferenceFinder-usage.md`](service/ReferenceFinder-usage.md).
+
+## Weitere Unterlagen
+
+- [`INSTALL.md`](INSTALL.md) — Einbau in eine Farm, Schritt für Schritt
+- [`PLAN.md`](PLAN.md) — Entwurf, Entscheidungen mit Begründung, Arbeitsstand, offene Punkte
+- [`webpart\README.md`](webpart/README.md) — Werkzeugkette und Aufbau des Web Parts
+- [`.github\copilot-instructions.md`](.github/copilot-instructions.md) — verbindliche Vorgaben
+  für die Arbeit an diesem Repository (Sprache, Kodierung, Bauabläufe, Architekturregeln)

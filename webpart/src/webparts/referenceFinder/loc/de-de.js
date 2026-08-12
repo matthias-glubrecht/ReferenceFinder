@@ -1,0 +1,70 @@
+define([], function () {
+  return {
+    PropertyPaneDescription: "Einstellungen für die Anzeige von Inhalten und Verweisen.",
+    BasicGroupName: "Allgemein",
+    PageSizeFieldLabel: "Dateien pro Ordner (Anzeigegrenze)",
+    ShowHiddenLibrariesFieldLabel: "Ausgeblendete Bibliotheken anzeigen",
+
+    TabContent: "Inhalte",
+    TabBrokenLinks: "Defekte Verweise",
+
+    CommandCheckReferences: "Verweise prüfen",
+    CommandDelete: "Löschen",
+    CommandRefresh: "Aktualisieren",
+
+    ColumnName: "Name",
+    ColumnModified: "Geändert",
+    ColumnSize: "Größe",
+    ColumnReferences: "Verweise",
+    ReferenceSingularLabel: "Verweis",
+    ColumnPage: "Seite",
+    ColumnLibrary: "Bibliothek",
+    ColumnWeb: "Website",
+    ColumnBrokenTarget: "Fehlende Referenz",
+
+    NavigationTitle: "Websites und Bibliotheken",
+    LoadingLabel: "Wird geladen …",
+    EmptyFolderLabel: "Dieser Ordner enthält keine Dateien.",
+    NoSelectionLabel: "Wählen Sie links eine Bibliothek oder einen Ordner aus.",
+    NotCheckedLabel: "nicht geprüft",
+
+    ReferencePanelTitle: "Verweise auf diese Datei",
+    ReferencesNoneLabel: "Keine Seite verweist auf diese Datei.",
+    OccurrencesLabel: "Fundstellen",
+    OccurrenceSingularLabel: "Fundstelle",
+    FileNameLabel: "Name der Datei",
+    ColumnKind: "Art",
+    ColumnLocation: "Ort",
+    KindPageLabel: "Seite",
+    KindListItemLabel: "Listenelement",
+    KindFileLabel: "Datei",
+    OpenPageLabel: "Seite öffnen",
+    EditPageLabel: "Seite bearbeiten",
+    EditItemLabel: "Element bearbeiten",
+    UnresolvedRowLabel: "Verweis konnte nicht aufgelöst werden (Eintrag aus der Verweistabelle).",
+
+    DeleteDialogTitle: "Dateien löschen",
+    DeleteDialogIntro: "Die folgenden Dateien werden in den Papierkorb verschoben.",
+    DeleteDialogReferencedWarning: "Achtung: Auf diese Dateien wird noch verwiesen. Beim Löschen entstehen defekte Verweise.",
+    DeleteDialogTrimmedWarning: "Es bestehen weitere Verweise auf Seiten, die Sie nicht einsehen dürfen. Die Anzahl ist unten angegeben.",
+    DeleteDialogConfirmCheckbox: "Ich habe die Verweise geprüft und möchte trotzdem löschen.",
+    DeleteDialogConfirm: "In den Papierkorb verschieben",
+    DeleteDialogCancel: "Abbrechen",
+    DeleteSuccessLabel: "In den Papierkorb verschoben",
+    DeleteFailedLabel: "Löschen fehlgeschlagen",
+    RecycleBinHintLabel: "Gelöschte Dateien liegen im Papierkorb der Website und können dort wiederhergestellt werden.",
+
+    BrokenLinksIntro: "Prüft alle Seiten der gewählten Bibliothek auf Verweise, die ins Leere zeigen.",
+    BrokenLinksScanLabel: "Bibliothek prüfen",
+    BrokenLinksNoneLabel: "Es wurden keine defekten Verweise gefunden.",
+    BrokenLinksSelectedLabel: "Gewählte Bibliothek",
+    BrokenLinksSelectedFolderLabel: "Gewählter Ordner",
+    BrokenLinksNoSelectionLabel: "Bitte im Baum eine Bibliothek oder einen Ordner wählen. Für eine Website als Ganzes lässt sich der Bericht nicht erstellen.",
+    BrokenLinksScannedLabel: "geprüfte Seiten",
+
+    ExpandLabel: "Erweitern",
+    ServiceNotFoundLabel: "Der ReferenceFinder-Dienst wurde nicht gefunden (404). Ist die Farmlösung ReferenceFinder.wsp bereitgestellt?",
+    AccessDeniedLabel: "Dafür fehlen Ihnen die nötigen Berechtigungen.",
+    ErrorGenericLabel: "Es ist ein Fehler aufgetreten."
+  };
+});

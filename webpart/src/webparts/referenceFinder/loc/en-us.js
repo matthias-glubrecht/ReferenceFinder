@@ -1,0 +1,70 @@
+define([], function() {
+  return {
+    "PropertyPaneDescription": "Settings for the content and reference view.",
+    "BasicGroupName": "General",
+    "PageSizeFieldLabel": "Files per folder (display limit)",
+    "ShowHiddenLibrariesFieldLabel": "Show hidden libraries",
+
+    "TabContent": "Content",
+    "TabBrokenLinks": "Broken links",
+
+    "CommandCheckReferences": "Check references",
+    "CommandDelete": "Delete",
+    "CommandRefresh": "Refresh",
+
+    "ColumnName": "Name",
+    "ColumnModified": "Modified",
+    "ColumnSize": "Size",
+    "ColumnReferences": "References",
+    "ReferenceSingularLabel": "reference",
+    "ColumnPage": "Page",
+    "ColumnLibrary": "Library",
+    "ColumnWeb": "Site",
+    "ColumnBrokenTarget": "Missing reference",
+
+    "NavigationTitle": "Sites and libraries",
+    "LoadingLabel": "Loading ...",
+    "EmptyFolderLabel": "This folder contains no files.",
+    "NoSelectionLabel": "Select a library or folder on the left.",
+    "NotCheckedLabel": "not checked",
+
+    "ReferencePanelTitle": "References to this file",
+    "ReferencesNoneLabel": "No page references this file.",
+    "OccurrencesLabel": "occurrences",
+    "OccurrenceSingularLabel": "occurrence",
+    "FileNameLabel": "File name",
+    "ColumnKind": "Type",
+    "ColumnLocation": "Location",
+    "KindPageLabel": "Page",
+    "KindListItemLabel": "List item",
+    "KindFileLabel": "File",
+    "OpenPageLabel": "Open page",
+    "EditPageLabel": "Edit page",
+    "EditItemLabel": "Edit item",
+    "UnresolvedRowLabel": "Reference could not be resolved (raw link-table entry).",
+
+    "DeleteDialogTitle": "Delete files",
+    "DeleteDialogIntro": "The following files will be moved to the recycle bin.",
+    "DeleteDialogReferencedWarning": "Warning: these files are still referenced. Deleting them will create broken links.",
+    "DeleteDialogTrimmedWarning": "There are further references on pages you are not allowed to see. The count is shown below.",
+    "DeleteDialogConfirmCheckbox": "I have reviewed the references and want to delete anyway.",
+    "DeleteDialogConfirm": "Move to recycle bin",
+    "DeleteDialogCancel": "Cancel",
+    "DeleteSuccessLabel": "Moved to the recycle bin",
+    "DeleteFailedLabel": "Delete failed",
+    "RecycleBinHintLabel": "Deleted files are in the site recycle bin and can be restored from there.",
+
+    "BrokenLinksIntro": "Checks every page in the selected library for links that point nowhere.",
+    "BrokenLinksScanLabel": "Scan library",
+    "BrokenLinksNoneLabel": "No broken links were found.",
+    "BrokenLinksSelectedLabel": "Selected library",
+    "BrokenLinksSelectedFolderLabel": "Selected folder",
+    "BrokenLinksNoSelectionLabel": "Pick a library or a folder in the tree. The report cannot be built for a whole site.",
+    "BrokenLinksScannedLabel": "pages checked",
+
+    "ExpandLabel": "Expand",
+    "ServiceNotFoundLabel": "The ReferenceFinder service was not found (404). Is the farm solution ReferenceFinder.wsp deployed?",
+    "AccessDeniedLabel": "You do not have sufficient permissions for this.",
+    "ErrorGenericLabel": "An error occurred."
+  }
+});

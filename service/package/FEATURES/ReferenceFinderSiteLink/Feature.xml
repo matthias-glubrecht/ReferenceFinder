@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Geltungsbereich Webanwendung: einmal aktivieren, der Verweis erscheint in den
+     Websiteeinstellungen jeder Website jeder Websitesammlung darin.
+     ActivateOnDefault FALSE, damit nicht auch die Zentraladministration den Verweis bekommt. -->
+<Feature xmlns="http://schemas.microsoft.com/sharepoint/"
+         Id="26050847-6E06-451E-BFBC-423B28DA9353"
+         Title="Verweise und Referenzen: Verweis in den Websiteeinstellungen"
+         Description="Ergänzt die Websiteeinstellungen unter „Websiteverwaltung“ um einen Verweis auf die Seite „Verweise und Referenzen“."
+         Scope="WebApplication"
+         ActivateOnDefault="FALSE"
+         Version="1.0.0.0">
+  <ElementManifests>
+    <ElementManifest Location="Elements.xml" />
+  </ElementManifests>
+</Feature>
