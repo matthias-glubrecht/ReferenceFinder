@@ -3,7 +3,10 @@
 <%@ Register TagPrefix="SharePoint" Namespace="Microsoft.SharePoint.WebControls" Assembly="Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" %>
 
 <asp:Content ContentPlaceHolderID="PlaceHolderAdditionalPageHead" runat="server">
-    <link rel="stylesheet" type="text/css" href="/_layouts/15/ReferenceFinder/reference-finder-page.css" />
+    <%-- Bewusst relativ zur Seite und nicht serverrelativ: "/_layouts/15/..." landet an der Wurzel
+         der Webanwendung. Dort muss es keine Websitesammlung geben, und wer hier arbeitet, hat auf
+         die Wurzel womöglich keinen Zugriff. Relativ bleibt alles in derselben Websitesammlung. --%>
+    <link rel="stylesheet" type="text/css" href="reference-finder-page.css" />
     <style type="text/css">
         /* Der Trennpfeil ist ein 16 Pixel hohes Inline-Element und säße sonst auf der
            Schriftlinie, also zu hoch für die größere Schrift der Titelzeile. */
@@ -41,5 +44,5 @@
             ReferenceFinder.wsp vollständig bereitgestellt ist.
         </div>
     </div>
-    <script type="text/javascript" src="/_layouts/15/ReferenceFinder/reference-finder-page.js"></script>
+    <script type="text/javascript" src="reference-finder-page.js"></script>
 </asp:Content>
