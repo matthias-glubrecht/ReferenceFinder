@@ -385,6 +385,39 @@ der unteren 32 Bit. Das Ergebnis wird je Website einmal geholt und gemerkt. Läs
 ermitteln, bleibt der Befehl sichtbar — dann endet ein Klick mit der Berechtigungsmeldung, was
 verständlicher ist als ein Knopf, der ohne Begründung fehlt.
 
+## Serverrelative Ressourcenverweise der Anwendungsseite (18.08.2026, Dienst 1.0.1.0)
+
+Die Anwendungsseite band ihr Bündel und ihr Stylesheet **serverrelativ** ein:
+
+```html
+<link rel="stylesheet" href="/_layouts/15/ReferenceFinder/reference-finder-page.css" />
+<script src="/_layouts/15/ReferenceFinder/reference-finder-page.js"></script>
+```
+
+Eine mit `/` beginnende Adresse zeigt auf die **Wurzel der Webanwendung**, nicht auf die
+Websitesammlung, in der die Seite steht. Drei Lagen, in denen das schiefgehen kann:
+
+1. **Es gibt keine Websitesammlung an der Wurzel.** `https://host/sites/x` kann existieren,
+   während `https://host/` ins Leere zeigt. Dann fehlt der Anfrage der Websitekontext.
+2. **Die Wurzelwebsitesammlung ist gesperrt oder abweichend berechtigt.** Wer `/sites/x`
+   administriert, hat auf `/` unter Umständen keinerlei Rechte.
+3. **Hostbenannte Websitesammlungen.** Je nach Zugriffszuordnung könnte die Ressource auf einem
+   anderen Hostnamen landen als die Seite selbst.
+
+**Nicht nachgewiesen.** Ob SharePoint statische Dateien unterhalb von `_layouts` tatsächlich
+gegen die Rechte an der Wurzelwebsitesammlung prüft, würde eine eigens gebaute Webanwendung ohne
+Wurzelwebsitesammlung erfordern. Die Korrektur erfolgte, weil die Kopplung **unnötig** ist —
+nicht, weil der Schaden gemessen wäre.
+
+**Behoben** durch seitenrelative Verweise (`href="reference-finder-page.css"`,
+`src="reference-finder-page.js"`). Der Browser löst sie gegen die Adresse der Seite auf, also
+gegen `<website>/_layouts/15/ReferenceFinder/`. Belegt ist, dass SharePoint `_layouts`-Ressourcen
+unter einem Websitepfad ausliefert: derselbe Pfad antwortete im Test mit HTTP 200 und 782 KB.
+
+Die Lehre dahinter gilt allgemein: **Eine Seite unter `_layouts` sollte ihre eigenen Ressourcen
+nie serverrelativ adressieren.** Sie weiß nicht, unter welcher Websitesammlung sie gerade
+aufgerufen wird — genau das ist ja ihr Zweck.
+
 ## Web Part: Bereitstellung hängt an einem Schritt in der Oberfläche
 
 Das Paket ist gültig — beim Probeupload meldete der Katalog `IsValidAppPackage=True`,
