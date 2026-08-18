@@ -330,6 +330,61 @@ Bis eine Wikiseite entstand, die auch angezeigt wird:
 3. `AddTemplateFile` aufgerufen → gibt es nicht. Richtig ist
    **`Files.Add(url, [SPTemplateFileType]::WikiPage)`**.
 
+## Ein Benutzer mit Leserecht sah einen leeren Baum (12.08.2026)
+
+Gemeldet als „HTTP 401" in einem roten Balken, Baum ohne jede Bibliothek. Dahinter steckten drei
+verschiedene Dinge, die man auseinanderhalten muss.
+
+### Die Berechtigungsstufe „Lesen" enthält `BrowseDirectories` nicht
+
+Am Server mit dem Token eines Lesers nachgemessen:
+
+```
+Effektive Rechte: ViewListItems, OpenItems, ViewVersions, ViewFormPages, Open, ViewPages,
+                  CreateSSCSite, BrowseUserInfo, UseClientIntegration, UseRemoteAPIs, CreateAlerts
+   BrowseDirectories      False
+
+web.Lists (Bibliotheken)  : OK, 15 Stück
+web.Webs                  : Access is denied (0x80070005)
+Ordner.SubFolders         : OK, 3 Stück
+```
+
+Das Aufzählen von **Unterwebsites** braucht `BrowseDirectories`, und dieses Recht steckt erst ab
+„Mitwirken" in der Stufe. Bibliotheken und Ordner sind davon nicht betroffen.
+
+### Der eigentliche Fehler war die Verkettung, nicht das fehlende Recht
+
+`getLibraries().then(() => getSubWebs())` verwarf bei einem Fehlschlag des zweiten Aufrufs auch
+das **erfolgreiche Ergebnis des ersten**. Deshalb blieb der Baum leer, obwohl alle 15
+Bibliotheken lesbar waren. Die Unterwebsites sind jetzt ein optionaler Zusatz mit `.catch()`;
+scheitert der Aufruf, bleiben die Bibliotheken stehen — ohne Warnbalken, denn das Recht fehlt
+jedem Leser per Definition und ein Dauerhinweis wäre nur Rauschen.
+
+### Verweigerte REST-Aufrufe kommen als `401` mit **leerem** Rumpf
+
+Das ist der Grund, warum überhaupt „HTTP 401" im Balken stand: Die Fehlerauswertung liest
+üblicherweise `error.message.value` aus der Antwort, und dieser Weg lief ins Leere — es blieb der
+reine Statuscode-Rückfall. Zu unterscheiden sind also drei Ebenen:
+
+| Was ankommt | Woher | Was angezeigt wird |
+|---|---|---|
+| JSON mit `error.message.value` | SharePoint-REST bei fachlichen Fehlern | die Meldung des Servers, bereits lokalisiert |
+| `401` oder `403`, Rumpf leer | SharePoint-REST bei verweigertem Zugriff | „Dafür fehlen Ihnen die nötigen Berechtigungen." |
+| `404` | der Dienst fehlt in der Farm | Hinweis auf die nicht bereitgestellte Farmlösung |
+| alles Übrige | — | `HTTP <Code>` als letzter Rückfall |
+
+Der Handler des Dienstes gibt seine Fehler dagegen **auf Englisch** und teilweise mit einem
+`code`-Feld zurück. Das ist bewusst so — ein Serverdienst bleibt sprachneutral —, aber das Web
+Part reicht `error.message` bisher unverändert durch. Sauber wäre, im Handler durchgängig einen
+`code` zu liefern und ihn im Web Part auf einen Ressourcentext abzubilden. Offen.
+
+### Der Löschbefehl wird ohne Löschrecht nicht mehr angeboten
+
+`/_api/web/effectivebasepermissions` liefert `{"High":"…","Low":"…"}`; `DeleteListItems` ist Bit 3
+der unteren 32 Bit. Das Ergebnis wird je Website einmal geholt und gemerkt. Lässt es sich nicht
+ermitteln, bleibt der Befehl sichtbar — dann endet ein Klick mit der Berechtigungsmeldung, was
+verständlicher ist als ein Knopf, der ohne Begründung fehlt.
+
 ## Web Part: Bereitstellung hängt an einem Schritt in der Oberfläche
 
 Das Paket ist gültig — beim Probeupload meldete der Katalog `IsValidAppPackage=True`,
