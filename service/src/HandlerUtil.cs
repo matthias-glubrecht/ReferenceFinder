@@ -22,12 +22,40 @@ namespace ReferenceFinder
             return value.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
         }
 
-        public static void WriteError(HttpContext context, int status, string message)
+        public static Dictionary<string, object> CreateError(string message, string code)
         {
-            WriteError(context, status, message, null);
+            return CreateError(message, code, null);
+        }
+
+        /// <summary>
+        /// Baut das Fehlerobjekt, das HTTP-Fehler und Fehler einzelner Ziele gleichermaßen tragen.
+        /// <paramref name="value"/> nennt den auslösenden Wert, meist die beanstandete Datei-URL:
+        /// Bei bis zu 50 Zielen je Anfrage ist ein Fehler ohne diese Angabe nicht zuzuordnen.
+        /// </summary>
+        public static Dictionary<string, object> CreateError(string message, string code, string value)
+        {
+            var error = new Dictionary<string, object>();
+            error["code"] = code;
+            error["message"] = message;
+
+            if (!string.IsNullOrEmpty(value))
+            {
+                error["value"] = value;
+            }
+
+            return error;
         }
 
         public static void WriteError(HttpContext context, int status, string message, string code)
+        {
+            WriteError(context, status, message, code, null);
+        }
+
+        /// <summary>
+        /// Schreibt einen HTTP-Fehler. Ein Code ist Pflicht, damit kein Fehler entsteht, den der
+        /// Aufrufer nur am englischen Text erkennen könnte.
+        /// </summary>
+        public static void WriteError(HttpContext context, int status, string message, string code, string value)
         {
             context.Response.Clear();
             context.Response.ContentType = "application/json";
@@ -35,11 +63,7 @@ namespace ReferenceFinder
             context.Response.TrySkipIisCustomErrors = true;
 
             var body = new Dictionary<string, object>();
-            body["error"] = message;
-            if (!string.IsNullOrEmpty(code))
-            {
-                body["code"] = code;
-            }
+            body["error"] = CreateError(message, code, value);
 
             var serializer = new JavaScriptSerializer();
             context.Response.Write(serializer.Serialize(body));

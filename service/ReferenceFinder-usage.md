@@ -24,17 +24,59 @@ const endpoint = `${this.context.pageContext.site.absoluteUrl}/_vti_bin/Referenc
 **Nicht** `location.origin` verwenden — das zeigt auf die Stammwebsitesammlung, und der Dienst
 weist die Anfrage dann mit `400` ab.
 
-Nur `GET`. Windows- beziehungsweise Claims-Anmeldung, Anmeldeinformationen mitsenden. Kein
-Anfragedigest nötig, da nichts geschrieben wird.
+Windows- beziehungsweise Claims-Anmeldung, Anmeldeinformationen mitsenden. Kein Anfragedigest
+nötig, da nichts geschrieben wird.
+
+### `GET` oder `POST`
+
+Beide Verfahren nehmen dieselben Werte entgegen, prüfen sie gleich und liefern dieselben
+Fehlercodes. Der Unterschied ist nur, wo die Werte stehen.
+
+| | Werte stehen in | Wofür |
+|---|---|---|
+| `GET` | Abfragezeichenfolge | Einzelabfragen, Handproben in der Adresszeile des Browsers |
+| `POST` | JSON-Rumpf | **Listen von Dateien** — der Regelfall für Programme |
+
+**Für mehrere Dateien ist `POST` Pflicht, nicht Geschmackssache.** Rund 50 serverrelative Pfade
+ergeben etwa 6000 Zeichen. Die IIS-Anfragefilterung lässt standardmäßig 2048 Byte zu und
+beantwortet alles darüber mit **HTTP 404** — der Handler läuft dabei nie an. Wer daraus
+„Dienst nicht bereitgestellt" schließt, sucht den Fehler an der falschen Stelle.
+
+```json
+POST .../FindReferences.ashx
+Content-Type: application/json
+
+{
+  "files": ["/sites/x/Bilder/logo.png", "/sites/x/Bilder/kopf.png"],
+  "direction": "backward",
+  "pagesOnly": true,
+  "rowlimit": 5000
+}
+```
+
+Nur `files` ist Pflicht. Weggelassene Felder behalten ihre Vorgabe. Die Feldnamen entsprechen
+den Parameternamen unten, lediglich `file` heißt im Rumpf `files` und ist ein Feld.
 
 ## Parameter
 
 | Parameter | Pflicht | Beschreibung |
 |---|---|---|
-| `file` | ja | Serverrelative URL (`/sites/x/Bilder/logo.png`) oder absolute URL. **Wiederholbar**, 1 bis 50 pro Anfrage. Muss in der aufgerufenen Websitesammlung liegen. |
+| `file` (`files` im Rumpf) | ja | Serverrelative URL (`/sites/x/Bilder/logo.png`) oder absolute URL. **Wiederholbar**, 1 bis 50 pro Anfrage. Muss in der aufgerufenen Websitesammlung liegen. |
 | `direction` | nein | `backward` (Vorgabe), `forward` oder `both`. |
 | `pagesOnly` | nein | Vorgabe `true`. Beschränkt **Backward**-Treffer auf Seiten und Listenelemente. Gilt nie für Forward Links. |
 | `rowlimit` | nein | Höchstzahl Zeilen je Ziel und Richtung. Vorgabe und Obergrenze `5000`. |
+
+### Warum höchstens 50 Dateien
+
+Die Grenze schützt **Laufzeit und Antwortgröße je Anfrage**, nicht die Länge der URL. Der
+Dienst muss jede gefundene Verweiszeile einzeln als aufrufender Benutzer auflösen, weil die
+Verweistabelle selbst nicht rechtegefiltert ist. Zusammen mit `rowlimit` ergibt das rechnerisch
+bis zu 50 × 5000 × 2 Richtungen Zeilen in einer einzigen Antwort — dafür ist weder die Farm
+noch der Client ausgelegt.
+
+**Größere Mengen also clientseitig in Blöcke zu 50 zerlegen** und nacheinander abfragen. Die
+Antwortblöcke kommen in der Reihenfolge der Anfrage zurück und lassen sich einfach aneinander
+hängen.
 
 ### Zu `pagesOnly`
 
@@ -136,18 +178,52 @@ defekt ist.
 
 ## Fehler
 
-Auf Anfrageebene:
+Auf Anfrageebene — **dasselbe Objekt wie ein Zielfehler:**
 
 ```json
-{ "error": "Beschreibung", "code": "Kennung" }
+{ "error": { "code": "Kennung", "message": "English description", "value": "auslösender Wert" } }
 ```
 
-| Status | Wann |
-|---|---|
-| `400` | `file` fehlt, mehr als 50 Werte, ungültige URL, Datei außerhalb der Websitesammlung |
-| `403` | Anonymer Aufruf |
-| `405` | Anderes Verfahren als `GET` |
-| `500` | Unerwarteter Fehler, Einzelheiten stehen im ULS-Protokoll |
+`value` ist optional und nennt den auslösenden Wert, meist die beanstandete Datei-URL. Bei bis
+zu 50 Zielen je Anfrage ist ein Parameterfehler ohne diese Angabe nicht zuzuordnen.
+
+> **Vertragsbruch gegenüber älteren Fassungen.** Vorher war `error` eine Zeichenkette und `code`
+> stand daneben: `{ "error": "...", "code": "..." }`. Clients, die `error` als Text ausgeben,
+> zeigen jetzt `[object Object]`. Sie müssen angepasst werden.
+
+**Die Meldungstexte sind englisch und dienen der Diagnose.** Ein Client soll den `code`
+auswerten und selbst lokalisieren; der Dienst kennt die Oberflächensprache nicht. Bei einem
+unbekannten Code ist der englische Text der sinnvollste Rückfall.
+
+| Code | Status | Wann |
+|---|---|---|
+| `MethodNotAllowed` | `405` | Anderes Verfahren als `GET` oder `POST` — siehe Hinweis unten |
+| `NoSharePointContext` | `500` | Kein gültiger SharePoint-Kontext — Bereitstellung prüfen |
+| `AnonymousDenied` | `403` | Aufrufer nicht ermittelbar |
+| `MissingFileParameter` | `400` | Kein `file` beziehungsweise leeres `files` |
+| `TooManyFileParameters` | `400` | Mehr als 50 Ziele |
+| `EmptyFileParameter` | `400` | Einzelner Wert ist leer |
+| `InvalidFileParameter` | `400` | Weder absolute HTTP(S)- noch serverrelative URL |
+| `FileOutsideSiteCollection` | `400` | Datei liegt nicht in der aufgerufenen Websitesammlung |
+| `InvalidDirectionParameter` | `400` | Ungültiger `direction`-Wert |
+| `InvalidPagesOnlyParameter` | `400` | Ungültiger `pagesOnly`-Wert |
+| `InvalidRowLimitParameter` | `400` | `rowlimit` ist keine positive Ganzzahl |
+| `EmptyRequestBody` | `400` | `POST` ohne Rumpf |
+| `MalformedRequestBody` | `400` | Rumpf ist kein gültiges JSON-Objekt |
+| `InvalidRequest` | `400` | Sonstiger Anfragefehler; Einzelheiten stehen im ULS-Protokoll |
+| `AccessDenied` | `403` | Zugriff verweigert |
+| `NotFound` | `404` | Web oder Datei nicht gefunden |
+| `UnexpectedError` | `500` | Unerwarteter Fehler, Einzelheiten stehen im ULS-Protokoll |
+
+Je Ziel können bei `200` die Codes `NotFound`, `AccessDenied` und `UnexpectedError` auftreten.
+`UnexpectedError` je Ziel bedeutet: Die Verweise dieser einen Datei ließen sich nicht lesen, die
+übrigen Blöcke der Anfrage sind gültig. Einzelheiten stehen im ULS-Protokoll.
+
+> **`MethodNotAllowed` bekommt ein Client in der Praxis nie zu sehen** (am 18.08.2026 gemessen).
+> `PUT` und `DELETE` weist IIS ab, bevor die `.ashx`-Zuordnung greift — die Antwort ist leer und
+> trägt die IIS-eigene Kopfzeile `Allow: GET,HEAD,OPTIONS,TRACE`. `HEAD` erreicht den Handler
+> zwar, doch eine HEAD-Antwort trägt per Definition keinen Rumpf. Der Zweig bleibt als
+> Sicherheitsnetz für abweichend eingerichtete Handlerzuordnungen bestehen.
 
 ## Beispiel: TypeScript in SPFx
 
@@ -155,15 +231,13 @@ Auf Anfrageebene:
 const endpoint = `${this.context.pageContext.site.absoluteUrl}` +
   '/_vti_bin/ReferenceFinder/FindReferences.ashx';
 
-const params: string[] = [];
-dateien.forEach((url: string) => params.push('file=' + encodeURIComponent(url)));
-params.push('direction=backward');
-params.push('pagesOnly=true');
-
-const antwort = await this.context.spHttpClient.get(
-  `${endpoint}?${params.join('&')}`,
+const antwort = await this.context.spHttpClient.post(
+  endpoint,
   SPHttpClient.configurations.v1,
-  { headers: { Accept: 'application/json' } });
+  {
+    headers: { 'Accept': 'application/json', 'Content-type': 'application/json' },
+    body: JSON.stringify({ files: dateien, direction: 'backward', pagesOnly: true })
+  });
 
 const daten = await antwort.json();
 ```
@@ -173,6 +247,8 @@ Ausnahme aus, noch bevor die Anfrage abgeschickt wird.
 
 ## Beispiel: PowerShell
 
+Einzelne Datei per `GET` — gut für eine schnelle Handprobe:
+
 ```powershell
 $url = 'https://host/sites/dev/_vti_bin/ReferenceFinder/FindReferences.ashx' +
        '?file=' + [uri]::EscapeDataString('/sites/dev/Freigegebene Dokumente/logo.png')
@@ -180,6 +256,20 @@ $url = 'https://host/sites/dev/_vti_bin/ReferenceFinder/FindReferences.ashx' +
 $r = Invoke-WebRequest -Uri $url -Credential $cred -UseBasicParsing -SkipCertificateCheck
 ($r.Content | ConvertFrom-Json).value[0].backward.value |
     Select-Object Kind, Title, OccurrenceCount, Url
+```
+
+Mehrere Dateien per `POST`:
+
+```powershell
+$rumpf = @{
+    files     = @('/sites/dev/Freigegebene Dokumente/logo.png',
+                  '/sites/dev/Freigegebene Dokumente/kopf.png')
+    direction = 'backward'
+    pagesOnly = $true
+} | ConvertTo-Json -Compress
+
+$r = Invoke-WebRequest -Uri $url -Method POST -Body $rumpf -ContentType 'application/json' `
+    -Credential $cred -UseBasicParsing -SkipCertificateCheck
 ```
 
 Bei einer Laborfarm mit selbstsigniertem Zertifikat ist `-SkipCertificateCheck` nötig.

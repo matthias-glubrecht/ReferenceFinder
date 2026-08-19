@@ -30,9 +30,9 @@
     </span>
 </asp:Content>
 
-<%-- Ohne diese leeren Bloecke rendert die Anwendungsseite die Websitenavigation mit. Der
+<%-- Ohne diese leeren Blöcke rendert die Anwendungsseite die Websitenavigation mit. Der
      Eintrag "Links bearbeiten" zeigt dabei die gesamte Symbolgrafik spcommon.png unbeschnitten.
-     Microsofts eigene Layouts-Seiten unterdruecken die Navigation genauso. --%>
+     Microsofts eigene Layouts-Seiten unterdrücken die Navigation genauso. --%>
 <asp:Content ContentPlaceHolderID="PlaceHolderTopNavBar" runat="server" />
 <asp:Content ContentPlaceHolderID="PlaceHolderLeftNavBar" runat="server" />
 <asp:Content ContentPlaceHolderID="PlaceHolderNavSpacer" runat="server" />

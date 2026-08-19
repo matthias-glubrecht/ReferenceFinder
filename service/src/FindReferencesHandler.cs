@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
+using System.Text;
 using System.Web;
 using System.Web.Script.Serialization;
 using Microsoft.SharePoint;
@@ -17,15 +18,28 @@ namespace ReferenceFinder
     /// Gegenstück in REST oder CSOM, deshalb muss das serverseitig laufen.
     /// Die Websitesammlung ergibt sich aus der URL, unter welcher der Handler aufgerufen wird. Er
     /// muss deshalb unter der Websitesammlung aufgerufen werden, welche die Datei enthält.
+    /// GET nimmt die Ziele aus der Abfragezeichenfolge, POST aus einem JSON-Rumpf. Für eine
+    /// vollständige Auswahl reicht die Abfragezeichenfolge nicht: Rund 50 Ziele ergeben etwa 6000
+    /// Zeichen, und die IIS-Anfragefilterung beantwortet das mit 404 - der Handler läuft dabei nie an.
     /// </summary>
     public sealed class FindReferencesHandler : IHttpHandler
     {
+        // Schützt Laufzeit und Antwortgröße je Anfrage: Jede Verweiszeile muss einzeln als
+        // aufrufender Benutzer aufgelöst werden, und rowlimit erlaubt je Ziel UND Richtung 5000
+        // Zeilen. Kein Schutz gegen zu lange URLs - dafür war der Wert immer zu groß.
         private const int MaxTargetsPerRequest = 50;
         private const int MaxRowsPerDirection = 5000;
 
         // Bibliothek „Seiten" im Publishing - die einzige Vorlage, deren Bearbeitungs-URL sich
         // zuverlässig bilden lässt.
         private const int PublishingPagesTemplate = 850;
+
+        private const string MalformedBodyMessage =
+            "The request body must be a JSON object, e.g. " +
+            "{\"files\":[\"/sites/site/library/file.png\"],\"direction\":\"backward\",\"pagesOnly\":true}.";
+
+        private const string InvalidFileMessage =
+            "Parameter 'file' must be an absolute http(s) URL or a server-relative URL starting with '/'.";
 
         public bool IsReusable
         {
@@ -39,9 +53,10 @@ namespace ReferenceFinder
 
             try
             {
-                if (!string.Equals(context.Request.HttpMethod, "GET", StringComparison.OrdinalIgnoreCase))
+                if (!IsPost(context) &&
+                    !string.Equals(context.Request.HttpMethod, "GET", StringComparison.OrdinalIgnoreCase))
                 {
-                    HandlerUtil.WriteError(context, 405, "Only GET is supported.");
+                    HandlerUtil.WriteError(context, 405, "Only GET and POST are supported.", "MethodNotAllowed");
                     return;
                 }
 
@@ -62,53 +77,68 @@ namespace ReferenceFinder
                     return;
                 }
 
-                context.Response.Write(HandleGet(context));
+                context.Response.Write(HandleRequest(context));
+            }
+            catch (RequestException ex)
+            {
+                HandlerUtil.WriteError(context, 400, ex.Message, ex.Code, ex.Value);
             }
             catch (ArgumentException ex)
             {
-                HandlerUtil.WriteError(context, 400, ex.Message);
+                // Nicht bewusst ausgelöst, also kein Vertragsfehler: Der Text könnte Interna nennen
+                // und wandert deshalb nur ins Protokoll.
+                HandlerUtil.LogToUls(ex);
+                HandlerUtil.WriteError(context, 400, "The request could not be processed.", "InvalidRequest");
             }
             catch (UnauthorizedAccessException)
             {
-                HandlerUtil.WriteError(context, 403, "Access denied.");
+                HandlerUtil.WriteError(context, 403, "Access denied.", "AccessDenied");
             }
             catch (System.IO.FileNotFoundException)
             {
-                HandlerUtil.WriteError(context, 404, "The requested web or file was not found.");
+                HandlerUtil.WriteError(context, 404, "The requested web or file was not found.", "NotFound");
             }
             catch (Exception ex)
             {
                 HandlerUtil.LogToUls(ex);
-                HandlerUtil.WriteError(context, 500, "An unexpected error occurred.");
+                HandlerUtil.WriteError(context, 500, "An unexpected error occurred.", "UnexpectedError");
             }
         }
 
-        private static string HandleGet(HttpContext context)
+        private static bool IsPost(HttpContext context)
         {
-            NameValueCollection q = context.Request.QueryString;
+            return string.Equals(context.Request.HttpMethod, "POST", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string HandleRequest(HttpContext context)
+        {
+            NameValueCollection q = IsPost(context) ? ReadJsonBody(context) : context.Request.QueryString;
 
             string[] rawFiles = q.GetValues("file");
             if (rawFiles == null || rawFiles.Length == 0)
             {
-                throw new ArgumentException(
-                    "Parameter 'file' is required (server-relative or absolute URL). " +
-                    "It may be repeated to check several files in one call.");
+                throw new RequestException(
+                    "MissingFileParameter",
+                    "Parameter 'file' is required (server-relative or absolute URL). It may be repeated " +
+                    "to check several files in one call. With POST, send a JSON object with a 'files' array.");
             }
 
             if (rawFiles.Length > MaxTargetsPerRequest)
             {
-                throw new ArgumentException(string.Format(
-                    CultureInfo.InvariantCulture,
-                    "Too many 'file' parameters ({0}). At most {1} are allowed per request.",
-                    rawFiles.Length,
-                    MaxTargetsPerRequest));
+                throw new RequestException(
+                    "TooManyFileParameters",
+                    string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Too many files ({0}). At most {1} are allowed per request.",
+                        rawFiles.Length,
+                        MaxTargetsPerRequest));
             }
 
             bool wantBackward;
             bool wantForward;
             ParseDirection(q["direction"], out wantBackward, out wantForward);
 
-            bool pagesOnly = ParseBool(q["pagesOnly"], "pagesOnly", true);
+            bool pagesOnly = ParseBool(q["pagesOnly"], "pagesOnly", "InvalidPagesOnlyParameter", true);
             int rowLimit = ParseRowLimit(q["rowlimit"]);
 
             // Gehört dem Anfragekontext und ist bereits als aufrufender Benutzer geöffnet -
@@ -161,6 +191,81 @@ namespace ReferenceFinder
             }
         }
 
+        /// <summary>
+        /// Übersetzt den JSON-Rumpf eines POST in dieselbe Form, welche die Abfragezeichenfolge
+        /// liefert. Dadurch gelten für GET und POST unverändert dieselbe Prüfung, dieselben Codes
+        /// und dieselben Meldungen.
+        /// </summary>
+        private static NameValueCollection ReadJsonBody(HttpContext context)
+        {
+            string raw = ReadBody(context);
+            if (raw.Trim().Length == 0)
+            {
+                throw new RequestException(
+                    "EmptyRequestBody",
+                    "The request body is empty. Send a JSON object with a 'files' array.");
+            }
+
+            JsonRequest parsed;
+            try
+            {
+                parsed = new JavaScriptSerializer().Deserialize<JsonRequest>(raw);
+            }
+            catch (ArgumentException)
+            {
+                throw new RequestException("MalformedRequestBody", MalformedBodyMessage);
+            }
+            catch (InvalidOperationException)
+            {
+                throw new RequestException("MalformedRequestBody", MalformedBodyMessage);
+            }
+
+            if (parsed == null)
+            {
+                throw new RequestException("MalformedRequestBody", MalformedBodyMessage);
+            }
+
+            var values = new NameValueCollection();
+            if (parsed.files != null)
+            {
+                foreach (string file in parsed.files)
+                {
+                    values.Add("file", file ?? string.Empty);
+                }
+            }
+
+            // Nicht gesetzte Werte bleiben weg, damit die Vorgaben der Auswertung greifen.
+            if (parsed.direction != null)
+            {
+                values["direction"] = parsed.direction;
+            }
+
+            if (parsed.pagesOnly.HasValue)
+            {
+                values["pagesOnly"] = parsed.pagesOnly.Value ? "true" : "false";
+            }
+
+            if (parsed.rowlimit.HasValue)
+            {
+                values["rowlimit"] = parsed.rowlimit.Value.ToString(CultureInfo.InvariantCulture);
+            }
+
+            return values;
+        }
+
+        private static string ReadBody(HttpContext context)
+        {
+            System.IO.Stream stream = context.Request.InputStream;
+            if (stream.CanSeek)
+            {
+                stream.Position = 0;
+            }
+
+            // Kein using: Der Anfragestrom gehört ASP.NET und wird von dort geschlossen.
+            var reader = new System.IO.StreamReader(stream, context.Request.ContentEncoding);
+            return reader.ReadToEnd();
+        }
+
         private static Dictionary<string, object> ProcessTarget(
             SPSite site,
             string serverRelativeUrl,
@@ -180,7 +285,7 @@ namespace ReferenceFinder
                 if (!file.Exists)
                 {
                     block["target"] = MinimalTarget(serverRelativeUrl);
-                    block["error"] = ErrorObject("The file was not found.", "NotFound");
+                    block["error"] = HandlerUtil.CreateError("The file was not found.", "NotFound");
                     return block;
                 }
 
@@ -201,17 +306,24 @@ namespace ReferenceFinder
             catch (UnauthorizedAccessException)
             {
                 block["target"] = MinimalTarget(serverRelativeUrl);
-                block["error"] = ErrorObject("Access denied.", "AccessDenied");
+                block["error"] = HandlerUtil.CreateError("Access denied.", "AccessDenied");
             }
             catch (System.IO.FileNotFoundException)
             {
                 block["target"] = MinimalTarget(serverRelativeUrl);
-                block["error"] = ErrorObject("The file or its web was not found.", "NotFound");
+                block["error"] = HandlerUtil.CreateError("The file or its web was not found.", "NotFound");
             }
             catch (ArgumentException)
             {
                 block["target"] = MinimalTarget(serverRelativeUrl);
-                block["error"] = ErrorObject("The file or its web was not found.", "NotFound");
+                block["error"] = HandlerUtil.CreateError("The file or its web was not found.", "NotFound");
+            }
+            catch (SPException ex)
+            {
+                // Ein Datenfehler an einem einzelnen Ziel darf den ganzen Stapel nicht kippen.
+                HandlerUtil.LogToUls(ex);
+                block["target"] = MinimalTarget(serverRelativeUrl);
+                block["error"] = HandlerUtil.CreateError("The references could not be read.", "UnexpectedError");
             }
 
             return block;
@@ -362,14 +474,15 @@ namespace ReferenceFinder
 
             if (file != null)
             {
+                SPListItem item = TryGetItem(file);
+
                 row["Name"] = file.Name;
                 row["Title"] = ResolveTitle(file);
                 row["TimeLastModified"] = HandlerUtil.ToIso8601Utc(file.TimeLastModified);
                 row["UIVersionLabel"] = file.UIVersionLabel;
                 row["Level"] = file.Level.ToString();
-                row["ModifiedBy"] = BuildUser(file.ModifiedBy);
+                row["ModifiedBy"] = TryGetModifiedBy(file, item);
 
-                SPListItem item = TryGetItem(file);
                 if (item != null)
                 {
                     SPList list = item.ParentList;
@@ -431,6 +544,62 @@ namespace ReferenceFinder
             return links;
         }
 
+        /// <summary>
+        /// SPFile.ModifiedBy schlägt den Anmeldenamen in der Benutzersammlung nach und wirft eine
+        /// SPException, sobald das Konto dort nicht mehr auflöst. Das Feld Editor trägt den
+        /// Anzeigenamen als Text bei sich und kommt ohne Nachschlagen aus - es rettet den Namen,
+        /// solange die Benutzerinformationsliste ihn noch führt.
+        /// </summary>
+        private static Dictionary<string, object> TryGetModifiedBy(SPFile file, SPListItem item)
+        {
+            try
+            {
+                return BuildUser(file.ModifiedBy);
+            }
+            catch (SPException)
+            {
+                return UserFromEditorField(item);
+            }
+        }
+
+        private static Dictionary<string, object> UserFromEditorField(SPListItem item)
+        {
+            if (item == null)
+            {
+                return null;
+            }
+
+            try
+            {
+                object roh = item["Editor"];
+                if (roh == null)
+                {
+                    return null;
+                }
+
+                var editor = new SPFieldUserValue(item.Web, roh.ToString());
+                if (string.IsNullOrEmpty(editor.LookupValue))
+                {
+                    return null;
+                }
+
+                var value = new Dictionary<string, object>();
+                value["Id"] = editor.LookupId;
+                value["LoginName"] = null;
+                value["Title"] = editor.LookupValue;
+                value["Email"] = null;
+                return value;
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
+            catch (SPException)
+            {
+                return null;
+            }
+        }
+
         private static Dictionary<string, object> BuildTarget(SPSite site, SPWeb web, SPFile file)
         {
             var target = new Dictionary<string, object>();
@@ -459,14 +628,6 @@ namespace ReferenceFinder
             target["ServerRelativeUrl"] = serverRelativeUrl;
             target["Exists"] = false;
             return target;
-        }
-
-        private static Dictionary<string, object> ErrorObject(string message, string code)
-        {
-            var error = new Dictionary<string, object>();
-            error["message"] = message;
-            error["code"] = code;
-            return error;
         }
 
         private static Dictionary<string, object> BuildUser(SPUser user)
@@ -595,7 +756,7 @@ namespace ReferenceFinder
         {
             if (string.IsNullOrEmpty(value) || value.Trim().Length == 0)
             {
-                throw new ArgumentException("Parameter 'file' must not be empty.");
+                throw new RequestException("EmptyFileParameter", "Parameter 'file' must not be empty.");
             }
 
             string trimmed = value.Trim();
@@ -605,8 +766,7 @@ namespace ReferenceFinder
             {
                 if (absolute.Scheme != Uri.UriSchemeHttp && absolute.Scheme != Uri.UriSchemeHttps)
                 {
-                    throw new ArgumentException(
-                        "Parameter 'file' must be an absolute http(s) URL or a server-relative URL starting with '/'.");
+                    throw new RequestException("InvalidFileParameter", InvalidFileMessage, trimmed);
                 }
 
                 return Uri.UnescapeDataString(absolute.AbsolutePath);
@@ -617,26 +777,27 @@ namespace ReferenceFinder
                 return trimmed;
             }
 
-            throw new ArgumentException(
-                "Parameter 'file' must be an absolute http(s) URL or a server-relative URL starting with '/'.");
+            throw new RequestException("InvalidFileParameter", InvalidFileMessage, trimmed);
         }
 
         private static void RequireInsideSite(SPSite site, string serverRelativeUrl, string siteRoot)
         {
             if (!IsInsideSiteCollection(site, serverRelativeUrl, siteRoot))
             {
-                throw new ArgumentException(
+                throw new RequestException(
+                    "FileOutsideSiteCollection",
                     "The requested file is not inside the site collection this endpoint was called on. " +
                     "Backward links are recorded per site collection, so call the handler under the site " +
                     "collection that contains the file, e.g. " +
-                    "https://<host>/sites/<site>/_vti_bin/ReferenceFinder/FindReferences.ashx.");
+                    "https://<host>/sites/<site>/_vti_bin/ReferenceFinder/FindReferences.ashx.",
+                    serverRelativeUrl);
             }
         }
 
         /// <summary>
         /// Prüft, ob eine serverrelative URL in der aufgerufenen Websitesammlung liegt.
-        /// Bei der Stammwebsitesammlung reicht ein Praefixvergleich nicht: Deren Pfad ist "/",
-        /// also faengt jede URL damit an. Alles unterhalb eines verwalteten Pfades - typisch
+        /// Bei der Stammwebsitesammlung reicht ein Präfixvergleich nicht: Deren Pfad ist "/",
+        /// also fängt jede URL damit an. Alles unterhalb eines verwalteten Pfades - typisch
         /// /sites/ und /personal/ - gehört dort aber zu einer anderen Websitesammlung.
         /// </summary>
         private static bool IsInsideSiteCollection(SPSite site, string serverRelativeUrl, string siteRoot)
@@ -690,10 +851,12 @@ namespace ReferenceFinder
                 return;
             }
 
-            throw new ArgumentException("Parameter 'direction' must be 'backward', 'forward' or 'both'.");
+            throw new RequestException(
+                "InvalidDirectionParameter",
+                "Parameter 'direction' must be 'backward', 'forward' or 'both'.");
         }
 
-        private static bool ParseBool(string value, string parameterName, bool fallback)
+        private static bool ParseBool(string value, string parameterName, string code, bool fallback)
         {
             if (string.IsNullOrEmpty(value))
             {
@@ -710,7 +873,7 @@ namespace ReferenceFinder
                 return false;
             }
 
-            throw new ArgumentException("Parameter '" + parameterName + "' must be true/false or 1/0.");
+            throw new RequestException(code, "Parameter '" + parameterName + "' must be true/false or 1/0.", value);
         }
 
         private static int ParseRowLimit(string value)
@@ -723,7 +886,10 @@ namespace ReferenceFinder
             int parsed;
             if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out parsed) || parsed <= 0)
             {
-                throw new ArgumentException("Parameter 'rowlimit' must be a positive integer.");
+                throw new RequestException(
+                    "InvalidRowLimitParameter",
+                    "Parameter 'rowlimit' must be a positive integer.",
+                    value);
             }
 
             return Math.Min(parsed, MaxRowsPerDirection);
@@ -742,6 +908,45 @@ namespace ReferenceFinder
 
             return path.EndsWith(".aspx", StringComparison.OrdinalIgnoreCase) ||
                    path.EndsWith("_.000", StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Fehler, den der Aufrufer selbst verursacht hat. Bewusst nicht von ArgumentException
+        /// abgeleitet, damit eine ArgumentException aus dem Objektmodell nicht als Vertragsfehler
+        /// durchgeht.
+        /// </summary>
+        private sealed class RequestException : Exception
+        {
+            public RequestException(string code, string message)
+                : this(code, message, null)
+            {
+            }
+
+            public RequestException(string code, string message, string value)
+                : base(message)
+            {
+                Code = code;
+                Value = value;
+            }
+
+            public string Code { get; private set; }
+
+            public string Value { get; private set; }
+        }
+
+        /// <summary>
+        /// Rumpf einer POST-Anfrage. Kleingeschrieben, weil JavaScriptSerializer die Namen
+        /// unverändert abgleicht und kein Umbenennungsattribut kennt.
+        /// </summary>
+        private sealed class JsonRequest
+        {
+            public string[] files { get; set; }
+
+            public string direction { get; set; }
+
+            public bool? pagesOnly { get; set; }
+
+            public int? rowlimit { get; set; }
         }
 
         private static bool IsAspxPage(string url)

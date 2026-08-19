@@ -1,10 +1,10 @@
 ﻿<#
 .SYNOPSIS
-    Überträgt das gebaute WSP auf die VM und aktualisiert die Farmloesung.
+    Überträgt das gebaute WSP auf die VM und aktualisiert die Farmlösung.
 
 .DESCRIPTION
     Läuft auf dem HOST. Öffnet die PowerShell-Direct-Sitzung selbst und schließt sie
-    wieder, damit kein Zustand an einer Terminalsitzung haengt.
+    wieder, damit kein Zustand an einer Terminalsitzung hängt.
 
     Aufruf:  .\Update-Service.ps1 -VMName '<Name der VM>' -Cred $cred
 #>
