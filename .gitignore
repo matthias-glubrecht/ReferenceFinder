@@ -7,6 +7,9 @@ dist/
 # Local SharePoint reference assemblies (do not commit)
 refs/
 
+# Dateien nur für Copilot zur Information
+input/
+
 # Der Signaturschlüssel service\ReferenceFinder.snk wird BEWUSST mitversioniert.
 # Ein Strong-Name-Schlüssel ist kein Sicherheitsmerkmal - er stiftet Identität, nicht
 # Authentizität, und lässt sich von jedem entfernen oder ersetzen. Sein öffentliches Token steht

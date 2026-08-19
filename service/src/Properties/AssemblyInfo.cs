@@ -10,4 +10,4 @@ using System.Runtime.InteropServices;
 // AssemblyVersion bleibt dauerhaft 1.0.0.0: Der Wert steht in der @ WebHandler-Direktive der
 // .ashx, und die Assembly liegt signiert im globalen Assemblycache. Gezählt wird die Dateiversion.
 [assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]

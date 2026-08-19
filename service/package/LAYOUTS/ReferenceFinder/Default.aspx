@@ -1,6 +1,10 @@
-<%@ Page Language="C#" MasterPageFile="~/_layouts/15/application.master"
+<%@ Page Language="C#" DynamicMasterPageFile="~masterurl/default.master"
     Inherits="Microsoft.SharePoint.WebControls.LayoutsPageBase, Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" %>
 <%@ Register TagPrefix="SharePoint" Namespace="Microsoft.SharePoint.WebControls" Assembly="Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" %>
+<%@ Register TagPrefix="wssuc" TagName="TopNavBar" src="~/_controltemplates/15/TopNavBar.ascx" %>
+
+<%-- Systemmasterseite der Website, wie in Microsofts eigenen Layouts-Seiten (reghost.aspx).
+     application.master rendert stattdessen die alte v4-Chromleiste ohne Suitebar. --%>
 
 <asp:Content ContentPlaceHolderID="PlaceHolderAdditionalPageHead" runat="server">
     <%-- Bewusst relativ zur Seite und nicht serverrelativ: "/_layouts/15/..." landet an der Wurzel
@@ -8,9 +12,10 @@
          die Wurzel womöglich keinen Zugriff. Relativ bleibt alles in derselben Websitesammlung. --%>
     <link rel="stylesheet" type="text/css" href="reference-finder-page.css" />
     <style type="text/css">
-        /* Der Trennpfeil ist ein 16 Pixel hohes Inline-Element und säße sonst auf der
-           Schriftlinie, also zu hoch für die größere Schrift der Titelzeile. */
-        #rfTitelpfad > span { vertical-align: middle; }
+        /* Microsofts eigene Unterseiten (mngfield.aspx) setzen den 16-Pixel-Pfeil auf die
+           Schriftlinie. In der 2,2fachen Titelschrift sitzt er damit deutlich unter der Mitte
+           der Versalien; dieser Wert hebt ihn dorthin. */
+        #rfTitelpfad > span { vertical-align: 0.15em; }
     </style>
 </asp:Content>
 
@@ -18,8 +23,8 @@
     Verweise und Referenzen
 </asp:Content>
 
-<%-- Den Websitenamen stellt die Masterseite bereits voran. Hier folgt der Rest des Pfades:
-     Websiteeinstellungen als anklickbare Zwischenstufe, dann diese Seite. --%>
+<%-- Der Websitename steht unter dieser Masterseite im Websitesymbol, nicht im Titel. Hier steht
+     deshalb nur der Pfad ab den Websiteeinstellungen — genau wie bei deren Unterseiten. --%>
 <asp:Content ContentPlaceHolderID="PlaceHolderPageTitleInTitleArea" runat="server">
     <span id="rfTitelpfad">
         <SharePoint:SPLinkButton runat="server" id="rfSettingsLink" NavigateUrl="~site/_layouts/15/settings.aspx">
@@ -30,12 +35,15 @@
     </span>
 </asp:Content>
 
-<%-- Ohne diese leeren Blöcke rendert die Anwendungsseite die Websitenavigation mit. Der
-     Eintrag "Links bearbeiten" zeigt dabei die gesamte Symbolgrafik spcommon.png unbeschnitten.
-     Microsofts eigene Layouts-Seiten unterdrücken die Navigation genauso. --%>
-<asp:Content ContentPlaceHolderID="PlaceHolderTopNavBar" runat="server" />
-<asp:Content ContentPlaceHolderID="PlaceHolderLeftNavBar" runat="server" />
-<asp:Content ContentPlaceHolderID="PlaceHolderNavSpacer" runat="server" />
+<asp:Content ContentPlaceHolderID="PlaceHolderTopNavBar" runat="server">
+    <wssuc:TopNavBar id="IdTopNavBar" runat="server" Version="4" ShouldUseExtra="true" />
+</asp:Content>
+
+<%-- TopNavBar bringt die Oberlinks selbst mit; ohne diese leeren Blöcke erschienen sie doppelt,
+     dazu ein Suchfeld, das die Websiteeinstellungen auch nicht haben. --%>
+<asp:Content ContentPlaceHolderID="PlaceHolderHorizontalNav" runat="server" />
+<asp:Content ContentPlaceHolderID="PlaceHolderSearchArea" runat="server" />
+<asp:Content ContentPlaceHolderID="PlaceHolderPageDescription" runat="server" />
 
 <asp:Content ContentPlaceHolderID="PlaceHolderMain" runat="server">
     <div id="referenceFinderRoot">

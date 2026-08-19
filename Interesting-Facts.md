@@ -144,10 +144,10 @@ rendert nichts) und `Home.aspx` als Vorlage kopieren (das ist eine **moderne** S
 
 ## SharePoint-REST
 
-### SP2019 spricht OData 3.0 — `SPHttpClient` sendet 4.0
+### SharePoint 2019 und SE sprechen OData 3.0 — `SPHttpClient` sendet 4.0
 
 `SPHttpClient.configurations.v1` setzt von sich aus `OData-Version: 4.0`. Die REST-Schnittstelle
-von SharePoint 2019 lehnt das mit **HTTP 406** ab.
+von SharePoint 2019 und Subscription Edition lehnt das mit **HTTP 406** ab.
 
 Die Fehlermeldung führt in die Irre: „Die HTTP-Kopfzeile ACCEPT fehlt oder ihr Wert ist ungültig."
 Schuld ist nicht Accept, sondern die Kombination — unter OData 4 hieße es `odata.metadata=none`
@@ -157,6 +157,10 @@ statt `odata=nometadata`. Gegenprobe mit identischem Accept: `4.0` → 406, `3.0
 **Abhilfe:** `'odata-version': '3.0'` mitgeben. Ein **leerer** Wert geht nicht — den prüft
 `SPHttpClient` und wirft noch vor dem Absenden. Auf SharePoint Online fällt das nie auf, deshalb
 steht es in keiner SPFx-Anleitung.
+
+**Ehrlichkeitshalber:** Nachgemessen wurde ausschließlich auf Subscription Edition — nur die stand
+zur Verfügung. Für 2019 stützt sich die Aussage auf die Vorgeschichte des Projekts. Das gilt für
+alle Befunde in dieser Datei, bei denen beide Fassungen genannt sind.
 
 ### Verweigerte REST-Aufrufe kommen als `401` mit leerem Rumpf
 
@@ -264,9 +268,155 @@ Beides zusammen ergibt:
 }
 ```
 
-### Weitere Eigenheiten
+### `min-width` schlägt `width` — und klassische Seiten setzen es auf jeden Schalter
 
-- Fabric 5.21 kennt **weder `ScrollablePane` noch `Sticky`** — die kamen erst mit Version 6.
+Im `Nav`-Baum verdeckte der Aufklapp-Schalter die halbe Beschriftung. Ursache war eine zur
+Laufzeit eingespeiste Regel:
+
+```css
+input[type="button"], input[type="reset"], input[type="submit"], button {
+  min-width: 6em; padding-left: 10px; padding-right: 10px;
+}
+```
+
+Der Schalter hat 12 Pixel Schrift, `6em` sind damit **72 Pixel** statt der 26, die Fabric ihm in
+`.compositeLink .chevronButton.chevronButtonLink` zuweist. Und dagegen hilft **keine
+Spezifität**: `min-width` und `width` sind verschiedene Eigenschaften, die eine begrenzt die
+andere. Fabrics `width: 26px` gewinnt seinen Wettstreit und wird trotzdem nach oben geklemmt.
+Da `.chevronButton` einen deckenden Hintergrund und `z-index: 1` hat, lag ein weißer Kasten über
+dem Zeilenanfang.
+
+**Abhilfe:** `button { min-width: 0 }` im eigenen Wurzelelement — nicht `width` erhöhen.
+
+**Ehrlichkeitshalber:** Woher die Regel stammt, ist **ungeklärt**. Sie steht in keiner der
+ausgelieferten Server-Antworten und in keinem Paket unter `node_modules`; sie entsteht zur
+Laufzeit. Für die Behebung war das gleichgültig, deshalb wurde die Suche abgebrochen.
+
+**Lehre für die Fehlersuche:** Wer im Browser fragt, welche Regeln ein Element treffen, darf
+nicht nur nach der auffälligen Eigenschaft suchen. Die erste Abfrage sammelte alle Regeln mit
+`width` — und fand nur Fabrics korrekte 26 Pixel. Erst die Abfrage über `width`, `min-width`
+**und** `max-width` zeigte die Ursache.
+
+### Der Aufklapp-Schalter überdeckt das Symbol des Eintrags
+
+Fabric positioniert ihn absolut über dem Zeilenanfang, 26 Pixel breit, mit deckendem Hintergrund
+und `z-index: 1`. Ein aufklappbarer Knoten, der **zusätzlich** ein Symbol trägt, ist in Fabrics
+`Nav` nicht vorgesehen — das Symbol verschwindet darunter.
+
+**Der teure Teil war nicht die Überdeckung, sondern dass sie je Wirt anders ausfiel.** Gemessen
+am selben Knoten:
+
+| | Rand des Eintrags | Rahmen | Symbol beginnt bei |
+|---|---|---|---|
+| Layouts-Seite | `margin-left: 10px` | `border-left: 1px` | Knoten + 19 |
+| Web Part | 0 | 0 | Knoten + 8 |
+
+Elf Pixel Unterschied, geerbt aus der Seitenformatierung. Jeder Versatzwert, der auf **einem**
+Wirt gemessen wurde, war auf dem anderen falsch.
+
+**Abhilfe: festlegen statt ausgleichen.** Alles zwischen Knoten und Symbol wird auf feste Werte
+gesetzt, dann ist die Geometrie überall dieselbe:
+
+```scss
+:global(.ms-Nav-compositeLink) { padding-left: 0; text-indent: 0; }
+:global(.ms-Nav-linkButton)    { margin: 0; border: 0; }
+:global(.ms-Nav-linkButton) :global(.ms-Button-flexContainer) { padding-left: 24px; }
+```
+
+Am `padding-left` des **Eintrags** zu drehen wäre falsch — dort steckt die Einrückung je Ebene
+(`14·n + 3`). Der Versatz im inneren Behälter trifft Knoten und Blätter gleichermaßen, die
+Spalte bleibt bündig. Nachgemessen ergibt sich in beiden Wirten: Eintrag bei Knoten + 0, Symbol
+bei Knoten + 31, Schalterende bei Knoten + 27.
+
+**Die eigentliche Lehre:** Eine Komponente, die auf fremden Seiten läuft, darf sich nicht auf
+geerbte Abstände verlassen — auch nicht auf solche, die zufällig passen. Wer den Fehler je Wirt
+ausgleicht, braucht für jeden neuen Wirt eine neue Runde.
+
+### `Nav` führt für das Chevron einen zweiten, unerreichbaren Aufklappzustand
+
+`Nav` bietet **kein** Ereignis für den Aufklapp-Schalter — `onLinkExpandClick` kam erst in einer
+späteren Hauptversion. Stattdessen schreibt es den Zustand in sein eigenes Link-Objekt:
+
+```js
+Nav.prototype._onLinkExpandClicked = function (link, ev) {
+    link.isExpanded = !link.isExpanded;
+    this.setState({ isLinkExpandStateChanged: true });
+```
+
+Wer die Links — wie hier — bei jedem Rendern neu aus den eigenen Knoten baut, hat damit **zwei**
+Wahrheiten. Sie fallen erst bei dieser Reihenfolge auseinander: Knoten über den **Namen**
+zuklappen, über das **Chevron** wieder öffnen, dann irgendetwas anklicken. Der Klick löst ein
+Rendern aus, die neu gebauten Links tragen den eigenen (zugeklappten) Stand, und der Baum fällt
+zusammen. Wer nur den Namen benutzt, sieht nie einen Unterschied — deshalb lag das monatelang
+unbemerkt im Quelltext.
+
+**Behoben, indem die beiden Bedienelemente getrennte Aufgaben bekamen:** Der Name wählt aus und
+klappt auf, nie zu. Das Chevron klappt auf und zu, ohne die Auswahl zu ändern. Sein Klick wird in
+der **Auffangphase** über dem `Nav` abgegriffen und auf den eigenen Knoten umgelegt; die Zuordnung
+läuft über ein `data-`-Attribut am Link, weil `getNativeProps` `data-*` und `aria-*` an den Eintrag
+durchreicht. Fabrics eigener Rückruf darf danach weiterlaufen — er ruft `preventDefault` auf, und
+das verhindert auf der Layouts-Seite das Absenden des Formulars.
+
+**Die Lehre:** Sobald ein fremdes Steuerelement einen Zustand mitführt, den man selbst auch hält,
+muss einer von beiden gewinnen — und zwar sichtbar im Quelltext. Zwei stille Wahrheiten warten
+nur auf die Klickfolge, die sie auseinandertreibt.
+
+### `DetailsList` hört am falschen Scrollbereich — ein Attribut entscheidet
+
+Auf einer Seite lud die Liste beim Scrollen weitere Zeilen nach, auf der anderen blieb sie nach
+rund hundert stehen. Die Daten waren in beiden Fällen vollständig geladen; nur der Nachschub
+beim Rendern fehlte.
+
+`findScrollableParent` (`@uifabric/utilities/lib/scroll.js`) sucht in **zwei** Durchläufen:
+
+```js
+// First do a quick scan for the scrollable attribute.
+while (el && el !== document.body) {
+    if (el.getAttribute('data-is-scrollable') === 'true') { return el; }
+    el = el.parentElement;
+}
+// If we haven't found it, the use the slower method: compute styles ...
+```
+
+Der erste Durchlauf geht **die ganze Kette bis zum body** hoch. Trägt irgendein Vorfahre das
+Attribut, gewinnt dieser — auch wenn direkt darunter ein echter Scrollkasten mit
+`overflow: auto` sitzt. Der zweite Durchlauf läuft dann gar nicht mehr. SharePoints eigenes
+Gerüst setzt das Attribut, eine reine Layouts-Seite nicht.
+
+**Abhilfe:** den eigenen Scrollkasten ausdrücklich auszeichnen, statt sich auf `overflow` zu
+verlassen:
+
+```tsx
+<div className={styles.listScroll} data-is-scrollable='true'>
+```
+
+### `calc(100vh - 240px)` ist kein gemessener Platz
+
+Der Baum und die Dateiliste hatten ihre Höchsthöhe als festen Abzug von der Fensterhöhe. Auf der
+Layouts-Seite passte das, auf einer modernen Seite mit schlankem Kopf ragte das Web Part über den
+Seitenrand hinaus.
+
+Zwei Fehler in einer Zeile:
+
+- Der Abzug (240 beziehungsweise 330 Pixel) war auf den Kopfbereich **eines** Wirts geeicht.
+- `100vh` ist die Höhe des **Browserfensters**, nicht der Platz unterhalb der Komponente. Wo das
+  Werkzeug auf der Seite sitzt, kommt darin gar nicht vor.
+
+**Abhilfe:** den Platz messen, je Kasten einzeln, denn die Liste sitzt tiefer als der Baum:
+
+```ts
+const oben: number = element.getBoundingClientRect().top;
+return Math.max(HOEHE_MIN, window.innerHeight - oben - RAND_UNTEN);
+```
+
+Gemessen wird beim Einhängen, bei `resize` **und nach jedem Rendern** — Letzteres, weil ein
+erscheinender Hinweisbalken die Liste nach unten schiebt, ohne dass sich das Fenster ändert.
+
+**Diese Messung braucht eine Bremse.** `componentDidUpdate` → messen → `setState` → rendern →
+`componentDidUpdate` dreht sich sonst im Kreis. Ein Vergleich mit einem Pixel Toleranz beendet
+die Kette, sobald sich nichts mehr bewegt.
+
+### Weitere Eigenheiten
 - Neben den gehashten Klassen (`root_836bd0f3`) gibt Fabric **auch** die stabilen Namen
   `ms-DetailsList`, `ms-DetailsHeader`, `ms-DetailsHeader-cell` aus. Als Selektor benutzbar, in
   SPFx-SCSS-Modulen über `:global(…)`. Die Kopf-**Hülle** hat allerdings gar keine Klasse.
@@ -309,8 +459,66 @@ ein kostenloser Beweis dafür, welcher Stand tatsächlich ausgeliefert wird.
 - `solution.name` in `config/package-solution.json` landet als `Name`-Attribut im App-Manifest und
   wird gegen ein Schema-Muster geprüft. **Umlaute lassen den Upload scheitern.**
   `solution.title` und `preconfiguredEntries.title` dürfen dagegen welche tragen.
-- SPFx 1.4.1 löst die Oberflächensprache auf SharePoint 2019 nicht zuverlässig auf und fällt auf
-  `en-us` zurück. Deshalb ist `de-de` in `config/config.json` fest verdrahtet.
+- SPFx 1.4.1 löst die Oberflächensprache auf SharePoint 2019 und Subscription Edition nicht
+  zuverlässig auf und fällt auf `en-us` zurück. Deshalb ist `de-de` in `config/config.json` fest
+  verdrahtet.
+
+---
+
+## Anwendungsseiten unter `_layouts`
+
+### `application.master` ergibt die Chromleiste von SharePoint 2010
+
+Die naheliegende Wahl `MasterPageFile="~/_layouts/15/application.master"` sieht richtig aus — der
+Pfad zeigt schließlich in den 15er-Hive. Gerendert wird damit aber die alte v4-Chromleiste:
+`#s4-titlerow` → `.s4-title` → `table.s4-titletable` mit `h1` für den Websitenamen und `h2` für
+den Seitentitel, dazu `#s4-topheader2`. Keine Suitebar, kein „Freigeben", kein Schnellstart.
+
+Microsofts eigene Layouts-Seiten hängen stattdessen an der **Systemmasterseite der Website**:
+
+```asp
+<%@ Page Language="C#" DynamicMasterPageFile="~masterurl/default.master" … %>
+```
+
+`DynamicMasterPageFile` ist eine SharePoint-Erweiterung der `@ Page`-Direktive; nur sie löst die
+`~masterurl`-Marken auf. Damit rendert die Seite `#titleAreaBox` → `.ms-breadcrumb-box` →
+`<h1 id="pageTitle" class="ms-core-pageTitle">`, also das gewohnte Bild.
+
+**Das Oberlinkmenü kommt nicht von allein.** Sowohl `settings.aspx` als auch `reghost.aspx` füllen
+`PlaceHolderTopNavBar` selbst und legen die beiden Nachbarn still:
+
+```asp
+<%@ Register TagPrefix="wssuc" TagName="TopNavBar" src="~/_controltemplates/15/TopNavBar.ascx" %>
+…
+<asp:Content ContentPlaceHolderID="PlaceHolderTopNavBar" runat="server">
+    <wssuc:TopNavBar id="IdTopNavBar" runat="server" Version="4" ShouldUseExtra="true" />
+</asp:Content>
+<asp:Content ContentPlaceHolderID="PlaceHolderHorizontalNav" runat="server" />
+<asp:Content ContentPlaceHolderID="PlaceHolderSearchArea" runat="server" />
+```
+
+`PlaceHolderLeftNavBar` dagegen **nicht** überschreiben — der Schnellstart steckt im Vorgabeinhalt
+der Masterseite und verschwindet sonst.
+
+### Wie sich das am gerenderten HTML belegen lässt
+
+Nachsehen könnte man auch in der Masterseite selbst — sie liegt im Katalog `_catalogs/masterpage`.
+Schneller geht es am ausgelieferten HTML, und das funktioniert auch bei einer eigenen Masterseite,
+die man nicht kennt.
+
+- **Welcher Platzhalter gefüllt ist**, verrät der ASP.NET-Namenspfad. In der echten
+  `settings.aspx` steht `ctl00$PlaceHolderTopNavBar$IdTopNavBar$TopNavigationMenuV4` — das
+  Zwischenglied `IdTopNavBar` ist der Bezeichner aus `TopNavBar.ascx`, die Seite füllt den
+  Platzhalter also selbst. Fehlt so ein Zwischenglied wie bei
+  `ctl00_PlaceHolderLeftNavBar_QuickLaunchNavigationManager`, stammt der Inhalt aus der
+  Masterseite.
+- **Ob die eigene Seite gleichzieht**, zeigt ein Abruf beider Seiten mit demselben Muster. Das
+  Klassenattribut von `#s4-titlerow` taugt als Fingerabdruck; es stimmte nach der Umstellung
+  wortgleich überein (`ms-dialogHidden s4-titlerowhidetitle`).
+
+**Rohtext ist nicht Anzeige.** Die Suitebar mit den `o365cs-…`-Klassen wird erst im Browser
+aufgebaut; im HTML vom Server steht sie in **keiner** der beiden Seiten. Wer danach sucht, hält
+eine funktionierende Seite für kaputt. Serverseitig prüfbar ist `id="suiteBar`.
 
 ---
 
@@ -325,6 +533,15 @@ Weder ein Cachebrecher in der Abfragezeichenfolge noch `Cache-Control: no-cache`
 kein Browser- und kein http.sys-Zwischenspeicher, sondern der **prozessinterne** Zwischenspeicher
 von SharePoint für statische `_layouts`-Dateien. Erst ein `iisreset` beziehungsweise das
 Wiederverwenden des Anwendungspools gibt sie frei.
+
+Es geht auch ohne Neustart: Die Datei **unverändert neu schreiben** genügt, denn erst das erzeugt
+die Änderungsbenachrichtigung, die der Zeitstempel des Bereitstellungsauftrags offenbar nicht
+auslöst. Am 19.08.2026 nachgemessen — davor sechs Abrufe mit dem alten Inhalt, danach sofort der
+neue:
+
+```powershell
+$b = [IO.File]::ReadAllBytes($p); [IO.File]::WriteAllBytes($p, $b)
+```
 
 **Immer den ausgelieferten Inhalt prüfen, nicht den Zeitstempel auf der Platte.**
 

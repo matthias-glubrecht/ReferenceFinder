@@ -2,11 +2,19 @@
 
 // Höhe, die oberhalb des Werkzeugs verbraucht wird: Suite-Leiste, Titelzeile und Seitenrahmen.
 // Die Liste steht zusätzlich unter Pivot und CommandBar, deshalb der größere Abzug.
-$rf-baum-hoehe: calc(100vh - 240px);
-$rf-liste-hoehe: calc(100vh - 330px);
+// Die Mindesthöhe verhindert, dass der Baum bei knappem Platz zur Leiste zusammenschrumpft.
+// Die Höchsthöhe setzt die Komponente aus dem gemessenen Platz unterhalb des Kastens - ein
+// fester Abzug von 100vh wäre auf jeden Wirt anders geeicht.
 $rf-mindesthoehe: 300px;
+$rf-splitter-breite: 8px;
 
 .referenceFinder {
+  // Das Werkzeug setzt sich bewusst von der Seite ab: eigene weiße Fläche mit leichtem Schatten,
+  // damit erkennbar bleibt, wo es anfängt und aufhört.
+  background: $ms-color-white;
+  box-shadow: 0 1.6px 3.6px 0 rgba(0, 0, 0, 0.132), 0 0.3px 0.9px 0 rgba(0, 0, 0, 0.108);
+  padding: 16px;
+
   // Klassische Seiten setzen box-sizing nicht global, moderne schon. Fabric rechnet mit
   // border-box: die Navigationseinträge bekommen ihre Einrückung als padding-left bei
   // width 100 Prozent. Ohne diese Regel wird jeder Eintrag breiter als die Spalte, der Baum
@@ -16,21 +24,63 @@ $rf-mindesthoehe: 300px;
     box-sizing: border-box;
   }
 
+  // Auf der Seite gilt zur Laufzeit button{min-width:6em}. Bei den 12 Pixeln Schrift des
+  // Chevron-Schalters sind das 72 statt der 26 Pixel, die Fabric ihm zuweist — und weil
+  // min-width eine andere Eigenschaft als width ist, hilft keine Spezifität dagegen. Der
+  // Schalter liegt mit z-index 1 und deckendem Hintergrund über dem Anfang der Beschriftung.
+  button {
+    min-width: 0;
+  }
+
   .layout {
     display: flex;
     align-items: flex-start;
   }
 
   .tree {
-    flex: 0 0 260px;
-    max-width: 260px;
-    border-right: 1px solid $ms-color-neutralLight;
+    // Breite und Höchstbreite setzt die Komponente: Sie ist ziehbar und wird gemerkt.
+    flex-grow: 0;
+    flex-shrink: 0;
     padding-right: 8px;
     // Ohne eigenen Scrollbereich schiebt ein langer Baum die Dateiliste und die Befehlsleiste
-    // aus dem Bild.
+    // aus dem Bild. Die waagerechte Achse muss ausdrücklich zu bleiben: Sobald eine Achse nicht
+    // visible ist, behandelt der Browser die andere als auto. Gekürzt wird ohnehin per
+    // Auslassungspunkten, und der vollständige Name steht im title-Attribut.
+    overflow-x: hidden;
     overflow-y: auto;
-    max-height: $rf-baum-hoehe;
     min-height: $rf-mindesthoehe;
+
+    // Fabric setzt dieselbe Kombination am Navigationsbereich selbst.
+    :global(.ms-Nav) {
+      overflow-x: hidden;
+    }
+
+    // Der Weg vom Knotenanfang bis zum Symbol geht über drei Kästen. Damit der Baum in jedem
+    // Wirt gleich aussieht, wird alles festgelegt, was eine fremde Seitenformatierung
+    // dazwischenschieben könnte. Gemessen: Auf der Layouts-Seite trägt der Eintrag
+    // margin-left 10px und border-left 1px, im Web Part beides 0 — daher begann dort alles
+    // elf Pixel weiter rechts.
+    :global(.ms-Nav-compositeLink) {
+      padding-left: 0;
+      text-indent: 0;
+    }
+
+    :global(.ms-Nav-linkButton) {
+      margin: 0;
+      border: 0;
+    }
+
+    // Fabric legt den Aufklapp-Schalter absolut über den Zeilenanfang; er ist 26 Pixel breit,
+    // hat einen deckenden Hintergrund und z-index 1 und verdeckt damit das Symbol des Eintrags.
+    // Die Einrückung je Ebene darf nicht angefasst werden - sie steckt im padding-left des
+    // Eintrags -, deshalb rückt hier der Inhalt innerhalb des Eintrags, bei Knoten und Blättern
+    // gleichermaßen.
+    //
+    // Gerechnet mit den festgelegten Kästen: Symbol beginnt bei Knoten + 8 + diesem Wert, der
+    // Schalter endet bei Knoten + 27. Nötig sind also mindestens 19, hier 24 für sichtbare Luft.
+    :global(.ms-Nav-linkButton) :global(.ms-Button-flexContainer) {
+      padding-left: 24px;
+    }
 
     // Fabric hängt die Auswahlmarkierung an die Verweis- UND an die Chevron-Schaltfläche
     // (Nav.scss: .compositeLinkIsSelected .link:after, .compositeLinkIsSelected .chevronButton:after).
@@ -55,16 +105,68 @@ $rf-mindesthoehe: 300px;
     }
   }
 
+  // Nimmt die Rolle der früheren Trennlinie am Baum mit über.
+  .splitter {
+    flex: 0 0 $rf-splitter-breite;
+    align-self: stretch;
+    min-height: $rf-mindesthoehe;
+    cursor: col-resize;
+    background: $ms-color-neutralLighter;
+
+    &:hover,
+    &:focus {
+      background: $ms-color-themePrimary;
+    }
+  }
+
   .content {
     flex: 1 1 auto;
     padding-left: 12px;
     min-width: 0;
   }
 
+  // Fabric setzt den Pfad auf 21 Pixel bei Schriftstärke 100 und 23 Pixel Abstand nach oben -
+  // das ist eine Seitenüberschrift, hier steht er als Zeile über den Registerkarten.
+  // overflow verhindert, dass ein sehr langer Pfad die Spalte auseinanderzieht: Die Liste
+  // darin ist nowrap und würde sonst über den rechten Rand hinauswachsen.
+  .pfad {
+    margin: 0 0 16px;
+    overflow: hidden;
+
+    :global(.ms-Breadcrumb-item),
+    :global(.ms-Breadcrumb-itemLink) {
+      font-size: $ms-font-size-m;
+      font-weight: $ms-font-weight-regular;
+      max-width: 400px;
+    }
+  }
+
+  // Jede Registerkarte beginnt mit demselben Satzbau an derselben Stelle.
+  .einleitung {
+    margin: 16px 0;
+    color: $ms-color-neutralSecondary;
+  }
+
+  // Kein Hinweisbalken: Es ist nichts geschehen, worüber zu berichten wäre - es fehlt nur die
+  // Auswahl. Ein Balken in Signalfarbe über die volle Breite würde einen Vorfall behaupten.
+  .leerHinweis {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 16px;
+    color: $ms-color-neutralSecondary;
+    text-align: center;
+  }
+
+  .leerSymbol {
+    font-size: 48px;
+    color: $ms-color-neutralTertiaryAlt;
+    margin-bottom: 12px;
+  }
+
   // Umschließt nur die Liste. Pivot und Befehlsleiste stehen darüber und bleiben damit sichtbar.
   .listScroll {
     overflow: auto;
-    max-height: $rf-liste-hoehe;
 
     // Fabric setzt mit seinem Vorgabewert constrainMode=horizontalConstrained overflow-x auf auto.
     // Sobald eine Achse nicht visible ist, behandelt der Browser die andere ebenfalls als auto -

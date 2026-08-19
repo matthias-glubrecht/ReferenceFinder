@@ -15,6 +15,16 @@ Das Projekt besteht aus zwei Teilen mit klarer Aufgabenteilung:
 | [`service\`](service) | Handler für die **Verweistabelle**, die Anwendungsseite unter `_layouts` und der Verweis in den Websiteeinstellungen | `ReferenceFinder.wsp` |
 | [`webpart\`](webpart) | Oberfläche: Durchsuchen, Verweise prüfen, sicher löschen — als Web Part **und** als Bündel für die Anwendungsseite | `reference-finder.sppkg` |
 
+## Noch zu erledigen
+
+**Barrierefreiheit des Navigationsbaums.** Der Baum ist mit der Tastatur bedienbar — ein
+Tabstopp, Pfeiltasten bewegen die Auswahl, jeder Eintrag ist ein echter Schalter —, aber er ist
+kein Baum im Sinne von WAI-ARIA. Das `Nav`-Steuerelement von Fabric 5 erzeugt eine flache Liste
+ohne `role="tree"`, ohne `aria-level` und ohne `aria-current`; die Verschachtelung entsteht nur
+durch Einrückung und ist für eine Sprachausgabe unsichtbar. Solange BITV 2.0 beziehungsweise
+EN 301 549 gelten, ist das ein Befund und keine Feinheit. Einzelheiten in
+[PLAN.md](PLAN.md#offene-kleinigkeiten).
+
 ## Zwei Wege zur selben Oberfläche
 
 Dieselben Komponenten laufen an zwei Orten. Welchen man benutzt, ist Geschmackssache; beide
@@ -108,7 +118,15 @@ Ein Löschwerkzeug darf nie den Eindruck erwecken, es hätte alles gesehen. Desh
   angefordert als angezeigt wird. Kommt sie zurück, gibt es weitere. SharePoint kennt bei
   Dateisammlungen weder einen `$count`-Endpunkt noch ein brauchbares `$inlinecount`.
 - Baum und Dateiliste haben eigene Scrollbereiche mit stehender Kopfzeile, damit Befehlsleiste
-  und Dateiliste beim Blättern im Baum sichtbar bleiben.
+  und Dateiliste beim Blättern im Baum sichtbar bleiben. Ihre Höhe wird zur Laufzeit **gemessen**
+  statt von der Fensterhöhe abgezogen — der Platz unterhalb des Werkzeugs ist in jedem Wirt ein
+  anderer.
+- Die **Breite des Baums** lässt sich mit der Maus oder den Pfeiltasten ziehen und wird im
+  lokalen Speicher gemerkt — Anwendungsseite und Web Part teilen sich denselben Schlüssel.
+- Über der Tabelle steht der **Pfad** des gewählten Ordners; jede Ebene führt mit einem Klick
+  dorthin zurück. Er bleibt beim Wechsel der Registerkarte stehen.
+- Im Baum haben Name und Aufklapp-Pfeil getrennte Aufgaben: Der **Name** wählt aus und klappt auf,
+  der **Pfeil** klappt auf und zu, ohne die Auswahl zu ändern.
 
 ## Bereitstellen
 

@@ -64,8 +64,8 @@ Build, Bereitstellung und Handleraufbau.
 6. In Version 1 enthalten: Backward Links, Warndialog vor dem Löschen, ForwardLinks-Ansicht und
    ein Bericht über defekte Verweise.
 7. Die Oberfläche ist deutsch, `de-de` ist in `config/config.json` fest verdrahtet. SPFx 1.4.1
-   löst die Oberflächensprache auf SharePoint 2019 sonst nicht zuverlässig auf und fällt auf
-   `en-us` zurück.
+   löst die Oberflächensprache auf SharePoint 2019 und Subscription Edition sonst nicht
+   zuverlässig auf und fällt auf `en-us` zurück.
 
 ## Bewusst nicht enthalten
 
@@ -164,6 +164,15 @@ verworfen — der Redakteur hätte „keine Verweise" gesehen, obwohl das Bild v
   und Befehlsleiste beim Blättern im Baum sichtbar bleiben.
 - Anzeigegrenze je Ordner (Vorgabe 200, harte Obergrenze 5000) mit ehrlichem Warnbalken und
   „Alle anzeigen"; der Bericht über defekte Verweise ebenso mit „Alle prüfen" und Fortschritt.
+- Die Anwendungsseite hängt an `~masterurl/default.master` und trägt damit dieselbe Umgebung wie
+  die Websiteeinstellungen: Schnellstart, Oberlinks, Suiteleiste, „Freigeben" und „Folgen".
+- Rechter Bereich in beiden Registerkarten gleich aufgebaut: Pfad, Registerkarten, ein Satz zur
+  Aufgabe, dann der Inhalt. Der Pfad steht außerhalb der Registerkarten und bleibt beim Wechsel.
+- Ziehbare Baumbreite (Maus und Pfeiltasten), gemerkt unter einem gemeinsamen Schlüssel im
+  lokalen Speicher. Die Höhen der Scrollbereiche werden gemessen, nicht abgezogen.
+- Im Baum haben Name und Aufklapp-Pfeil getrennte Aufgaben — siehe
+  [`Interesting-Facts.md`](Interesting-Facts.md), Abschnitt zu `Nav`.
+- Leerzustände sind ruhige Flächen mit Symbol, keine Hinweisbalken in Signalfarbe.
 
 ### In der Farm bereitgestellt
 
@@ -185,6 +194,8 @@ verworfen — der Redakteur hätte „keine Verweise" gesehen, obwohl das Bild v
 - **`Seiten/Eine-Seite.aspx` wurde verändert**: Das Feld `PublishingPageContent` ist mit
   Testinhalt überschrieben worden. Falls dort vorher etwas Wichtiges stand, aus der
   Versionsgeschichte zurückholen.
+- `Seiten/RF-Last-001.aspx` bis `RF-Last-220.aspx` — Lasttest für die Anzeigegrenze und das
+  Nachladen der Liste, angelegt mit `service\tools\New-Testseiten.ps1`.
 
 Die Aufbauskripte liegen unter `service\tools\`: `Probe-Setup.ps1`,
 `Probe-SetupPublishing.ps1`, `Probe-Links.ps1`, `Probe-ListItemUrl.ps1`, `Test-Endpoint.ps1`.
@@ -295,6 +306,28 @@ Danach noch von Hand: auf `/sites/dev` und `/sites/publishing` unter „Websitei
   ist, wäre ein serverseitiger Modus „Bibliothek prüfen" die Antwort für Version 2. Seit dem
   18.08.2026 zeigt er wenigstens seinen Fortschritt an und meldet, wenn er nur einen Teil des
   Ordners berücksichtigt hat.
+
+### Barrierefreiheit des Baums — bekannter Befund, noch offen
+
+Am Quelltext von Fabric 5.21 nachgesehen, nicht vermutet. **Vorhanden**: `Nav` liegt in einer
+`FocusZone` mit senkrechter Richtung, also ein Tabstopp und Pfeiltasten statt eines Tabstopps je
+Eintrag; jeder Eintrag ist ein echter `<button>`; der Aufklapp-Schalter trägt `aria-expanded` und
+die Beschriftung aus `expandButtonAriaLabel`; der vollständige Name steht im `title`; das
+Nachladen wird angesagt, weil `Spinner` mit `role="status"` und `aria-live="polite"` rendert.
+Der Ziehbalken ist mit `role="separator"`, `aria-valuenow`/`-min`/`-max` und Pfeiltasten sauber.
+
+**Es fehlt:**
+
+- Der Baum ist semantisch eine flache Liste: `<nav>` → `<ul role="list">` → `<li role="listitem">`.
+  Kein `role="tree"`, kein `treeitem`, kein `aria-level`. Die Einrückung ist reines `padding-left`
+  (14 Pixel je Ebene) und damit für eine Sprachausgabe unsichtbar.
+- Der gewählte Knoten hat nur die Klasse `is-selected`, kein `aria-current`.
+- Kein Auf- und Zuklappen mit den Pfeiltasten links und rechts.
+- Alle Aufklapp-Schalter tragen dieselbe Beschriftung; Fabric kennt dafür nur eine Zeichenkette.
+
+Billig nachrüstbar wäre `ariaLabel` an `<Nav>` und — über `getNativeProps`, das jedes `aria-*`
+vom `INavLink` durchreicht — ein `aria-current` je Knoten. Echte Baum-Semantik ginge nur mit
+einem eigenen Steuerelement anstelle von `Nav`.
 
 ## Die Testfarm
 

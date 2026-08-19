@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Pivot, PivotItem } from 'office-ui-fabric-react/lib/Pivot';
 import { DetailsList, IColumn, Selection, SelectionMode } from 'office-ui-fabric-react/lib/DetailsList';
+import { Breadcrumb, IBreadcrumbItem } from 'office-ui-fabric-react/lib/Breadcrumb';
 import { CommandBar } from 'office-ui-fabric-react/lib/CommandBar';
 import { IContextualMenuItem } from 'office-ui-fabric-react/lib/ContextualMenu';
 import { MessageBar, MessageBarType } from 'office-ui-fabric-react/lib/MessageBar';
@@ -11,6 +12,8 @@ import * as strings from 'ReferenceFinderWebPartStrings';
 import styles from './ReferenceFinder.module.scss';
 import { IReferenceFinderProps } from './IReferenceFinderProps';
 import { NavigationTree } from './NavigationTree';
+import { LeerHinweis } from './LeerHinweis';
+import { Splitter } from './Splitter';
 import { ReferencePanel } from './ReferencePanel';
 import { DeleteDialog } from './DeleteDialog';
 import { BrokenLinksView } from './BrokenLinksView';
@@ -18,6 +21,17 @@ import { ITreeNode, IFileEntry, NodeKind, IDeleteResult, MAX_DATEIEN } from '../
 import { IReferenceBlock } from '../models/IReference';
 import { SharePointService } from '../services/SharePointService';
 import { ReferenceService } from '../services/ReferenceService';
+
+// Web Part und Layouts-Seite binden dieselbe Komponente ein und teilen sich damit den
+// Schlüssel von selbst - eine einmal gezogene Breite gilt an beiden Stellen.
+const BREITE_SCHLUESSEL: string = 'ReferenceFinder.BaumBreite';
+const BREITE_VORGABE: number = 320;
+const BREITE_MIN: number = 200;
+const BREITE_MAX: number = 640;
+
+// Luft unterhalb des Werkzeugs, damit die Seite nicht bis auf den letzten Bildpunkt gefüllt ist.
+const RAND_UNTEN: number = 24;
+const HOEHE_MIN: number = 300;
 
 export interface IReferenceFinderState {
   nodes: ITreeNode[];
@@ -38,6 +52,11 @@ export interface IReferenceFinderState {
   weitereDateien: boolean;
   /** Steuert nur die Anzeige des Befehls; die eigentliche Prüfung macht SharePoint beim Löschen. */
   mayDelete: boolean;
+  /** Breite der Baumspalte in Pixeln, vom Benutzer ziehbar. */
+  baumBreite: number;
+  /** Gemessener Platz unterhalb des jeweiligen Kastens; 0 bedeutet noch nicht gemessen. */
+  baumHoehe: number;
+  listeHoehe: number;
 }
 
 export default class ReferenceFinder extends React.Component<IReferenceFinderProps, IReferenceFinderState> {
@@ -47,6 +66,8 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
   private columns: IColumn[];
   /** Je Website einmal ermittelt; der Baum wechselt beim Navigieren die Website. */
   private deleteRechte: { [webUrl: string]: boolean } = {};
+  private baumBox: HTMLDivElement;
+  private listeBox: HTMLDivElement;
 
   constructor(props: IReferenceFinderProps) {
     super(props);
@@ -78,7 +99,10 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
       deleting: false,
       deleteResults: [],
       weitereDateien: false,
-      mayDelete: false
+      mayDelete: false,
+      baumBreite: this.leseBreite(),
+      baumHoehe: 0,
+      listeHoehe: 0
     };
   }
 
@@ -98,6 +122,18 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
     this.setState({ nodes: [root] });
     this.loadChildren(root);
     this.loadDeletePermission(this.props.webAbsoluteUrl);
+
+    window.addEventListener('resize', this.hoehenMessen);
+    this.hoehenMessen();
+  }
+
+  public componentWillUnmount(): void {
+    window.removeEventListener('resize', this.hoehenMessen);
+  }
+
+  // Der Platz ändert sich auch ohne Fensteränderung - etwa wenn ein Hinweisbalken erscheint.
+  public componentDidUpdate(): void {
+    this.hoehenMessen();
   }
 
   public render(): JSX.Element {
@@ -107,21 +143,42 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
         {this.renderDeleteResults()}
 
         <div className={styles.layout}>
-          <div className={styles.tree}>
+          <div
+            className={styles.tree}
+            ref={this.setBaumBox}
+            style={{
+              flexBasis: this.state.baumBreite + 'px',
+              maxWidth: this.state.baumBreite + 'px',
+              maxHeight: this.state.baumHoehe > 0 ? this.state.baumHoehe + 'px' : undefined
+            }}
+          >
             <NavigationTree
               nodes={this.state.nodes}
               selectedKey={this.state.selectedNode ? this.state.selectedNode.key : undefined}
               onSelect={this.handleSelectNode}
+              onToggle={this.handleToggleNode}
             />
           </div>
 
+          <Splitter
+            breite={this.state.baumBreite}
+            min={BREITE_MIN}
+            max={BREITE_MAX}
+            onZiehen={this.zieheBaumBreite}
+            onFertig={this.merkeBaumBreite}
+          />
+
           <div className={styles.content}>
+            {this.renderPfad()}
+
             <Pivot>
               <PivotItem linkText={strings.TabContent}>
+                <p className={styles.einleitung}>{strings.ContentIntro}</p>
                 {this.renderFiles()}
               </PivotItem>
 
               <PivotItem linkText={strings.TabBrokenLinks}>
+                <p className={styles.einleitung}>{strings.BrokenLinksIntro}</p>
                 <BrokenLinksView
                   node={this.state.selectedNode}
                   pageSize={this.props.pageSize}
@@ -152,9 +209,67 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
     );
   }
 
+  private leseBreite(): number {
+    try {
+      const wert: number = parseInt(window.localStorage.getItem(BREITE_SCHLUESSEL), 10);
+      return isNaN(wert) ? BREITE_VORGABE : this.begrenze(wert);
+    } catch (e) {
+      // Manche Browsereinstellungen sperren den lokalen Speicher und werfen schon beim Lesen.
+      return BREITE_VORGABE;
+    }
+  }
+
+  private setBaumBox = (element: HTMLDivElement): void => {
+    this.baumBox = element;
+  }
+
+  private setListeBox = (element: HTMLDivElement): void => {
+    this.listeBox = element;
+  }
+
+  private hoehenMessen = (): void => {
+    const baum: number = this.platzUnter(this.baumBox);
+    const liste: number = this.platzUnter(this.listeBox);
+
+    // Ohne diesen Vergleich löste jede Messung ein Rendern aus, das erneut misst.
+    if (Math.abs(baum - this.state.baumHoehe) > 1 || Math.abs(liste - this.state.listeHoehe) > 1) {
+      this.setState({ baumHoehe: baum, listeHoehe: liste });
+    }
+  }
+
+  /** Platz vom oberen Rand des Kastens bis zum unteren Rand des Fensters. */
+  private platzUnter(element: HTMLElement): number {
+    if (!element) {
+      return 0;
+    }
+
+    const oben: number = element.getBoundingClientRect().top;
+    return Math.max(HOEHE_MIN, window.innerHeight - oben - RAND_UNTEN);
+  }
+
+  private begrenze(breite: number): number {
+    return Math.max(BREITE_MIN, Math.min(BREITE_MAX, breite));
+  }
+
+  private zieheBaumBreite = (breite: number): void => {
+    this.setState({ baumBreite: this.begrenze(breite) });
+  }
+
+  private merkeBaumBreite = (breite: number): void => {
+    const wert: number = this.begrenze(breite);
+    this.setState({ baumBreite: wert });
+
+    try {
+      window.localStorage.setItem(BREITE_SCHLUESSEL, String(wert));
+    } catch (e) {
+      // Ist der Speicher gesperrt, gilt die Breite eben nur für diese Sitzung.
+      return;
+    }
+  }
+
   private renderFiles(): JSX.Element {
     if (!this.state.selectedNode || this.state.selectedNode.kind === NodeKind.Web) {
-      return <MessageBar messageBarType={MessageBarType.info}>{strings.NoSelectionLabel}</MessageBar>;
+      return <LeerHinweis symbol='FabricFolderSearch' text={strings.NoSelectionLabel} />;
     }
 
     if (this.state.loadingFiles) {
@@ -207,8 +322,16 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
           </MessageBar>}
 
         {this.state.files.length === 0
-          ? <MessageBar messageBarType={MessageBarType.info}>{strings.EmptyFolderLabel}</MessageBar>
-          : <div className={styles.listScroll}>
+          ? <LeerHinweis symbol='FabricOpenFolderHorizontal' text={strings.EmptyFolderLabel} />
+          // Fabric sucht den Scrollbereich zuerst über dieses Attribut und erst danach über
+          // overflow. Ohne es gewinnt auf Seiten mit SharePoint-eigenem Gerüst dessen Kasten,
+          // und die Liste lädt beim Scrollen keine weiteren Zeilen nach.
+          : <div
+            className={styles.listScroll}
+            data-is-scrollable='true'
+            ref={this.setListeBox}
+            style={{ maxHeight: this.state.listeHoehe > 0 ? this.state.listeHoehe + 'px' : undefined }}
+          >
             <DetailsList
               items={this.state.files}
               columns={this.columns}
@@ -224,6 +347,45 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
           </div>}
       </div>
     );
+  }
+
+  private renderPfad(): JSX.Element {
+    if (!this.state.selectedNode) {
+      return undefined;
+    }
+
+    const pfad: ITreeNode[] = this.pfadZu(this.state.nodes, this.state.selectedNode.key);
+    const eintraege: IBreadcrumbItem[] = pfad.map((knoten: ITreeNode, i: number) => ({
+      key: knoten.key,
+      text: knoten.title,
+      isCurrentItem: i === pfad.length - 1,
+      onClick: (ev?: React.MouseEvent<HTMLElement>) => this.handlePfadKlick(ev, knoten)
+    }));
+
+    return (
+      <Breadcrumb
+        className={styles.pfad}
+        items={eintraege}
+        maxDisplayedItems={4}
+        ariaLabel={strings.PathLabel}
+      />
+    );
+  }
+
+  /** Kette von der Wurzel bis zum Knoten; leer, wenn er nicht im Baum steht. */
+  private pfadZu(nodes: ITreeNode[], key: string): ITreeNode[] {
+    for (let i: number = 0; i < nodes.length; i++) {
+      if (nodes[i].key === key) {
+        return [nodes[i]];
+      }
+
+      const tiefer: ITreeNode[] = this.pfadZu(nodes[i].children, key);
+      if (tiefer.length > 0) {
+        return [nodes[i]].concat(tiefer);
+      }
+    }
+
+    return [];
   }
 
   private renderDeleteResults(): JSX.Element {
@@ -329,13 +491,32 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
       this.loadFiles(node);
     }
 
+    // Der Name wählt aus und klappt auf. Zugeklappt wird nur über das Chevron - sonst schlösse
+    // ein zweiter Klick auf denselben Knoten den halben Baum, während die Auswahl bestehen bleibt.
     if (!node.loaded && !node.loading) {
       node.expanded = true;
       this.loadChildren(node);
-    } else if (node.children.length > 0) {
-      node.expanded = !node.expanded;
+    } else if (!node.expanded) {
+      node.expanded = true;
       this.refreshTree();
     }
+  }
+
+  private handlePfadKlick = (ev: React.MouseEvent<HTMLElement>, node: ITreeNode): void => {
+    this.verhindereAbsenden(ev);
+    this.handleSelectNode(node);
+  }
+
+  /** Das Chevron klappt nur auf und zu; die Auswahl bleibt, wo sie ist. */
+  private handleToggleNode = (node: ITreeNode): void => {
+    if (!node.loaded && !node.loading) {
+      node.expanded = true;
+      this.loadChildren(node);
+      return;
+    }
+
+    node.expanded = !node.expanded;
+    this.refreshTree();
   }
 
   /**

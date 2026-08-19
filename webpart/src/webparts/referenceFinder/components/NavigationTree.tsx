@@ -9,25 +9,32 @@ export interface INavigationTreeProps {
   nodes: ITreeNode[];
   selectedKey: string;
   onSelect: (node: ITreeNode) => void;
+  onToggle: (node: ITreeNode) => void;
 }
 
 /**
  * Baum der Websitesammlung: Websites, ihre Bibliotheken und Ordner, bei Bedarf nachgeladen.
- * Das Nav-Steuerelement von Fabric 5 kennt kein Aufklapp-Ereignis, deshalb wählt ein Klick
- * gleichzeitig aus und klappt auf.
+ * Der Name wählt aus und klappt auf, das Chevron klappt auf und zu.
  */
 export class NavigationTree extends React.Component<INavigationTreeProps, {}> {
   public render(): JSX.Element {
     const groups: INavLinkGroup[] = [{ links: this.props.nodes.map((n: ITreeNode) => this.toLink(n)) }];
 
+    // Fabric schreibt den Aufklappzustand des Chevrons in sein eigenes Link-Objekt und bietet dafür
+    // kein Ereignis an. Da toLink() bei jedem Rendern alle Links neu aus dem Knoten baut, ginge diese
+    // Änderung beim nächsten Rendern verloren. Der Klick wird deshalb in der Auffangphase abgegriffen
+    // und auf den Knoten umgelegt. Fabrics eigener Rückruf läuft danach weiter - er ruft
+    // preventDefault auf, und das verhindert auf der Layouts-Seite das Absenden des Formulars.
     return (
-      <Nav
-        groups={groups}
-        selectedKey={this.props.selectedKey}
-        expandButtonAriaLabel={strings.ExpandLabel}
-        onLinkClick={this.handleClick}
-        onRenderLink={this.renderLink}
-      />
+      <div onClickCapture={this.handleChevron}>
+        <Nav
+          groups={groups}
+          selectedKey={this.props.selectedKey}
+          expandButtonAriaLabel={strings.ExpandLabel}
+          onLinkClick={this.handleClick}
+          onRenderLink={this.renderLink}
+        />
+      </div>
     );
   }
 
@@ -39,8 +46,35 @@ export class NavigationTree extends React.Component<INavigationTreeProps, {}> {
       icon: this.iconFor(node.kind),
       isExpanded: node.expanded,
       loading: node.loading,
+      // getNativeProps reicht data-* an den Eintrag durch; darauf findet der Chevron-Klick zurück.
+      'data-rf-key': node.key,
       links: node.children.length > 0 ? node.children.map((c: ITreeNode) => this.toLink(c)) : undefined
     };
+  }
+
+  private handleChevron = (event: React.MouseEvent<HTMLElement>): void => {
+    const schalter: Element = this.chevronVon(event.target as Element);
+    if (!schalter || !schalter.parentElement) {
+      return;
+    }
+
+    const node: ITreeNode = this.findNode(this.props.nodes, schalter.parentElement.getAttribute('data-rf-key'));
+    if (node) {
+      this.props.onToggle(node);
+    }
+  }
+
+  /** Getroffen wird meist das Symbol im Schalter, nicht der Schalter selbst. */
+  private chevronVon(element: Element): Element {
+    let lauf: Element = element;
+    for (let i: number = 0; lauf && i < 3; i++) {
+      if (String(lauf.className || '').indexOf('ms-Nav-chevronButton') >= 0) {
+        return lauf;
+      }
+      lauf = lauf.parentElement;
+    }
+
+    return undefined;
   }
 
   /** Baut den Standardtext nicht nach, sondern nutzt ihn - sonst gingen Fabrics Auslassungspunkte verloren. */

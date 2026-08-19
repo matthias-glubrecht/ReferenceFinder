@@ -9,6 +9,7 @@ import { ITreeNode, IFileEntry, NodeKind, MAX_DATEIEN } from '../models/IBrowse'
 import { IReferenceBlock, IReferenceRow, IRawLink } from '../models/IReference';
 import { SharePointService } from '../services/SharePointService';
 import { ReferenceService } from '../services/ReferenceService';
+import { LeerHinweis } from './LeerHinweis';
 import styles from './ReferenceFinder.module.scss';
 
 export interface IBrokenLinksViewProps {
@@ -67,22 +68,16 @@ export class BrokenLinksView extends React.Component<IBrokenLinksViewProps, IBro
 
   public render(): JSX.Element {
     const node: ITreeNode = this.props.node;
-    const canScan: boolean = !!node && node.kind !== NodeKind.Web;
+
+    if (!node || node.kind === NodeKind.Web) {
+      return <LeerHinweis symbol='FabricFolderSearch' text={strings.BrokenLinksNoSelectionLabel} />;
+    }
 
     return (
       <div>
-        <p>{strings.BrokenLinksIntro}</p>
-
-        {canScan
-          ? <p>
-            <strong>{this.selectionLabel(node)}:</strong> {node.title}
-            <span style={{ color: '#666' }}> ({node.serverRelativeUrl})</span>
-          </p>
-          : <MessageBar messageBarType={MessageBarType.warning}>{strings.BrokenLinksNoSelectionLabel}</MessageBar>}
-
         <PrimaryButton
           text={strings.BrokenLinksScanLabel}
-          disabled={!canScan || this.state.scanning}
+          disabled={this.state.scanning}
           onClick={this.scan}
         />
 
@@ -119,12 +114,6 @@ export class BrokenLinksView extends React.Component<IBrokenLinksViewProps, IBro
           </div>}
       </div>
     );
-  }
-
-  private selectionLabel(node: ITreeNode): string {
-    return node.kind === NodeKind.Folder
-      ? strings.BrokenLinksSelectedFolderLabel
-      : strings.BrokenLinksSelectedLabel;
   }
 
   private leererStand(): IBrokenLinksViewState {

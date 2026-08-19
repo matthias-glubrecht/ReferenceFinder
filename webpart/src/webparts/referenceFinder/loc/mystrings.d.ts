@@ -5,6 +5,8 @@ declare interface IReferenceFinderWebPartStrings {
   ShowHiddenLibrariesFieldLabel: string;
 
   ExpandLabel: string;
+  SplitterLabel: string;
+  PathLabel: string;
   TreeLoadingLabel: string;
   MoreFilesLabel: string;
   ShowAllFilesLabel: string;
@@ -14,13 +16,13 @@ declare interface IReferenceFinderWebPartStrings {
   InvalidServiceRequestLabel: string;
   TargetNotFoundLabel: string;
   AccessDeniedLabel: string;
-  BrokenLinksSelectedFolderLabel: string;
   BrokenLinksScanAllLabel: string;
   BrokenLinksIncompleteLabel: string;
   BrokenLinksProgressLabel: string;
 
   TabContent: string;
   TabBrokenLinks: string;
+  ContentIntro: string;
 
   CommandCheckReferences: string;
   CommandDelete: string;
@@ -71,7 +73,6 @@ declare interface IReferenceFinderWebPartStrings {
   BrokenLinksIntro: string;
   BrokenLinksScanLabel: string;
   BrokenLinksNoneLabel: string;
-  BrokenLinksSelectedLabel: string;
   BrokenLinksNoSelectionLabel: string;
   BrokenLinksScannedLabel: string;
 

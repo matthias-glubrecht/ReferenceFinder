@@ -1,8 +1,8 @@
 # Inhalte und Verweise — SPFx-Web-Part
 
-Web Part für SharePoint 2019 (on premises), mit dem Redakteure Dateien durchsuchen, deren
-Verweise prüfen und sie anschließend sicher löschen können. Es ist die Oberfläche zum
-ReferenceFinder-Dienst im Ordner [`..\service`](../service).
+Web Part für SharePoint 2019 und Subscription Edition (on premises), mit dem Redakteure Dateien
+durchsuchen, deren Verweise prüfen und sie anschließend sicher löschen können. Es ist die
+Oberfläche zum ReferenceFinder-Dienst im Ordner [`..\service`](../service).
 
 ## Voraussetzungen
 
@@ -65,6 +65,8 @@ src\webparts\referenceFinder\
   components\
     ReferenceFinder.tsx          Zustand und Zusammenspiel der Teile
     NavigationTree.tsx           Baum aus Websites, Bibliotheken und Ordnern
+    Splitter.tsx                 ziehbare Breite des Baums, gemerkt im lokalen Speicher
+    LeerHinweis.tsx              ruhige Fläche, wenn nichts ausgewählt oder nichts vorhanden ist
     ReferencePanel.tsx           Verweise zu einer Datei
     DeleteDialog.tsx             Warnung und Bestätigung vor dem Löschen
     BrokenLinksView.tsx          Bericht über defekte Verweise
@@ -82,5 +84,5 @@ Der Dienst entnimmt die Websitesammlung der URL, unter der er aufgerufen wird. `
 zeigt auf die Stammwebsitesammlung, und dann findet der Dienst die Datei nicht.
 
 **Die Sprache ist in `config/config.json` fest auf `de-de` verdrahtet.** SPFx 1.4.1 löst die
-Oberflächensprache auf SharePoint 2019 nicht zuverlässig auf und fällt sonst auf `en-us` zurück,
-obwohl Farm, Profil und Browser auf Deutsch stehen.
+Oberflächensprache auf SharePoint 2019 und Subscription Edition nicht zuverlässig auf und fällt
+sonst auf `en-us` zurück, obwohl Farm, Profil und Browser auf Deutsch stehen.

@@ -7,6 +7,7 @@ define([], function() {
 
     "TabContent": "Content",
     "TabBrokenLinks": "Broken links",
+    "ContentIntro": "Shows the files in the selected library or folder and, on request, which pages use them.",
 
     "CommandCheckReferences": "Check references",
     "CommandDelete": "Delete",
@@ -57,8 +58,6 @@ define([], function() {
     "BrokenLinksIntro": "Checks every page in the selected library for links that point nowhere.",
     "BrokenLinksScanLabel": "Scan library",
     "BrokenLinksNoneLabel": "No broken links were found.",
-    "BrokenLinksSelectedLabel": "Selected library",
-    "BrokenLinksSelectedFolderLabel": "Selected folder",
     "BrokenLinksNoSelectionLabel": "Pick a library or a folder in the tree. The report cannot be built for a whole site.",
     "BrokenLinksScannedLabel": "pages checked",
     "BrokenLinksScanAllLabel": "Check all",
@@ -66,6 +65,8 @@ define([], function() {
     "BrokenLinksProgressLabel": "Checking batch {0} of {1} ...",
 
     "ExpandLabel": "Expand",
+    "SplitterLabel": "Resize the navigation pane - drag or use the arrow keys",
+    "PathLabel": "Path of the selected folder",
     "TreeLoadingLabel": "Loading content",
     "MoreFilesLabel": "Only the first {0} files are shown. This folder contains more.",
     "ShowAllFilesLabel": "Show all",

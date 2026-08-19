@@ -7,6 +7,7 @@ define([], function () {
 
     TabContent: "Inhalte",
     TabBrokenLinks: "Defekte Verweise",
+    ContentIntro: "Zeigt die Dateien der gewählten Bibliothek oder des Ordners und auf Wunsch, welche Seiten sie verwenden.",
 
     CommandCheckReferences: "Verweise prüfen",
     CommandDelete: "Löschen",
@@ -57,8 +58,6 @@ define([], function () {
     BrokenLinksIntro: "Prüft alle Seiten der gewählten Bibliothek auf Verweise, die ins Leere zeigen.",
     BrokenLinksScanLabel: "Bibliothek prüfen",
     BrokenLinksNoneLabel: "Es wurden keine defekten Verweise gefunden.",
-    BrokenLinksSelectedLabel: "Gewählte Bibliothek",
-    BrokenLinksSelectedFolderLabel: "Gewählter Ordner",
     BrokenLinksNoSelectionLabel: "Bitte im Baum eine Bibliothek oder einen Ordner wählen. Für eine Website als Ganzes lässt sich der Bericht nicht erstellen.",
     BrokenLinksScannedLabel: "geprüfte Seiten",
     BrokenLinksScanAllLabel: "Alle prüfen",
@@ -66,6 +65,8 @@ define([], function () {
     BrokenLinksProgressLabel: "Block {0} von {1} wird geprüft ...",
 
     ExpandLabel: "Erweitern",
+    SplitterLabel: "Breite des Navigationsbereichs ändern - ziehen oder mit den Pfeiltasten",
+    PathLabel: "Pfad des ausgewählten Ordners",
     TreeLoadingLabel: "Inhalt wird geladen",
     MoreFilesLabel: "Es werden nur die ersten {0} Dateien angezeigt. Dieser Ordner enthält weitere.",
     ShowAllFilesLabel: "Alle anzeigen",

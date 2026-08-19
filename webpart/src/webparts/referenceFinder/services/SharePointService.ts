@@ -50,9 +50,9 @@ interface ISpPermissionsDto {
 const DELETE_LIST_ITEMS: number = 0x8;
 
 /**
- * SharePoint 2019 spricht OData 3.0. SPHttpClient setzt von sich aus 4.0, was die REST-Schnittstelle
- * mit HTTP 406 ablehnt. Der Header muss deshalb ausdrücklich gesetzt werden - ein leerer Wert geht
- * nicht, den prüft SPHttpClient und wirft noch vor dem Absenden.
+ * SharePoint 2019 und Subscription Edition sprechen OData 3.0. SPHttpClient setzt von sich aus 4.0,
+ * was die REST-Schnittstelle mit HTTP 406 ablehnt. Der Header muss deshalb ausdrücklich gesetzt
+ * werden - ein leerer Wert geht nicht, den prüft SPHttpClient und wirft noch vor dem Absenden.
  */
 const REST_HEADERS: IHttpHeaders = {
   'Accept': 'application/json;odata=nometadata',
