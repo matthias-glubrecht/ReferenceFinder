@@ -1,5 +1,9 @@
 /** Knoten des Navigationsbaums und der Dateiliste, gefüllt über normales SharePoint-REST. */
 
+// Obergrenze für „Alle anzeigen“ und „Alle prüfen“. Entspricht der Listenansichtsschwelle von
+// SharePoint; darüber hinaus liefert eine Bibliothek ohnehin nichts mehr am Stück.
+export const MAX_DATEIEN: number = 5000;
+
 export enum NodeKind {
   Web = 0,
   Library = 1,
@@ -16,6 +20,8 @@ export interface ITreeNode {
   webUrl: string;
   children: ITreeNode[];
   loaded: boolean;
+  /** Kinder werden gerade geholt; der Baum zeigt dafür ein Wartezeichen am Knoten. */
+  loading: boolean;
   expanded: boolean;
 }
 

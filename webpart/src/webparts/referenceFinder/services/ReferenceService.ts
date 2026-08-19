@@ -1,14 +1,54 @@
 import * as strings from 'ReferenceFinderWebPartStrings';
 import { IHttpClient, IHttpResponse } from '../models/IHttpClient';
-import { IReferenceBlock, IReferenceResponse, ReferenceDirection } from '../models/IReference';
+import {
+  IReferenceBlock, IReferenceError, IReferenceRequest, IReferenceResponse, ReferenceDirection
+} from '../models/IReference';
 
 interface IServiceErrorEnvelope {
-  error: string;
-  code: string;
+  error: IReferenceError;
 }
 
 /** Muss mit MaxTargetsPerRequest im FindReferencesHandler übereinstimmen. */
 const MAX_FILES_PER_CALL: number = 50;
+
+/**
+ * Ordnet einen Fehlercode des Dienstes einer deutschen Meldung zu. Unbekannte Codes behalten
+ * bewusst den englischen Diensttext: Lieber eine fremdsprachige Aussage als gar keine.
+ */
+export function describeReferenceError(error: IReferenceError): string {
+  const text: string = codeToText(error.code) || error.message;
+  return error.value ? text + ' (' + error.value + ')' : text;
+}
+
+function codeToText(code: string): string {
+  switch (code) {
+    case 'AccessDenied':
+    case 'AnonymousDenied':
+      return strings.AccessDeniedLabel;
+    case 'NotFound':
+      return strings.TargetNotFoundLabel;
+    case 'NoSharePointContext':
+      return strings.ServiceNotConfiguredLabel;
+    case 'MethodNotAllowed':
+      return strings.RequestNotSupportedLabel;
+    case 'UnexpectedError':
+      return strings.ErrorGenericLabel;
+    case 'MissingFileParameter':
+    case 'TooManyFileParameters':
+    case 'EmptyFileParameter':
+    case 'InvalidFileParameter':
+    case 'FileOutsideSiteCollection':
+    case 'InvalidDirectionParameter':
+    case 'InvalidPagesOnlyParameter':
+    case 'InvalidRowLimitParameter':
+    case 'EmptyRequestBody':
+    case 'MalformedRequestBody':
+    case 'InvalidRequest':
+      return strings.InvalidServiceRequestLabel;
+    default:
+      return undefined;
+  }
+}
 
 /**
  * Zugriff auf den ReferenceFinder-Dienst. Der Endpunkt wird aus der URL der Websitesammlung
@@ -28,15 +68,19 @@ export class ReferenceService {
   public findReferences(
     fileUrls: string[],
     direction: ReferenceDirection,
-    pagesOnly: boolean): Promise<IReferenceBlock[]> {
+    pagesOnly: boolean,
+    onProgress?: (fertig: number, gesamt: number) => void): Promise<IReferenceBlock[]> {
 
     const chunks: string[][] = this.chunk(fileUrls, MAX_FILES_PER_CALL);
     const collected: IReferenceBlock[] = [];
 
     // Bewusst nacheinander: Mehrere Blöcke sind selten, und so bleibt die Last auf der Farm berechenbar.
     let pending: Promise<void> = Promise.resolve();
-    chunks.forEach((chunk: string[]) => {
+    chunks.forEach((chunk: string[], index: number) => {
       pending = pending.then(() => {
+        if (onProgress) {
+          onProgress(index + 1, chunks.length);
+        }
         return this.callOnce(chunk, direction, pagesOnly).then((blocks: IReferenceBlock[]) => {
           blocks.forEach((block: IReferenceBlock) => collected.push(block));
         });
@@ -46,20 +90,28 @@ export class ReferenceService {
     return pending.then(() => collected);
   }
 
+  /**
+   * Bewusst POST: Als Abfragezeichenfolge sprengen 50 Dateipfade die Längengrenze der
+   * IIS-Anfragefilterung. SharePoint antwortet dann mit 404, obwohl der Dienst einwandfrei läuft.
+   */
   private callOnce(
     fileUrls: string[],
     direction: ReferenceDirection,
     pagesOnly: boolean): Promise<IReferenceBlock[]> {
 
-    const params: string[] = [];
-    fileUrls.forEach((fileUrl: string) => params.push('file=' + encodeURIComponent(fileUrl)));
-    params.push('direction=' + direction);
-    params.push('pagesOnly=' + (pagesOnly ? 'true' : 'false'));
+    const anfrage: IReferenceRequest = {
+      files: fileUrls,
+      direction: direction,
+      pagesOnly: pagesOnly
+    };
 
-    const requestUrl: string = this.endpoint + '?' + params.join('&');
+    const kopfzeilen: { [name: string]: string } = {
+      'Accept': 'application/json',
+      'Content-type': 'application/json'
+    };
 
     return this.client
-      .get(requestUrl, { 'Accept': 'application/json' })
+      .post(this.endpoint, kopfzeilen, JSON.stringify(anfrage))
       .then((response: IHttpResponse) => {
         if (!response.ok) {
           return response.text().then((body: string) => {
@@ -70,22 +122,26 @@ export class ReferenceService {
       });
   }
 
+  /**
+   * Zuerst den Rumpf auswerten, dann erst den Statuscode deuten. Andersherum würde jedes 404 als
+   * fehlende Farmlösung gemeldet - auch ein echtes NotFound des Dienstes.
+   */
   private describeFailure(body: string, status: number): string {
+    try {
+      const parsed: IServiceErrorEnvelope = JSON.parse(body);
+      if (parsed && parsed.error && parsed.error.code) {
+        return describeReferenceError(parsed.error);
+      }
+    } catch (e) {
+      // Kein Dienstfehler, also nach Statuscode weiter unten.
+    }
+
     if (status === 404) {
       return strings.ServiceNotFoundLabel;
     }
 
     if (status === 401 || status === 403) {
       return strings.AccessDeniedLabel;
-    }
-
-    try {
-      const parsed: IServiceErrorEnvelope = JSON.parse(body);
-      if (parsed && parsed.error) {
-        return parsed.error;
-      }
-    } catch (e) {
-      // Fällt auf den reinen Statuscode zurück.
     }
 
     return 'HTTP ' + status;

@@ -61,9 +61,19 @@ define([], function() {
     "BrokenLinksSelectedFolderLabel": "Selected folder",
     "BrokenLinksNoSelectionLabel": "Pick a library or a folder in the tree. The report cannot be built for a whole site.",
     "BrokenLinksScannedLabel": "pages checked",
+    "BrokenLinksScanAllLabel": "Check all",
+    "BrokenLinksIncompleteLabel": "Only the first {0} files of this folder were considered - there are more. The result is therefore incomplete.",
+    "BrokenLinksProgressLabel": "Checking batch {0} of {1} ...",
 
     "ExpandLabel": "Expand",
+    "TreeLoadingLabel": "Loading content",
+    "MoreFilesLabel": "Only the first {0} files are shown. This folder contains more.",
+    "ShowAllFilesLabel": "Show all",
     "ServiceNotFoundLabel": "The ReferenceFinder service was not found (404). Is the farm solution ReferenceFinder.wsp deployed?",
+    "ServiceNotConfiguredLabel": "The ReferenceFinder service could not determine the SharePoint context. Please check the farm solution deployment.",
+    "RequestNotSupportedLabel": "The ReferenceFinder service rejected the request because it does not support this kind of call.",
+    "InvalidServiceRequestLabel": "The request to the ReferenceFinder service was invalid.",
+    "TargetNotFoundLabel": "The file was not found.",
     "AccessDeniedLabel": "You do not have sufficient permissions for this.",
     "ErrorGenericLabel": "An error occurred."
   }

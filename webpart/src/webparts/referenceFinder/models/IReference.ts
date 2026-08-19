@@ -74,6 +74,8 @@ export interface IReferenceTarget {
 export interface IReferenceError {
   message: string;
   code: string;
+  /** Der auslösende Wert, meist die beanstandete Datei-URL. Nur bei Parameterfehlern gesetzt. */
+  value?: string;
 }
 
 /** Ein Block je angefragter Datei, in der Reihenfolge der Anfrage. */
@@ -86,6 +88,13 @@ export interface IReferenceBlock {
 
 export interface IReferenceResponse {
   value: IReferenceBlock[];
+}
+
+/** Rumpf der POST-Anfrage. Die Feldnamen müssen zu JsonRequest im Handler passen. */
+export interface IReferenceRequest {
+  files: string[];
+  direction: ReferenceDirection;
+  pagesOnly: boolean;
 }
 
 export type ReferenceDirection = 'backward' | 'forward' | 'both';

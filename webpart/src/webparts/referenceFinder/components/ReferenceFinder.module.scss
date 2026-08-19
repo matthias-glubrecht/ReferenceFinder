@@ -1,5 +1,11 @@
 @import '~@microsoft/sp-office-ui-fabric-core/dist/sass/SPFabricCore.scss';
 
+// Höhe, die oberhalb des Werkzeugs verbraucht wird: Suite-Leiste, Titelzeile und Seitenrahmen.
+// Die Liste steht zusätzlich unter Pivot und CommandBar, deshalb der größere Abzug.
+$rf-baum-hoehe: calc(100vh - 240px);
+$rf-liste-hoehe: calc(100vh - 330px);
+$rf-mindesthoehe: 300px;
+
 .referenceFinder {
   // Klassische Seiten setzen box-sizing nicht global, moderne schon. Fabric rechnet mit
   // border-box: die Navigationseinträge bekommen ihre Einrückung als padding-left bei
@@ -20,12 +26,66 @@
     max-width: 260px;
     border-right: 1px solid $ms-color-neutralLight;
     padding-right: 8px;
+    // Ohne eigenen Scrollbereich schiebt ein langer Baum die Dateiliste und die Befehlsleiste
+    // aus dem Bild.
+    overflow-y: auto;
+    max-height: $rf-baum-hoehe;
+    min-height: $rf-mindesthoehe;
+
+    // Fabric hängt die Auswahlmarkierung an die Verweis- UND an die Chevron-Schaltfläche
+    // (Nav.scss: .compositeLinkIsSelected .link:after, .compositeLinkIsSelected .chevronButton:after).
+    // Bei einem aufklappbaren Knoten gibt es beide, also erscheinen zwei blaue Streifen.
+    // Abgeschaltet wird der des Chevrons: Die Verweis-Schaltfläche gibt es an jedem Knoten,
+    // damit steht der Streifen mit und ohne Kinder an derselben Stelle.
+    :global(.ms-Nav-compositeLink.is-selected) :global(.ms-Nav-chevronButton)::after {
+      display: none;
+    }
+  }
+
+  // Der Knotentext bringt eigene Auslassungspunkte mit; min-width 0 lässt ihn schrumpfen,
+  // statt das Wartezeichen aus der Spalte zu drängen.
+  .nodeLoading {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+
+    :global(.ms-Spinner) {
+      margin-left: 8px;
+      flex: 0 0 auto;
+    }
   }
 
   .content {
     flex: 1 1 auto;
     padding-left: 12px;
     min-width: 0;
+  }
+
+  // Umschließt nur die Liste. Pivot und Befehlsleiste stehen darüber und bleiben damit sichtbar.
+  .listScroll {
+    overflow: auto;
+    max-height: $rf-liste-hoehe;
+
+    // Fabric setzt mit seinem Vorgabewert constrainMode=horizontalConstrained overflow-x auf auto.
+    // Sobald eine Achse nicht visible ist, behandelt der Browser die andere ebenfalls als auto -
+    // die Liste wird damit selbst zum Scrollkasten. Ein klebendes Element klebt aber immer am
+    // nächstgelegenen scrollenden Vorfahren, und der scrollt hier nicht. Ohne diese Zeile wandert
+    // der Spaltenkopf mit.
+    :global(.ms-DetailsList) {
+      overflow: visible;
+    }
+
+    // Fabric legt den Spaltenkopf in eine eigene, klassenlose Hülle, die genauso hoch ist wie er
+    // selbst. Ein klebendes Element darf sich aber nur innerhalb seines eigenen Umgebungsblocks
+    // bewegen - dort ist kein Weg, also klebt der Kopf und verschwindet trotzdem. Kleben muss
+    // deshalb die Hülle: Ihr Umgebungsblock ist die ganze Liste.
+    // Der Hintergrund ist Pflicht, sonst scheinen die Zeilen durch.
+    :global([role='grid']) > :global([role='presentation']:first-child) {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: $ms-color-white;
+    }
   }
 }
 

@@ -61,9 +61,19 @@ define([], function () {
     BrokenLinksSelectedFolderLabel: "Gewählter Ordner",
     BrokenLinksNoSelectionLabel: "Bitte im Baum eine Bibliothek oder einen Ordner wählen. Für eine Website als Ganzes lässt sich der Bericht nicht erstellen.",
     BrokenLinksScannedLabel: "geprüfte Seiten",
+    BrokenLinksScanAllLabel: "Alle prüfen",
+    BrokenLinksIncompleteLabel: "Berücksichtigt wurden nur die ersten {0} Dateien dieses Ordners - es gibt weitere. Das Ergebnis ist deshalb unvollständig.",
+    BrokenLinksProgressLabel: "Block {0} von {1} wird geprüft ...",
 
     ExpandLabel: "Erweitern",
+    TreeLoadingLabel: "Inhalt wird geladen",
+    MoreFilesLabel: "Es werden nur die ersten {0} Dateien angezeigt. Dieser Ordner enthält weitere.",
+    ShowAllFilesLabel: "Alle anzeigen",
     ServiceNotFoundLabel: "Der ReferenceFinder-Dienst wurde nicht gefunden (404). Ist die Farmlösung ReferenceFinder.wsp bereitgestellt?",
+    ServiceNotConfiguredLabel: "Der ReferenceFinder-Dienst konnte den SharePoint-Kontext nicht ermitteln. Bitte die Bereitstellung der Farmlösung prüfen.",
+    RequestNotSupportedLabel: "Der ReferenceFinder-Dienst hat die Anfrage abgelehnt, weil er diese Art von Aufruf nicht unterstützt.",
+    InvalidServiceRequestLabel: "Die Anfrage an den ReferenceFinder-Dienst war ungültig.",
+    TargetNotFoundLabel: "Die Datei wurde nicht gefunden.",
     AccessDeniedLabel: "Dafür fehlen Ihnen die nötigen Berechtigungen.",
     ErrorGenericLabel: "Es ist ein Fehler aufgetreten."
   };

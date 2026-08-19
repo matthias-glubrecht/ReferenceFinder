@@ -24,16 +24,22 @@ export class FetchHttpClient implements IHttpClient {
   }
 
   /** Der Digest wird je Schreibaufruf frisch geholt - ein zwischengespeicherter läuft ab. */
-  public post(url: string, headers: IHttpHeaders): Promise<IHttpResponse> {
+  public post(url: string, headers: IHttpHeaders, body?: string): Promise<IHttpResponse> {
     return this.requestDigest().then((digest: string) => {
       const kopf: Headers = this.toHeaders(headers);
       kopf.append('X-RequestDigest', digest);
 
-      return fetch(url, {
+      const einstellungen: RequestInit = {
         method: 'POST',
         credentials: 'same-origin',
         headers: kopf
-      });
+      };
+
+      if (body !== undefined) {
+        einstellungen.body = body;
+      }
+
+      return fetch(url, einstellungen);
     });
   }
 

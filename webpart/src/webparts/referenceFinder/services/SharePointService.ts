@@ -187,6 +187,7 @@ export class SharePointService {
       webUrl: webUrl,
       children: [],
       loaded: false,
+      loading: false,
       expanded: false
     };
   }

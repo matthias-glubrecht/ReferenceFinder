@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { Nav, INavLink, INavLinkGroup } from 'office-ui-fabric-react/lib/Nav';
+import { Spinner, SpinnerSize } from 'office-ui-fabric-react/lib/Spinner';
 import * as strings from 'ReferenceFinderWebPartStrings';
+import styles from './ReferenceFinder.module.scss';
 import { ITreeNode, NodeKind } from '../models/IBrowse';
 
 export interface INavigationTreeProps {
@@ -24,6 +26,7 @@ export class NavigationTree extends React.Component<INavigationTreeProps, {}> {
         selectedKey={this.props.selectedKey}
         expandButtonAriaLabel={strings.ExpandLabel}
         onLinkClick={this.handleClick}
+        onRenderLink={this.renderLink}
       />
     );
   }
@@ -35,8 +38,23 @@ export class NavigationTree extends React.Component<INavigationTreeProps, {}> {
       url: undefined,
       icon: this.iconFor(node.kind),
       isExpanded: node.expanded,
+      loading: node.loading,
       links: node.children.length > 0 ? node.children.map((c: ITreeNode) => this.toLink(c)) : undefined
     };
+  }
+
+  /** Baut den Standardtext nicht nach, sondern nutzt ihn - sonst gingen Fabrics Auslassungspunkte verloren. */
+  private renderLink = (link?: INavLink, defaultRender?: (item?: INavLink) => JSX.Element): JSX.Element => {
+    if (!link.loading) {
+      return defaultRender(link);
+    }
+
+    return (
+      <div className={styles.nodeLoading}>
+        {defaultRender(link)}
+        <Spinner size={SpinnerSize.xSmall} ariaLabel={strings.TreeLoadingLabel} />
+      </div>
+    );
   }
 
   private iconFor(kind: NodeKind): string {

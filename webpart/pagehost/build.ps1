@@ -48,7 +48,14 @@ finally {
 
 # Die Klassennamen im Bündel tragen den Hash aus genau diesem gulp-Lauf; deshalb muss das
 # Stylesheet aus demselben Lauf stammen.
-Copy-Item $cssQuelle (Join-Path $ziel 'reference-finder-page.css') -Force
+#
+# SPFx hinterlegt Themenfarben als Platzhalter "[theme:name, default: #wert]" und löst sie erst
+# im Ladeprogramm des Web Parts auf. Die Layouts-Seite bindet die Datei dagegen unverändert per
+# <link> ein - dort ist der Platzhalter ungültiges CSS, und der Browser verwirft die ganze
+# Deklaration stillschweigend. Deshalb hier auf den Vorgabewert zurückschreiben.
+$css = [IO.File]::ReadAllText($cssQuelle)
+$css = [regex]::Replace($css, '"\[theme:[^,\]]+,\s*default:\s*([^\]]+)\]"', '$1')
+[IO.File]::WriteAllText((Join-Path $ziel 'reference-finder-page.css'), $css, (New-Object Text.UTF8Encoding($false)))
 
 Write-Host ''
 foreach ($datei in @('reference-finder-page.js', 'reference-finder-page.css')) {

@@ -18,5 +18,5 @@ export interface IHttpHeaders {
 
 export interface IHttpClient {
   get(url: string, headers: IHttpHeaders): Promise<IHttpResponse>;
-  post(url: string, headers: IHttpHeaders): Promise<IHttpResponse>;
+  post(url: string, headers: IHttpHeaders, body?: string): Promise<IHttpResponse>;
 }

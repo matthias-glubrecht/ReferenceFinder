@@ -16,6 +16,20 @@ declare const _spPageContextInfo: ISpPageContextInfo;
 const WURZEL_ID: string = 'referenceFinderRoot';
 const DATEIEN_JE_ORDNER: number = 200;
 
+/**
+ * Die Anwendungsseite hat keinen Eigenschaftenbereich. Der Abfrageparameter ist deshalb das
+ * Gegenstück zum Regler des Web Parts: Default.aspx?dateien=500
+ */
+function dateienGrenze(): number {
+  const treffer: RegExpExecArray = /[?&]dateien=(\d+)/i.exec(location.search);
+  if (!treffer) {
+    return DATEIEN_JE_ORDNER;
+  }
+
+  const wert: number = parseInt(treffer[1], 10);
+  return wert > 0 ? wert : DATEIEN_JE_ORDNER;
+}
+
 function starten(): void {
   const wurzel: HTMLElement = document.getElementById(WURZEL_ID);
   if (!wurzel) {
@@ -35,8 +49,7 @@ function starten(): void {
     siteAbsoluteUrl: _spPageContextInfo.siteAbsoluteUrl,
     webAbsoluteUrl: _spPageContextInfo.webAbsoluteUrl,
     webTitle: _spPageContextInfo.webTitle,
-    pageSize: DATEIEN_JE_ORDNER,
-    showHiddenLibraries: false
+    pageSize: dateienGrenze(),    showHiddenLibraries: false
   };
 
   ReactDom.render(React.createElement(ReferenceFinder, props), wurzel);

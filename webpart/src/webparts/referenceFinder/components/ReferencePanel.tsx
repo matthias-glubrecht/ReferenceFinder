@@ -6,6 +6,7 @@ import { Spinner, SpinnerSize } from 'office-ui-fabric-react/lib/Spinner';
 import { Link } from 'office-ui-fabric-react/lib/Link';
 import * as strings from 'ReferenceFinderWebPartStrings';
 import { IReferenceBlock, IReferenceRow } from '../models/IReference';
+import { describeReferenceError } from '../services/ReferenceService';
 
 export interface IReferencePanelProps {
   isOpen: boolean;
@@ -87,7 +88,11 @@ export class ReferencePanel extends React.Component<IReferencePanelProps, {}> {
     }
 
     if (block.error) {
-      return <MessageBar messageBarType={MessageBarType.error}>{block.error.message}</MessageBar>;
+      return (
+        <MessageBar messageBarType={MessageBarType.error}>
+          {describeReferenceError(block.error)}
+        </MessageBar>
+      );
     }
 
     const rows: IReferenceRow[] = block.backward ? block.backward.value : [];

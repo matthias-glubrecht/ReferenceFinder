@@ -5,9 +5,19 @@ declare interface IReferenceFinderWebPartStrings {
   ShowHiddenLibrariesFieldLabel: string;
 
   ExpandLabel: string;
+  TreeLoadingLabel: string;
+  MoreFilesLabel: string;
+  ShowAllFilesLabel: string;
   ServiceNotFoundLabel: string;
+  ServiceNotConfiguredLabel: string;
+  RequestNotSupportedLabel: string;
+  InvalidServiceRequestLabel: string;
+  TargetNotFoundLabel: string;
   AccessDeniedLabel: string;
   BrokenLinksSelectedFolderLabel: string;
+  BrokenLinksScanAllLabel: string;
+  BrokenLinksIncompleteLabel: string;
+  BrokenLinksProgressLabel: string;
 
   TabContent: string;
   TabBrokenLinks: string;

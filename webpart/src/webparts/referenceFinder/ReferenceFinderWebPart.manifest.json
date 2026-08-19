@@ -20,7 +20,7 @@
     "description": { "default": "Zeigt an, welche Seiten eine Datei verwenden, und ermöglicht das sichere Löschen nicht mehr benötigter Dateien." },
     "officeFabricIconFontName": "Link",
     "properties": {
-      "pageSize": 50,
+      "pageSize": 200,
       "showHiddenLibraries": false
     }
   }]

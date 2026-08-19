@@ -4,6 +4,7 @@ import { DetailsList, IColumn, Selection, SelectionMode } from 'office-ui-fabric
 import { CommandBar } from 'office-ui-fabric-react/lib/CommandBar';
 import { IContextualMenuItem } from 'office-ui-fabric-react/lib/ContextualMenu';
 import { MessageBar, MessageBarType } from 'office-ui-fabric-react/lib/MessageBar';
+import { MessageBarButton } from 'office-ui-fabric-react/lib/Button';
 import { Spinner, SpinnerSize } from 'office-ui-fabric-react/lib/Spinner';
 import { Link } from 'office-ui-fabric-react/lib/Link';
 import * as strings from 'ReferenceFinderWebPartStrings';
@@ -13,7 +14,7 @@ import { NavigationTree } from './NavigationTree';
 import { ReferencePanel } from './ReferencePanel';
 import { DeleteDialog } from './DeleteDialog';
 import { BrokenLinksView } from './BrokenLinksView';
-import { ITreeNode, IFileEntry, NodeKind, IDeleteResult } from '../models/IBrowse';
+import { ITreeNode, IFileEntry, NodeKind, IDeleteResult, MAX_DATEIEN } from '../models/IBrowse';
 import { IReferenceBlock } from '../models/IReference';
 import { SharePointService } from '../services/SharePointService';
 import { ReferenceService } from '../services/ReferenceService';
@@ -33,6 +34,8 @@ export interface IReferenceFinderState {
   deleteOpen: boolean;
   deleting: boolean;
   deleteResults: IDeleteResult[];
+  /** Wahr, wenn der Ordner mehr Dateien enthält, als die Anzeigegrenze zulässt. */
+  weitereDateien: boolean;
   /** Steuert nur die Anzeige des Befehls; die eigentliche Prüfung macht SharePoint beim Löschen. */
   mayDelete: boolean;
 }
@@ -74,6 +77,7 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
       deleteOpen: false,
       deleting: false,
       deleteResults: [],
+      weitereDateien: false,
       mayDelete: false
     };
   }
@@ -87,6 +91,7 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
       webUrl: this.props.webAbsoluteUrl,
       children: [],
       loaded: false,
+      loading: false,
       expanded: true
     };
 
@@ -191,20 +196,32 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
 
         {this.state.checking && <Spinner size={SpinnerSize.medium} label={strings.LoadingLabel} />}
 
+        {this.state.weitereDateien &&
+          <MessageBar
+            messageBarType={MessageBarType.warning}
+            actions={
+              <MessageBarButton onClick={this.showAllFiles}>{strings.ShowAllFilesLabel}</MessageBarButton>
+            }
+          >
+            {strings.MoreFilesLabel.replace('{0}', String(this.state.files.length))}
+          </MessageBar>}
+
         {this.state.files.length === 0
           ? <MessageBar messageBarType={MessageBarType.info}>{strings.EmptyFolderLabel}</MessageBar>
-          : <DetailsList
-            items={this.state.files}
-            columns={this.columns}
-            selection={this.selection}
-            selectionMode={SelectionMode.multiple}
-            compact={true}
-            getKey={this.getFileKey}
+          : <div className={styles.listScroll}>
+            <DetailsList
+              items={this.state.files}
+              columns={this.columns}
+              selection={this.selection}
+              selectionMode={SelectionMode.multiple}
+              compact={true}
+              getKey={this.getFileKey}
               // Ohne setKey verwirft DetailsList die Auswahl bei jeder Änderung der items-Referenz.
-            // Der Schlüssel des Ordners hält sie beim Aktualisieren der Verweiszahlen.
-            setKey={this.state.selectedNode ? this.state.selectedNode.key : 'leer'}
-            onItemInvoked={this.showReferences}
-          />}
+              // Der Schlüssel des Ordners hält sie beim Aktualisieren der Verweiszahlen.
+              setKey={this.state.selectedNode ? this.state.selectedNode.key : 'leer'}
+              onItemInvoked={this.showReferences}
+            />
+          </div>}
       </div>
     );
   }
@@ -293,9 +310,9 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
   }
 
   /**
-   * Fabric rendert die Eintraege der Befehlsleiste und Link ohne href als <button> ohne
+   * Fabric rendert die Einträge der Befehlsleiste und Link ohne href als <button> ohne
    * type-Attribut. In einem ASP.NET-Formular - der Layouts-Seite und jeder klassischen Seite -
-   * gilt der Standardwert submit, der Klick loeste also einen Postback aus.
+   * gilt der Standardwert submit, der Klick löste also einen Postback aus.
    */
   private verhindereAbsenden(ev?: React.MouseEvent<HTMLElement>): void {
     if (ev) {
@@ -312,12 +329,12 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
       this.loadFiles(node);
     }
 
-    if (!node.loaded) {
+    if (!node.loaded && !node.loading) {
       node.expanded = true;
       this.loadChildren(node);
     } else if (node.children.length > 0) {
       node.expanded = !node.expanded;
-      this.setState({ nodes: this.state.nodes.slice() });
+      this.refreshTree();
     }
   }
 
@@ -349,16 +366,31 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
       ? this.loadWebChildren(node)
       : this.spService.getFolders(node.webUrl, node.serverRelativeUrl);
 
+    node.loading = true;
+    this.refreshTree();
+
     loader
       .then((children: ITreeNode[]) => {
         node.children = children;
         node.loaded = true;
-        this.setState({ nodes: this.state.nodes.slice() });
+        node.loading = false;
+        this.refreshTree();
       })
       .catch((error: Error) => {
         node.loaded = true;
+        node.loading = false;
         this.setState({ error: error.message || strings.ErrorGenericLabel });
+        this.refreshTree();
       });
+  }
+
+  /**
+   * Die Knoten werden an Ort und Stelle verändert; neu gezeichnet wird über eine frische
+   * Feldkopie. Der Zustand muss dafür aus dem Rückruf kommen: setState ist gepuffert, und
+   * unmittelbar nach componentDidMount stünde in this.state noch das leere Anfangsfeld.
+   */
+  private refreshTree(): void {
+    this.setState((vorher: IReferenceFinderState) => ({ nodes: vorher.nodes.slice() }));
   }
 
   private loadWebChildren(node: ITreeNode): Promise<ITreeNode[]> {
@@ -374,15 +406,35 @@ export default class ReferenceFinder extends React.Component<IReferenceFinderPro
       });
   }
 
-  private loadFiles(node: ITreeNode): void {
+  /**
+   * Fordert bewusst eine Datei mehr an, als angezeigt wird: Kommt sie zurück, gibt es weitere.
+   * Das kostet keinen zusätzlichen Aufruf - SharePoint kennt bei Dateisammlungen weder einen
+   * $count-Endpunkt noch ein brauchbares $inlinecount, beides an der Farm nachgemessen.
+   */
+  private loadFiles(node: ITreeNode, alle?: boolean): void {
+    const grenze: number = alle ? MAX_DATEIEN : this.props.pageSize;
     this.setState({ loadingFiles: true, error: undefined });
 
     this.spService
-      .getFiles(node.webUrl, node.serverRelativeUrl, this.props.pageSize)
-      .then((files: IFileEntry[]) => this.setState({ files: files, loadingFiles: false }))
+      .getFiles(node.webUrl, node.serverRelativeUrl, grenze + 1)
+      .then((files: IFileEntry[]) => {
+        const weitere: boolean = files.length > grenze;
+        this.setState({
+          files: weitere ? files.slice(0, grenze) : files,
+          weitereDateien: weitere,
+          loadingFiles: false
+        });
+      })
       .catch((error: Error) => {
         this.setState({ loadingFiles: false, error: error.message || strings.ErrorGenericLabel });
       });
+  }
+
+  /** Fabric gibt einer Schaltfläche selbst type='button', ein Ereignisparameter erübrigt sich hier. */
+  private showAllFiles = (): void => {
+    if (this.state.selectedNode) {
+      this.loadFiles(this.state.selectedNode, true);
+    }
   }
 
   private refreshFiles = (ev?: React.MouseEvent<HTMLElement>): void => {
