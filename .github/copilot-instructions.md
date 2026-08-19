@@ -99,8 +99,14 @@ Bündel aller bisherigen Bauläufe, und `package-solution` packt den ganzen Ordn
 - `Update-SPSolution` kann einer bestehenden Lösung **keine neuen Features und keine neuen
   RootFiles** hinzufügen. Es meldet Erfolg, und die Datei fehlt trotzdem. Bei solchen Änderungen
   den vollen Zyklus aus `service/deploy.ps1` fahren.
-- Das `.sppkg` muss **über die Oberfläche** in den App-Katalog. `Import-SPAppPackage` lehnt
-  clientseitige Lösungen ab, und ein Upload über das Objektmodell löst die Verarbeitung nicht aus.
+- Das `.sppkg` geht **mit PnP** in den App-Katalog — auf der VM liegt
+  `SharePointPnPPowerShell2019` unter Windows PowerShell 5.1:
+  `Connect-PnPOnline -Url <AppCatalogUrl> -Credentials $cred`, dann
+  `Add-PnPApp -Path <datei>.sppkg -Publish -Overwrite -ErrorAction Stop`.
+  **Ohne `-SkipFeatureDeployment`** — dieser Schalter stellt die App farmweit bereit, und das Web
+  Part soll nicht überall sichtbar sein. Was **nicht** funktioniert: `Import-SPAppPackage` (lehnt
+  clientseitige Lösungen ab) und ein roher Upload über das Objektmodell (legt die Datei ab, löst
+  die Verarbeitung aber nicht aus).
 
 ## Keine Angaben zur Laborumgebung im Repository
 

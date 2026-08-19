@@ -73,16 +73,34 @@ Rückgängig: `Disable-SPFeature` mit derselben Kennung.
 
 ## 3. Web Part bereitstellen (nur wenn gewünscht)
 
-1. `reference-finder.sppkg` **im Browser** in den App-Katalog hochladen:
-   `https://<host>/sites/<appkatalog>` → Bibliothek **„Apps für SharePoint"**.
-2. Im Vertrauensdialog auf **Bereitstellen** klicken.
-3. Auf jeder Zielwebsite: **Websiteinhalte → Eine App hinzufügen → „Inhalte und Verweise"**.
-4. Das Web Part auf eine Seite setzen.
+Mit PnP, auf dem SharePoint-Server unter Windows PowerShell 5.1:
 
-> Schritt 1 und 2 müssen wirklich über die Oberfläche laufen. `Import-SPAppPackage` lehnt
-> clientseitige Lösungen mit „Client Side Solutions cannot be used in this location" ab, und ein
-> Upload über das Objektmodell legt die Datei zwar ab, löst die Verarbeitung aber nicht aus —
-> `ClientSideAssets` bleibt dann leer und das Web Part lädt nicht.
+```powershell
+Import-Module SharePointPnPPowerShell2019 -DisableNameChecking
+Connect-PnPOnline -Url https://<host>/sites/<appkatalog> -Credentials (Get-Credential)
+Add-PnPApp -Path <pfad>\reference-finder.sppkg -Publish -Overwrite -ErrorAction Stop
+```
+
+`-Overwrite` ist beim Update einer bereits vorhandenen App nötig, `-Publish` entspricht dem
+Knopf **Bereitstellen** im Vertrauensdialog.
+
+> **`-SkipFeatureDeployment` bitte nicht setzen.** Der Schalter stellt die App in der **ganzen
+> Webanwendung** bereit. Dieses Web Part soll nicht überall sichtbar sein, sondern gezielt je
+> Website hinzugefügt werden.
+
+Danach auf jeder Zielwebsite:
+
+1. **Websiteinhalte → Eine App hinzufügen → „Inhalte und Verweise"**.
+2. Das Web Part auf eine Seite setzen.
+
+Der Upload über den Browser funktioniert natürlich weiterhin: Paket nach
+`https://<host>/sites/<appkatalog>` → Bibliothek **„Apps für SharePoint"** ziehen und im
+Vertrauensdialog auf **Bereitstellen** klicken.
+
+> Was **nicht** funktioniert: `Import-SPAppPackage` lehnt clientseitige Lösungen mit „Client Side
+> Solutions cannot be used in this location" ab, und ein roher Upload über das Objektmodell legt
+> die Datei zwar ab, löst die Verarbeitung aber nicht aus — `ClientSideAssets` bleibt dann leer
+> und das Web Part lädt nicht.
 
 ## 4. Prüfen, ob alles läuft
 
@@ -96,11 +114,15 @@ Erwartete Antworten des Endpunkts:
 | Aufruf | Ergebnis |
 |---|---|
 | gültige Datei | `200` mit einem Block je Datei |
-| Datei aus einer **anderen** Websitesammlung | `400` mit Hinweistext |
-| ohne `file` | `400` |
-| mehr als 50 Dateien | `400` |
-| `POST` statt `GET` | `405` |
-| anonym | `403` |
+| `POST` mit JSON-Rumpf `{"files":[…]}` | `200` mit einem Block je Datei |
+| Datei aus einer **anderen** Websitesammlung | `400` mit Code `FileOutsideSiteCollection` |
+| ohne `file` | `400` mit Code `MissingFileParameter` |
+| mehr als 50 Dateien | `400` mit Code `TooManyFileParameters` |
+| `PUT` oder ein anderes Verfahren | `405` mit Code `MethodNotAllowed` |
+| anonym | `403` mit Code `AnonymousDenied` |
+
+Den vollständigen Satz Vertragsprüfungen fährt `service\tools\Test-Endpoint.ps1` — **vom Host
+aus**, nicht per `Invoke-Command` in der virtuellen Maschine (Doppelsprung).
 
 Im Browser: die Anwendungsseite öffnen, im Baum eine Bibliothek wählen, Dateien markieren,
 **Verweise prüfen** klicken. Die Spalte „Verweise" füllt sich; ein Klick auf die Zahl öffnet die
@@ -109,8 +131,16 @@ Liste der verweisenden Seiten.
 ## Selbst bauen
 
 Erforderlich: Visual Studio Build Tools (MSBuild), Node **8.17.0** und
-[fnm](https://github.com/Schniz/fnm). Die Assembly wird beim ersten Bau automatisch signiert;
-der Schlüssel `service\ReferenceFinder.snk` entsteht dabei und gehört nicht ins Repository.
+[fnm](https://github.com/Schniz/fnm).
+
+Die Assembly wird signiert; der Schlüssel `service\ReferenceFinder.snk` liegt **im Repository**
+und muss dort bleiben. Er ist kein Geheimnis, sondern Teil der Assembly-Identität: Sein
+öffentliches Token steht in der `@ WebHandler`-Direktive der `FindReferences.ashx` und adressiert
+die Assembly im globalen Assemblycache.
+
+> **Niemals einen neuen Schlüssel erzeugen.** Das ergäbe ein anderes `PublicKeyToken`, damit eine
+> andere Assembly-Identität — und jede bereits ausgelieferte `.ashx` zeigte ins Leere. Ein
+> kompatibles Update wäre dann nicht mehr möglich.
 
 ```powershell
 # Web Part und Bündel für die Anwendungsseite

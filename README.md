@@ -55,7 +55,8 @@ Rechteerhöhung, keine zusätzliche Überwachungsfläche.
   Die Anzahl steht als `trimmedCount` in der Antwort — der Redakteur erfährt also, dass es
   weitere Verweise gibt, ohne zu erfahren, welche. Nachgewiesen mit zwei Konten: Wer die
   verweisende Seite nicht lesen darf, bekommt null Zeilen und `trimmedCount = 1`.
-- Nur `GET`, keine Schreibvorgänge. Anonyme Aufrufe werden abgewiesen.
+- Nur lesende Zugriffe. `GET` und `POST` liefern dieselbe Auskunft — `POST` trägt lediglich die
+  Dateiliste im Rumpf statt in der Adresse. Anonyme Aufrufe werden abgewiesen.
 - Gelöscht wird ausschließlich in den **Papierkorb** (`recycle()`), nie endgültig.
 
 ## Geltungsbereich und Grenzen
@@ -94,20 +95,50 @@ Pseudodokument `<ID>_.000`. Ein Filter auf `.aspx` würde es verschlucken — de
 „keine Verweise" gemeldet, obwohl das Bild in Gebrauch ist. Der Dienst behandelt diesen Fall
 ausdrücklich und liefert stattdessen die Adresse des Anzeigeformulars.
 
+## Wie die Oberfläche mit großen Bibliotheken umgeht
+
+Ein Löschwerkzeug darf nie den Eindruck erwecken, es hätte alles gesehen. Deshalb:
+
+- Je Ordner werden zunächst **200 Dateien** angezeigt (einstellbar; auf der Anwendungsseite über
+  `Default.aspx?dateien=500`). Gibt es mehr, sagt ein Warnbalken das ausdrücklich und bietet
+  **„Alle anzeigen"** an — bis zur Listenansichtsschwelle von 5000.
+- Der Bericht über defekte Verweise verhält sich genauso: Er meldet, wenn er nur einen Teil des
+  Ordners geprüft hat, bietet **„Alle prüfen"** an und zeigt währenddessen seinen Fortschritt.
+- Ob weitere Dateien vorhanden sind, wird ohne Zusatzaufruf ermittelt: Es wird eine Datei mehr
+  angefordert als angezeigt wird. Kommt sie zurück, gibt es weitere. SharePoint kennt bei
+  Dateisammlungen weder einen `$count`-Endpunkt noch ein brauchbares `$inlinecount`.
+- Baum und Dateiliste haben eigene Scrollbereiche mit stehender Kopfzeile, damit Befehlsleiste
+  und Dateiliste beim Blättern im Baum sichtbar bleiben.
+
 ## Bereitstellen
 
 Ausführliche Anleitung mit allen Befehlen: [`INSTALL.md`](INSTALL.md).
 
 In zwei Sätzen: Das **WSP** geht über `service\deploy.ps1` in die Farm und bringt Handler,
-Anwendungsseite und Feature mit. Das **`.sppkg`** muss **über die Oberfläche** in den
-App-Katalog — `Import-SPAppPackage` lehnt clientseitige Lösungen ab, und ein Upload über das
-Objektmodell löst die Verarbeitung nicht aus.
+Anwendungsseite und Feature mit. Das **`.sppkg`** geht mit `Add-PnPApp -Publish -Overwrite` in den
+App-Katalog — **ohne** `-SkipFeatureDeployment`, denn das Web Part soll nicht farmweit sichtbar
+sein, sondern je Website hinzugefügt werden.
 
 ## Aufrufen
+
+Eine einzelne Datei per `GET`:
 
 ```
 GET https://<host>/sites/<website>/_vti_bin/ReferenceFinder/FindReferences.ashx?file=/sites/<website>/Bilder/logo.png
 ```
+
+Mehrere Dateien per `POST` mit JSON-Rumpf:
+
+```
+POST https://<host>/sites/<website>/_vti_bin/ReferenceFinder/FindReferences.ashx
+Content-Type: application/json
+
+{ "files": ["/sites/<website>/Bilder/logo.png"], "direction": "backward", "pagesOnly": true }
+```
+
+Für Listen ist `POST` **Pflicht**: Rund 50 Dateipfade ergeben etwa 6000 Zeichen, und die
+IIS-Anfragefilterung beantwortet eine so lange Abfragezeichenfolge mit `404` — der Dienst wird
+dabei gar nicht erst erreicht. Das Web Part und die Anwendungsseite benutzen deshalb immer `POST`.
 
 Der Endpunkt muss **unter der Websitesammlung** aufgerufen werden, welche die Datei enthält —
 die Websitesammlung ergibt sich aus der aufgerufenen URL. Ein Aufruf über die Wurzel mit einer
@@ -119,6 +150,8 @@ Vollständige Beschreibung aller Parameter und Antwortfelder:
 ## Weitere Unterlagen
 
 - [`INSTALL.md`](INSTALL.md) — Einbau in eine Farm, Schritt für Schritt
+- [`Interesting-Facts.md`](Interesting-Facts.md) — nachgemessene Befunde zu SharePoint, Fabric und
+  SPFx 1.4.1, die über dieses Projekt hinaus gelten
 - [`PLAN.md`](PLAN.md) — Entwurf, Entscheidungen mit Begründung, Arbeitsstand, offene Punkte
 - [`webpart\README.md`](webpart/README.md) — Werkzeugkette und Aufbau des Web Parts
 - [`.github\copilot-instructions.md`](.github/copilot-instructions.md) — verbindliche Vorgaben

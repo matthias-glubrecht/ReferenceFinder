@@ -41,7 +41,8 @@ Node 8.
 
 ## Bereitstellen
 
-1. `reference-finder.sppkg` in den App-Katalog hochladen und die Bereitstellung bestätigen.
+1. `reference-finder.sppkg` mit `Add-PnPApp -Publish -Overwrite` in den App-Katalog bringen —
+   **ohne** `-SkipFeatureDeployment`, sonst wird das Web Part farmweit sichtbar.
 2. Die App auf der Zielwebsite unter „Websiteinhalte" hinzufügen.
 3. Das Web Part auf eine Seite setzen. Es erscheint in der Gruppe „Other" unter dem Namen
    **Inhalte und Verweise**.

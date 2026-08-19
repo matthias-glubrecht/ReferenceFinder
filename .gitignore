@@ -7,14 +7,19 @@ dist/
 # Local SharePoint reference assemblies (do not commit)
 refs/
 
-# Strong-name key (do not commit signing keys)
-*.snk
+# Der Signaturschlüssel service\ReferenceFinder.snk wird BEWUSST mitversioniert.
+# Ein Strong-Name-Schlüssel ist kein Sicherheitsmerkmal - er stiftet Identität, nicht
+# Authentizität, und lässt sich von jedem entfernen oder ersetzen. Sein öffentliches Token steht
+# dafür fest in der @ WebHandler-Direktive der FindReferences.ashx und adressiert die Assembly im
+# globalen Assemblycache. Ein neuer Schlüssel ergäbe ein anderes Token, damit eine andere
+# Assembly-Identität - und jede bereits ausgelieferte .ashx zeigte ins Leere.
+# Ohne diese Datei lässt sich also nie wieder ein kompatibles Update bauen. Deshalb KEIN *.snk hier.
 
 # makecab noise
 setup.inf
 setup.rpt
 
-# Angaben zur örtlichen Testumgebung (Adressen, Konten) gehoeren nicht ins Repository
+# Angaben zur örtlichen Testumgebung (Adressen, Konten) gehören nicht ins Repository
 *.local.md
 
 # Erzeugtes Bündel der Layouts-Seite (entsteht aus webpart\pagehost)
