@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-11-11T20:09:31.668Z",
+  "format": "CycloneDX 1.6 JSON",
+  "scope": "Fresh WSP, delivered files, active bundled npm modules, and embedded fonts; host and Sass build inputs identified separately",
+  "packageName": "ReferenceFinder.wsp",
+  "packageSha512": "35e5241ead8997cdf747e93020cfa6a03d3d34b87d4eac1c10d02e6ab36a0924494368257e5e399dc6aa7f332d2fadad29906b85864e119741e569aa9edfd08c",
+  "productVersion": "1.2.0.0",
+  "productVersionSource": "packaged ReferenceFinder.dll AssemblyFileVersion",
+  "solutionId": "1E994633-083C-4AE5-B754-C1C0944AA52D",
+  "packagedFiles": 8,
+  "activeWebpackModules": 466,
+  "bundledNpmPackageInstances": 16,
+  "sassBuildInputNpmPackageInstances": 1,
+  "embeddedWoffFonts": 13,
+  "directHostAssemblyReferences": 5,
+  "inventoryStatus": "incomplete",
+  "missingMetadata": [
+    "Product manufacturer",
+    "SBOM creator",
+    "Product copyright",
+    "Product license or rights status",
+    "Exact deployed SharePoint and .NET runtime versions"
+  ],
+  "evidenceLimitations": [
+    "Page-host webpack evidence comes from a repeat production build; its bundle is byte-identical to the WSP, but the original build was not instrumented.",
+    "Sass imports were traced by a later diagnostic node-sass run, not captured during the original SPFx Sass compilation; exact third-party contribution to CSS is not isolated.",
+    "The @microsoft/sp-office-ui-fabric-core Sass build input declares SEE LICENSE IN \"EULA\" FOLDER, not a parsed SPDX expression.",
+    "The icon package states that fonts and icons are subject to separate Microsoft Fabric Assets terms; legal applicability and the applicable agreement version were not assessed.",
+    "npm registry archive hashes are lockfile declarations; installed module bytes and shipped files are hashed separately.",
+    "Original webpack source text is not copied into this release; the source-stripped module evidence was derived from the captured stats.",
+    "Runtime SharePoint farm and .NET versions and transitive host dependencies were not measured.",
+    "No vulnerability, formal compliance, or license-permission assessment was performed; checksums are not signatures."
+  ],
+  "assessments": {
+    "vulnerability": "not-assessed",
+    "licenseCompliance": "not-assessed",
+    "regulatoryCompliance": "not-assessed"
+  }
+}

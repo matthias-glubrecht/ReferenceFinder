@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-11-11T19:17:10.325Z",
+  "format": "CycloneDX 1.6 JSON",
+  "scope": "SBOM A: shipped solution only",
+  "solutionVersion": "1.2.0.0",
+  "productId": "ba53d5db-0aa4-4c2e-be37-51f4f9df29b5",
+  "packageName": "reference-finder.sppkg",
+  "packageSha512": "a06446d8c1074c8de9eddff06bb014e2f75879370983cdecd037d5660dd4b5ee34d2f6d6ed1315dc4ac75f726879f87398f0da39620e71f68fbbf031d11f0eae",
+  "evidenceProvenance": "original-build",
+  "npmComponents": 11,
+  "bundledSourceFiles": 282,
+  "shippedFiles": 13,
+  "javaScriptFiles": 2,
+  "imageFiles": 0,
+  "externalPlatformComponents": 6,
+  "components": 31,
+  "inventoryProfile": "delivered-packages-v1",
+  "inventoryStatus": "complete",
+  "inventoryGaps": [],
+  "contextNotes": [
+    "Konkreter SharePoint-Installationsbuild nicht erfasst; nicht Bestandteil des gelieferten Paketinventars.",
+    "Rechte am Eigenanteil nicht angegeben; keine Luecke im Fremdpaketinventar."
+  ],
+  "assessments": {
+    "trCompliance": "not-assessed",
+    "vulnerabilities": "not-assessed"
+  },
+  "evidenceLimitations": [],
+  "assessmentScope": "Paketdokumentation; keine formale TR-Pruefung und keine Schwachstellenbewertung."
+}

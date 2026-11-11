@@ -1,0 +1,19 @@
+{
+  "packageName": "reference-finder.sppkg",
+  "packageSha512": "a06446d8c1074c8de9eddff06bb014e2f75879370983cdecd037d5660dd4b5ee34d2f6d6ed1315dc4ac75f726879f87398f0da39620e71f68fbbf031d11f0eae",
+  "releaseDirectory": "releases/1.2.0.0/a06446d8c107",
+  "missingMetadata": [
+    "Product manufacturer",
+    "SBOM creator",
+    "Product copyright",
+    "Product license or rights status",
+    "Exact deployed SharePoint build"
+  ],
+  "evidenceLimitations": [
+    "The delivered-packages-v1 completeness result covers captured webpack npm modules and does not establish complete Sass dependency provenance.",
+    "The original SPFx capture did not record npm Sass input files. A later diagnostic Sass run identified @microsoft/sp-office-ui-fabric-core@1.4.1 as a build input; its exact contribution to the shipped CSS was not isolated.",
+    "That Sass input declares SEE LICENSE IN \"EULA\" FOLDER rather than a parsed SPDX expression. This build input is not included in the webpart generator's delivered npm package count.",
+    "Vulnerability, formal compliance, and license-permission assessments were not performed; checksums are not signatures."
+  ],
+  "relatedSassEvidence": "../../service/SBOM/releases/1.2.0.0/35e5241ead89/bundle-evidence.json"
+}

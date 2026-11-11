@@ -1,0 +1,257 @@
+[
+  {
+    "ref": "npm:node_modules/@microsoft/load-themed-styles",
+    "name": "@microsoft/load-themed-styles",
+    "version": "1.7.9",
+    "path": "node_modules/@microsoft/load-themed-styles",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 1,
+    "manifestSha512": "80a4c32e4c487dcc98ab601e3b9a6d6df2d289f97989748ade785af4cf9bc80b93d1c1e7e408b3b536959662d5ec934f6b7cedbd32d4df67d6e620089e331858",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "5f10f1bd2765d01b2b177bfe1901b04183c5088f48b470d519d8c827d77640bccbf87447c247f319c67b7e9afb47835e986204cff8d01e0d5ad782385d2dad50"
+  },
+  {
+    "ref": "npm:node_modules/@microsoft/sp-office-ui-fabric-core",
+    "name": "@microsoft/sp-office-ui-fabric-core",
+    "version": "1.4.1",
+    "path": "node_modules/@microsoft/sp-office-ui-fabric-core",
+    "declaredLicense": "SEE LICENSE IN \"EULA\" FOLDER",
+    "spdxLicense": null,
+    "roles": [
+      "sass-build-input"
+    ],
+    "bundledModuleCount": 0,
+    "manifestSha512": "b8398735dac60d6dd9616f974dc8589a65e3ae7f50352c159bf2db316d162df7aa9a959c8b3eda65de874174e983fab297d8e6a0af203f22bdcfa333db5e884f",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "742c95e9b41cabad0809b76a77d07fb184815cff8ba3667cf467d1391e89b30c57f89a4420272aa987e7d69052ed7f32b7fb69fa3a26b3c1b5b8a8190d721307"
+  },
+  {
+    "ref": "npm:node_modules/@uifabric/icons",
+    "name": "@uifabric/icons",
+    "version": "5.2.0",
+    "path": "node_modules/@uifabric/icons",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 14,
+    "manifestSha512": "4319b0cd2c5d82f14fe2b0981939f2180ed5ed6516b9be9ac2b675a4b7c3b547d2046644ec42b48025a8e890848307a8e956a1993a9b42888fa5a6b67acad359",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "3f991f3de8ffc31811f2366dfc6aa753416a61ccfe247d6209c69a61dea9f4bde8a6666dbb8c3976e29eaacf81735bbb2b5eabf34d0441f2e029eefaaede80b8"
+  },
+  {
+    "ref": "npm:node_modules/@uifabric/merge-styles",
+    "name": "@uifabric/merge-styles",
+    "version": "5.17.1",
+    "path": "node_modules/@uifabric/merge-styles",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 14,
+    "manifestSha512": "c2ca94f7bdb715c03dca4a60023540e200f11e24a470f9416f8e82d06e2c653429b6701b4c7996f5906d8597044346debfec5a958823f5625faaf9bb2d54bcee",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "e3f12d3ba36cee436d2b10bee889d287055078d4040d3e47f04c7b9bf8b83ab4fd8bb72c8dee18c0140f924a66df5a89c04644c83edb6c0c322decc8eb7b0b86"
+  },
+  {
+    "ref": "npm:node_modules/@uifabric/styling",
+    "name": "@uifabric/styling",
+    "version": "5.37.0",
+    "path": "node_modules/@uifabric/styling",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 23,
+    "manifestSha512": "f6cd9292eee6ace5d4e4424ca894acfe30d09954e7f91c44c4295da7c9b05da79b5bedea57c0b11e6098434baf9af703a0f2a88cfe6bd2147aee084aeb34c459",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "de10b48ad5bf856483e49e2e00dcd42a4f1754659436453e54b8c48d6b10ea2e65bf014669a9d1e90cb46d39197451aa1563177bdd429011d5ec79ef131eed08"
+  },
+  {
+    "ref": "npm:node_modules/@uifabric/utilities",
+    "name": "@uifabric/utilities",
+    "version": "5.34.3",
+    "path": "node_modules/@uifabric/utilities",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 42,
+    "manifestSha512": "a0b338f6a35cb7b8338af9778668204256e3444fd51af74e93f942477028ec77de8d5a3403b485c3b3fa4e18a03c2e81c476eda73ddb1b72f68927a2a0731bd7",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "e9d11116434d094acf52e346d67c650c3bedec33798716f8d73a7d0262a12b97176536026e59a52c1bdbfeaca27a50a789c7e86a0a00fa5a87f4d827484f2efc"
+  },
+  {
+    "ref": "npm:node_modules/create-react-class",
+    "name": "create-react-class",
+    "version": "15.7.0",
+    "path": "node_modules/create-react-class",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 1,
+    "manifestSha512": "3c8fac25358b98c105bd6bf3f353ac9689921dae4eed33ca722321a4e83e6f46192fa8452f7a9e31fcacdce198d6532361c8670a1610b406daaf5601916b8916",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "419bf8b05586f52e5152f9136166df9717995fe246ec2cf44e7df7ad0049f961504ea4df5138cc8e2bfdb677d76b38ec3b9af42a13ecf80a828f2ad05fa8769e"
+  },
+  {
+    "ref": "npm:node_modules/fbjs",
+    "name": "fbjs",
+    "version": "0.8.18",
+    "path": "node_modules/fbjs",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 21,
+    "manifestSha512": "fcc5dedb938fcd3ae6253c12a53bead03020b6bbcbf2887d759ace185e2e5373fc767bd5ac30721cc5af0e8fd9dc2babe2de9a1f8a46800835df088bfeb29559",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "11069614af9f10f4a889b8cdcbc23152d68538c5dc5ac63425a56b428651f730bc3766207fd8832133d68d44d521ac7de5be88ef8d8914ba804877ec6a0fef28"
+  },
+  {
+    "ref": "npm:node_modules/object-assign",
+    "name": "object-assign",
+    "version": "4.1.1",
+    "path": "node_modules/object-assign",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 1,
+    "manifestSha512": "4cef9ed62b776bec8fd98bf9973bc2f5dbf9bc38aa9cccd0753cec500d6b108f9756edfa861abf3164a2f21e8b8493a3b394045030a6c868f7b13066e3bfda53",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "ac98134279149c7d6c170f324fa552537cc3dec5a6bbab19848b1e63c557f8646edcfe85ec5bbe24d0e85df9251256cb2529dcdc55101d57b8714e618fe05c52"
+  },
+  {
+    "ref": "npm:node_modules/office-ui-fabric-react",
+    "name": "office-ui-fabric-react",
+    "version": "5.21.0",
+    "path": "node_modules/office-ui-fabric-react",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 180,
+    "manifestSha512": "8af8df5341077f9d8007c701675333383ff23b19468b437d53b462a20d1b270b1aba263de84c8ed6aae846d92da0fc901f30e41070bd338e698f771f2985a329",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "f4804b2ba254598bdd0ae98acb08e448fee67ff32a4d1a2b3f5a97b5bd9cfb0d9f4091f83647418da9ced33af7edce553f096a7342af3dfe7513db75354ee84e"
+  },
+  {
+    "ref": "npm:node_modules/process",
+    "name": "process",
+    "version": "0.11.10",
+    "path": "node_modules/process",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 1,
+    "manifestSha512": "3f74c86532555c8822585eaa6a633db014c314db5969727e5a9459bb953a62ed44333c765f51eb49ce060b3c2cfa2d53e91a6efdb0257b4a7c6633704ff85dc5",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "71d19e7ff76b585a32743d49b0ccee15ff35d349d997e193fb269c7366c471e7797fd463938cfe5ad1544c1bbd3e13a2f63fe37e604fbb498c118e3021d005f0"
+  },
+  {
+    "ref": "npm:node_modules/prop-types",
+    "name": "prop-types",
+    "version": "15.8.1",
+    "path": "node_modules/prop-types",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 7,
+    "manifestSha512": "ba7782fa9f98c36b492ed6168afb20876f06b34cff5ef257aa86a1e2865b36a246896c2d8c6f5463a0f80ef2859b4639eeb6c73fde4e082bcde4f8a6528342f7",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "a23f3b0a064809dba5528868815011ec08e50b4df6ed4e1e9782fa780bcea827ae74c0d553435384d695f9bf437f87578123f58173139cf7617deff6a831f972"
+  },
+  {
+    "ref": "npm:node_modules/react",
+    "name": "react",
+    "version": "15.6.2",
+    "path": "node_modules/react",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 22,
+    "manifestSha512": "8b1590f2063b2f34fa210ff61306ea783ee2a6750a151ce1ce952acd63dca379a9a5d719590804e5730566147e6593d097d39d58726c9688aa190537d41aa3e3",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "0c7ca2be89a083690c516b13de67ccb4828dc49c80b65705b4277ebd6be4e2efe602c9d7aab8640d5033651eda492fe493686f012eebc2589aeb3c807098dcb2"
+  },
+  {
+    "ref": "npm:node_modules/react-dom",
+    "name": "react-dom",
+    "version": "15.6.2",
+    "path": "node_modules/react-dom",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 119,
+    "manifestSha512": "884bc15016d43e6452eb33e47cb3b73adad2cc793a11645b65c2901ae3d87fc264380462b5b17926b5e528be273f100544932dcada9973042a9574e7566db1c7",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "ab1ad21136e8becc19d315ecd68e7ed68f4d7cd61b2e741652a85e7f7ead0d66feb46adbb078c47a5e4366e9dc58c6ced2b59de5ee00bc2a0904e5a6df1ea9dc"
+  },
+  {
+    "ref": "npm:node_modules/react-is",
+    "name": "react-is",
+    "version": "16.13.1",
+    "path": "node_modules/react-is",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 2,
+    "manifestSha512": "5c1cd91f55964415319570cc8b2c0ec2de851f9cad0da3678eec3dcf11d8e77b0f40f157a4d60e9591f2e75873e426f61502db43ce50429eba39c2b4327ebcd1",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "db87baca71361fe38ab7892ab0ebcd77c901a55eb9ce8c5b038055b04381dc0455590922fc31f3694a02e4ab8e37f06271c0da0824d906e39c7d9b3bd2447c6d"
+  },
+  {
+    "ref": "npm:node_modules/tslib",
+    "name": "tslib",
+    "version": "1.8.1",
+    "path": "node_modules/tslib",
+    "declaredLicense": "Apache-2.0",
+    "spdxLicense": "Apache-2.0",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 1,
+    "manifestSha512": "dd487e8156c37d9ac35486462844a22deb0a83175a5e2023c6caca8645fb1b4c15d8f5052a729482f88df5227aa9435cebd3a96cc638f8cf38f5f7a8b2187264",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "d77fdf10bf2ba3df759a3035c37e5723f1521c5e1d2362feccdc642499c651c8c51b81edfb7ced06eb0e9a0fc31623a4b3934a257df05d21beabf9ca52685ee6"
+  },
+  {
+    "ref": "npm:node_modules/webpack",
+    "name": "webpack",
+    "version": "3.6.0",
+    "path": "node_modules/webpack",
+    "declaredLicense": "MIT",
+    "spdxLicense": "MIT",
+    "roles": [
+      "bundle"
+    ],
+    "bundledModuleCount": 1,
+    "manifestSha512": "6764587b5181a0da3a47e69a6038a6bbe879a5dedb907d262f46abfb4215d09cde16d66e725c2f4cd78c6d541389fae33f11ae32338ce0a5ff1dfb0a8f06669b",
+    "registryAlgorithm": "SHA-512",
+    "registryHash": "3ac1d3dc3d16d0a98f3e1eb4b42edab0d9ce9924fa6ca4e247dd14c84753f50628689e0e60de0683b58ad64dd5c472b4ed9a226163ec2af952fe0023c0bfef44"
+  }
+]

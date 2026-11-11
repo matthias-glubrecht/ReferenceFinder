@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "reference-finder-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/referenceFinder/ReferenceFinderWebPart.js",
+          "manifest": "./src/webparts/referenceFinder/ReferenceFinderWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "ReferenceFinderWebPartStrings": "lib/webparts/referenceFinder/loc/de-de.js"
+  }
+}

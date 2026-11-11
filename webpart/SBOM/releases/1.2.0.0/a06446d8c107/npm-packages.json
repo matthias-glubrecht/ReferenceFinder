@@ -1,0 +1,156 @@
+[
+  {
+    "name": "@microsoft/load-themed-styles",
+    "version": "1.7.9",
+    "purl": "pkg:npm/%40microsoft/load-themed-styles@1.7.9",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/@microsoft/load-themed-styles",
+    "moduleFiles": 1,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "@uifabric/merge-styles",
+    "version": "5.17.1",
+    "purl": "pkg:npm/%40uifabric/merge-styles@5.17.1",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/@uifabric/merge-styles",
+    "moduleFiles": 14,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "@uifabric/styling",
+    "version": "5.37.0",
+    "purl": "pkg:npm/%40uifabric/styling@5.37.0",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/@uifabric/styling",
+    "moduleFiles": 23,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "@microsoft/load-themed-styles",
+    "version": "1.10.295",
+    "purl": "pkg:npm/%40microsoft/load-themed-styles@1.10.295",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles",
+    "moduleFiles": 1,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "@uifabric/utilities",
+    "version": "5.34.3",
+    "purl": "pkg:npm/%40uifabric/utilities@5.34.3",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/@uifabric/utilities",
+    "moduleFiles": 42,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "css-loader",
+    "version": "0.28.11",
+    "purl": "pkg:npm/css-loader@0.28.11",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/css-loader",
+    "moduleFiles": 1,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "office-ui-fabric-react",
+    "version": "5.21.0",
+    "purl": "pkg:npm/office-ui-fabric-react@5.21.0",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/office-ui-fabric-react",
+    "moduleFiles": 180,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "process",
+    "version": "0.11.10",
+    "purl": "pkg:npm/process@0.11.10",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/process",
+    "moduleFiles": 1,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "prop-types",
+    "version": "15.8.1",
+    "purl": "pkg:npm/prop-types@15.8.1",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/prop-types",
+    "moduleFiles": 3,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "tslib",
+    "version": "1.8.1",
+    "purl": "pkg:npm/tslib@1.8.1",
+    "licenses": [
+      "Apache-2.0"
+    ],
+    "path": "node_modules/tslib",
+    "moduleFiles": 1,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  },
+  {
+    "name": "webpack",
+    "version": "3.6.0",
+    "purl": "pkg:npm/webpack@3.6.0",
+    "licenses": [
+      "MIT"
+    ],
+    "path": "node_modules/webpack",
+    "moduleFiles": 1,
+    "bundles": [
+      "reference-finder-web-part.js"
+    ],
+    "copiedArtifacts": []
+  }
+]

@@ -1,0 +1,2138 @@
+{
+  "packageSha512": "a06446d8c1074c8de9eddff06bb014e2f75879370983cdecd037d5660dd4b5ee34d2f6d6ed1315dc4ac75f726879f87398f0da39620e71f68fbbf031d11f0eae",
+  "provenance": "original-build",
+  "stats": [
+    {
+      "file": "ship-stats-1.json",
+      "sha512": "53fd1396574cf2f131d79b82257da0955f197ada6df6c51457c4b7df739e378895daac3e8c92c83dfd68077db9e168b12b220ec83303d6156c773e9bc13ca024"
+    }
+  ],
+  "generatorSources": [
+    {
+      "file": "Generate-Release.js",
+      "sha512": "9ffdb0bbfdb4c15f30bf82f202eda64b19cb81cad9c0d7e5ab5a5eccc4946e41528f7eebbeaf2c5cf5346d87a911a55464451c3ffda07d73804064f0ebf20897"
+    },
+    {
+      "file": "Capture-Webpack.js",
+      "sha512": "4047c78610ded047cc54b45d76ba19145101afe4bb63ba3abd91f9774bd9bc8b29ef0289d9d28fb95c8d5ccf55b82b845af6ce879f64b1215680c5a80c0e4440"
+    },
+    {
+      "file": "Configure-Sbom.js",
+      "sha512": "a3cb381e458e3a67b0508d706babccc1dc4af875163d35ad66446305b94fe2bef4a9860e0a802b96ce0a913abdf89d0af0f19106841cf6c5cb68600a55d11b60"
+    },
+    {
+      "file": "Inventory.js",
+      "sha512": "969c3bf9961697c238e54f1259fbb59ce9bdaa3b924da9c95e750f1f4cb8bb2aa7576b448a4c12b92b8a91b73631b54e2ad55c2f8fda7de31e84a26ffd5341b3"
+    },
+    {
+      "file": "Verify-Release.js",
+      "sha512": "5cc7701ebe93e7ad53b779f12ee126a056e636a995340053e49b62dae13fb2f79232e96f33d80a076b1f8459f9ed2d8a6a9739e3b5befda361fcff0d5e9149a6"
+    }
+  ],
+  "assets": {
+    "reference-finder-web-part.js": {
+      "sha512": "60505f4f99c7d916cadb4a3d8254ad9b36b38d14e9982c34aa8adc0b3fbfa1ff9249e1e8f96f1c47577173a7ac70eb6148a4b5e2a4d2215d47bfa4a4546bad3f",
+      "size": 428416
+    }
+  },
+  "bundles": [
+    {
+      "artifact": "ClientSideAssets/reference-finder-web-part_4031675dd17eb7bb1d3c1be4a8e5008c.js",
+      "asset": "reference-finder-web-part.js",
+      "files": [
+        "lib/webparts/referenceFinder/ReferenceFinderWebPart.js",
+        "lib/webparts/referenceFinder/components/BrokenLinksView.js",
+        "lib/webparts/referenceFinder/components/DeleteDialog.js",
+        "lib/webparts/referenceFinder/components/LeerHinweis.js",
+        "lib/webparts/referenceFinder/components/NavigationTree.js",
+        "lib/webparts/referenceFinder/components/ReferenceFinder.js",
+        "lib/webparts/referenceFinder/components/ReferenceFinder.module.css",
+        "lib/webparts/referenceFinder/components/ReferenceFinder.module.scss.js",
+        "lib/webparts/referenceFinder/components/ReferencePanel.js",
+        "lib/webparts/referenceFinder/components/Splitter.js",
+        "lib/webparts/referenceFinder/models/IBrowse.js",
+        "lib/webparts/referenceFinder/services/ReferenceService.js",
+        "lib/webparts/referenceFinder/services/SharePointService.js",
+        "lib/webparts/referenceFinder/services/SpfxHttpClient.js",
+        "node_modules/@microsoft/load-themed-styles/lib/index.js",
+        "node_modules/@uifabric/merge-styles/lib/Stylesheet.js",
+        "node_modules/@uifabric/merge-styles/lib/concatStyleSets.js",
+        "node_modules/@uifabric/merge-styles/lib/extractStyleParts.js",
+        "node_modules/@uifabric/merge-styles/lib/fontFace.js",
+        "node_modules/@uifabric/merge-styles/lib/getVendorSettings.js",
+        "node_modules/@uifabric/merge-styles/lib/index.js",
+        "node_modules/@uifabric/merge-styles/lib/keyframes.js",
+        "node_modules/@uifabric/merge-styles/lib/mergeStyleSets.js",
+        "node_modules/@uifabric/merge-styles/lib/mergeStyles.js",
+        "node_modules/@uifabric/merge-styles/lib/styleToClassName.js",
+        "node_modules/@uifabric/merge-styles/lib/transforms/kebabRules.js",
+        "node_modules/@uifabric/merge-styles/lib/transforms/prefixRules.js",
+        "node_modules/@uifabric/merge-styles/lib/transforms/provideUnits.js",
+        "node_modules/@uifabric/merge-styles/lib/transforms/rtlifyRules.js",
+        "node_modules/@uifabric/styling/lib/MergeStyles.js",
+        "node_modules/@uifabric/styling/lib/classNames/AnimationClassNames.js",
+        "node_modules/@uifabric/styling/lib/classNames/ColorClassNames.js",
+        "node_modules/@uifabric/styling/lib/classNames/FontClassNames.js",
+        "node_modules/@uifabric/styling/lib/classNames/index.js",
+        "node_modules/@uifabric/styling/lib/index.js",
+        "node_modules/@uifabric/styling/lib/styles/AnimationStyles.js",
+        "node_modules/@uifabric/styling/lib/styles/CommonStyles.js",
+        "node_modules/@uifabric/styling/lib/styles/DefaultFontStyles.js",
+        "node_modules/@uifabric/styling/lib/styles/DefaultPalette.js",
+        "node_modules/@uifabric/styling/lib/styles/GeneralStyles.js",
+        "node_modules/@uifabric/styling/lib/styles/PulsingBeaconAnimationStyles.js",
+        "node_modules/@uifabric/styling/lib/styles/fonts.js",
+        "node_modules/@uifabric/styling/lib/styles/getFocusStyle.js",
+        "node_modules/@uifabric/styling/lib/styles/getGlobalClassNames.js",
+        "node_modules/@uifabric/styling/lib/styles/hiddenContentStyle.js",
+        "node_modules/@uifabric/styling/lib/styles/index.js",
+        "node_modules/@uifabric/styling/lib/styles/theme.js",
+        "node_modules/@uifabric/styling/lib/styles/zIndexes.js",
+        "node_modules/@uifabric/styling/lib/utilities/buildClassMap.js",
+        "node_modules/@uifabric/styling/lib/utilities/getIconClassName.js",
+        "node_modules/@uifabric/styling/lib/utilities/icons.js",
+        "node_modules/@uifabric/styling/lib/utilities/index.js",
+        "node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles/lib-es6/index.js",
+        "node_modules/@uifabric/utilities/lib/Async.js",
+        "node_modules/@uifabric/utilities/lib/AutoScroll.js",
+        "node_modules/@uifabric/utilities/lib/BaseComponent.js",
+        "node_modules/@uifabric/utilities/lib/Context.js",
+        "node_modules/@uifabric/utilities/lib/Customizations.js",
+        "node_modules/@uifabric/utilities/lib/Customizer.js",
+        "node_modules/@uifabric/utilities/lib/DelayedRender.js",
+        "node_modules/@uifabric/utilities/lib/EventGroup.js",
+        "node_modules/@uifabric/utilities/lib/FabricPerformance.js",
+        "node_modules/@uifabric/utilities/lib/GlobalSettings.js",
+        "node_modules/@uifabric/utilities/lib/KeyCodes.js",
+        "node_modules/@uifabric/utilities/lib/Rectangle.js",
+        "node_modules/@uifabric/utilities/lib/array.js",
+        "node_modules/@uifabric/utilities/lib/assertNever.js",
+        "node_modules/@uifabric/utilities/lib/autobind.js",
+        "node_modules/@uifabric/utilities/lib/classNamesFunction.js",
+        "node_modules/@uifabric/utilities/lib/createRef.js",
+        "node_modules/@uifabric/utilities/lib/css.js",
+        "node_modules/@uifabric/utilities/lib/customizable.js",
+        "node_modules/@uifabric/utilities/lib/dom.js",
+        "node_modules/@uifabric/utilities/lib/focus.js",
+        "node_modules/@uifabric/utilities/lib/hoist.js",
+        "node_modules/@uifabric/utilities/lib/hoistStatics.js",
+        "node_modules/@uifabric/utilities/lib/index.js",
+        "node_modules/@uifabric/utilities/lib/initializeDir.js",
+        "node_modules/@uifabric/utilities/lib/initializeFocusRects.js",
+        "node_modules/@uifabric/utilities/lib/initials.js",
+        "node_modules/@uifabric/utilities/lib/keyboard.js",
+        "node_modules/@uifabric/utilities/lib/language.js",
+        "node_modules/@uifabric/utilities/lib/localStorage.js",
+        "node_modules/@uifabric/utilities/lib/math.js",
+        "node_modules/@uifabric/utilities/lib/memoize.js",
+        "node_modules/@uifabric/utilities/lib/object.js",
+        "node_modules/@uifabric/utilities/lib/overflow.js",
+        "node_modules/@uifabric/utilities/lib/properties.js",
+        "node_modules/@uifabric/utilities/lib/resources.js",
+        "node_modules/@uifabric/utilities/lib/rtl.js",
+        "node_modules/@uifabric/utilities/lib/scroll.js",
+        "node_modules/@uifabric/utilities/lib/sessionStorage.js",
+        "node_modules/@uifabric/utilities/lib/string.js",
+        "node_modules/@uifabric/utilities/lib/styled.js",
+        "node_modules/@uifabric/utilities/lib/warn.js",
+        "node_modules/css-loader/lib/css-base.js",
+        "node_modules/office-ui-fabric-react/lib/Breadcrumb.js",
+        "node_modules/office-ui-fabric-react/lib/Button.js",
+        "node_modules/office-ui-fabric-react/lib/Callout.js",
+        "node_modules/office-ui-fabric-react/lib/Check.js",
+        "node_modules/office-ui-fabric-react/lib/Checkbox.js",
+        "node_modules/office-ui-fabric-react/lib/CommandBar.js",
+        "node_modules/office-ui-fabric-react/lib/ContextualMenu.js",
+        "node_modules/office-ui-fabric-react/lib/DetailsList.js",
+        "node_modules/office-ui-fabric-react/lib/Dialog.js",
+        "node_modules/office-ui-fabric-react/lib/Divider.js",
+        "node_modules/office-ui-fabric-react/lib/Fabric.js",
+        "node_modules/office-ui-fabric-react/lib/FocusZone.js",
+        "node_modules/office-ui-fabric-react/lib/GroupedList.js",
+        "node_modules/office-ui-fabric-react/lib/Icon.js",
+        "node_modules/office-ui-fabric-react/lib/Layer.js",
+        "node_modules/office-ui-fabric-react/lib/Link.js",
+        "node_modules/office-ui-fabric-react/lib/List.js",
+        "node_modules/office-ui-fabric-react/lib/MessageBar.js",
+        "node_modules/office-ui-fabric-react/lib/Modal.js",
+        "node_modules/office-ui-fabric-react/lib/Nav.js",
+        "node_modules/office-ui-fabric-react/lib/Overlay.js",
+        "node_modules/office-ui-fabric-react/lib/Panel.js",
+        "node_modules/office-ui-fabric-react/lib/Pivot.js",
+        "node_modules/office-ui-fabric-react/lib/Popup.js",
+        "node_modules/office-ui-fabric-react/lib/ResizeGroup.js",
+        "node_modules/office-ui-fabric-react/lib/Spinner.js",
+        "node_modules/office-ui-fabric-react/lib/Styling.js",
+        "node_modules/office-ui-fabric-react/lib/Tooltip.js",
+        "node_modules/office-ui-fabric-react/lib/Utilities.js",
+        "node_modules/office-ui-fabric-react/lib/common/DirectionalHint.js",
+        "node_modules/office-ui-fabric-react/lib/components/Breadcrumb/Breadcrumb.js",
+        "node_modules/office-ui-fabric-react/lib/components/Breadcrumb/Breadcrumb.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Breadcrumb/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/ActionButton/ActionButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/ActionButton/ActionButton.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/BaseButton.classNames.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/BaseButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/BaseButton.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/Button.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/Button.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/ButtonThemes.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/CommandBarButton/CommandBarButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/CommandBarButton/CommandBarButton.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/CommandButton/CommandButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/CompoundButton/CompoundButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/CompoundButton/CompoundButton.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/DefaultButton/DefaultButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/DefaultButton/DefaultButton.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/IconButton/IconButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/IconButton/IconButton.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/MessageBarButton/MessageBarButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/MessageBarButton/MessageBarButton.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/PrimaryButton/PrimaryButton.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/SplitButton/SplitButton.classNames.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/SplitButton/SplitButton.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Button/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Callout/Callout.js",
+        "node_modules/office-ui-fabric-react/lib/components/Callout/Callout.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Callout/CalloutContent.js",
+        "node_modules/office-ui-fabric-react/lib/components/Callout/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Check/Check.js",
+        "node_modules/office-ui-fabric-react/lib/components/Check/Check.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Check/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Checkbox/Checkbox.classNames.js",
+        "node_modules/office-ui-fabric-react/lib/components/Checkbox/Checkbox.js",
+        "node_modules/office-ui-fabric-react/lib/components/Checkbox/Checkbox.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/Checkbox/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/CommandBar/CommandBar.js",
+        "node_modules/office-ui-fabric-react/lib/components/CommandBar/CommandBar.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/CommandBar/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/ContextualMenu.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/ContextualMenu.classNames.js",
+        "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/ContextualMenu.js",
+        "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/ContextualMenu.styles.js",
+        "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsHeader.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsHeader.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsList.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsList.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsList.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRow.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRow.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRowCheck.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRowCheck.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRowFields.js",
+        "node_modules/office-ui-fabric-react/lib/components/DetailsList/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Dialog/Dialog.js",
+        "node_modules/office-ui-fabric-react/lib/components/Dialog/Dialog.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Dialog/DialogContent.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Dialog/DialogContent.js",
+        "node_modules/office-ui-fabric-react/lib/components/Dialog/DialogFooter.js",
+        "node_modules/office-ui-fabric-react/lib/components/Dialog/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Divider/VerticalDivider.classNames.js",
+        "node_modules/office-ui-fabric-react/lib/components/Divider/VerticalDivider.js",
+        "node_modules/office-ui-fabric-react/lib/components/Divider/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Fabric/Fabric.classNames.js",
+        "node_modules/office-ui-fabric-react/lib/components/Fabric/Fabric.js",
+        "node_modules/office-ui-fabric-react/lib/components/Fabric/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/FocusTrapZone/FocusTrapZone.js",
+        "node_modules/office-ui-fabric-react/lib/components/FocusTrapZone/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/FocusZone/FocusZone.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/FocusZone/FocusZone.js",
+        "node_modules/office-ui-fabric-react/lib/components/FocusZone/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupFooter.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupFooter.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupHeader.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupHeader.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupShowAll.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupShowAll.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupSpacer.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupSpacer.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupedList.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupedList.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupedList.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupedListSection.js",
+        "node_modules/office-ui-fabric-react/lib/components/GroupedList/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Icon/Icon.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Icon/Icon.classNames.js",
+        "node_modules/office-ui-fabric-react/lib/components/Icon/Icon.js",
+        "node_modules/office-ui-fabric-react/lib/components/Icon/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Image/Image.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Image/Image.js",
+        "node_modules/office-ui-fabric-react/lib/components/Image/Image.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Layer/Layer.js",
+        "node_modules/office-ui-fabric-react/lib/components/Layer/Layer.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Layer/LayerHost.js",
+        "node_modules/office-ui-fabric-react/lib/components/Layer/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Link/Link.js",
+        "node_modules/office-ui-fabric-react/lib/components/Link/Link.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Link/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/List/List.js",
+        "node_modules/office-ui-fabric-react/lib/components/List/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/MessageBar/MessageBar.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/MessageBar/MessageBar.js",
+        "node_modules/office-ui-fabric-react/lib/components/MessageBar/MessageBar.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/MessageBar/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Modal/Modal.js",
+        "node_modules/office-ui-fabric-react/lib/components/Modal/Modal.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Modal/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Nav/Nav.js",
+        "node_modules/office-ui-fabric-react/lib/components/Nav/Nav.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Nav/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Overlay/Overlay.js",
+        "node_modules/office-ui-fabric-react/lib/components/Overlay/Overlay.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Overlay/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Panel/Panel.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Panel/Panel.js",
+        "node_modules/office-ui-fabric-react/lib/components/Panel/Panel.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Panel/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Pivot/Pivot.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Pivot/Pivot.js",
+        "node_modules/office-ui-fabric-react/lib/components/Pivot/Pivot.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Pivot/PivotItem.js",
+        "node_modules/office-ui-fabric-react/lib/components/Pivot/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Popup/Popup.js",
+        "node_modules/office-ui-fabric-react/lib/components/Popup/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/ResizeGroup/ResizeGroup.js",
+        "node_modules/office-ui-fabric-react/lib/components/ResizeGroup/ResizeGroup.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/ResizeGroup/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Spinner/Spinner.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Spinner/Spinner.js",
+        "node_modules/office-ui-fabric-react/lib/components/Spinner/Spinner.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Spinner/index.js",
+        "node_modules/office-ui-fabric-react/lib/components/Tooltip/Tooltip.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Tooltip/Tooltip.js",
+        "node_modules/office-ui-fabric-react/lib/components/Tooltip/Tooltip.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Tooltip/TooltipHost.Props.js",
+        "node_modules/office-ui-fabric-react/lib/components/Tooltip/TooltipHost.js",
+        "node_modules/office-ui-fabric-react/lib/components/Tooltip/TooltipHost.scss.js",
+        "node_modules/office-ui-fabric-react/lib/components/Tooltip/index.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/decorators/BaseDecorator.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/decorators/withResponsiveMode.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/decorators/withViewport.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/dragdrop/DragDropHelper.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/positioning.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/selection/Selection.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/selection/SelectionLayout.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/selection/SelectionZone.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/selection/index.js",
+        "node_modules/office-ui-fabric-react/lib/utilities/selection/interfaces.js",
+        "node_modules/process/browser.js",
+        "node_modules/prop-types/factoryWithThrowingShims.js",
+        "node_modules/prop-types/index.js",
+        "node_modules/prop-types/lib/ReactPropTypesSecret.js",
+        "node_modules/tslib/tslib.es6.js",
+        "node_modules/webpack/buildin/global.js"
+      ],
+      "externals": [
+        "@microsoft/sp-core-library",
+        "@microsoft/sp-http",
+        "@microsoft/sp-webpart-base",
+        "react",
+        "react-dom"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "file": "lib/webparts/referenceFinder/ReferenceFinderWebPart.js",
+      "sha512": "fec02b4299ae354885aae05bd1986f4d81cc4f961db48458a6848722bf979bf0571020d21e86eaa172600096875594faf18f4ce9a9a415781d3271a1dbb83538",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/BrokenLinksView.js",
+      "sha512": "877363eadd6df8738ebbae40b88a3f64ad42035123b748e11ea7701d9c523cea34ba4bae29c47eb1737a15a59402f2ca64ade9cea572960bb1fe1c2d46badbd9",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/DeleteDialog.js",
+      "sha512": "d06b7052b12a2585e09ae2c81f9609b0a5df5290cd68008bc0095f02ee66d4956ad76f813d2abc220b33487d824e22fde8b1d05fe1fa194a96fd699ed008c86c",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/LeerHinweis.js",
+      "sha512": "d9cdb45f02618986c884e7d041eddcc5e8850a54d61dca12c68a9dec6abddeed2f4c17f18d57bbd57ff5f888ae5257408933351717602ccd87cd2295ca403ee1",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/NavigationTree.js",
+      "sha512": "f5e2fc60e3951f841fb97fe18e8685904d194a09c0e69af3c936d635db9e5e01655cf941a2bb4dd532808c6aef68f16f792433ee1ad7360713b1a55781d7dcf5",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/ReferenceFinder.js",
+      "sha512": "3c33be434d69869db5b2171910686e19af80d71443c4fff5c68f77c52a72c4b31aacaa227f45df86271c5253f239ee390c97159d909d2a39d48b29e89a2e0d91",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/ReferenceFinder.module.css",
+      "sha512": "e890995aa78d4819be94f1a52a52a9e212f99e7226cb115767659a09823e7f2596d4f02371a81ead47b5df4e8314defb165929a1b446807ebdc00be26059f0a4",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/ReferenceFinder.module.scss.js",
+      "sha512": "bddb919243e197d67932a7d9114f07a5354780dadff0c1a4e47cf03834cfe6d528869c4dc7526064e42dbcb175513164a4bad7a35fdf6ea505e9cf946c15e96c",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/ReferencePanel.js",
+      "sha512": "3bb85a015edfe3bc1bc36013c185aeb7a62c6a6bde64307add9ff5705ecdd77c3eb532b7a36c8b5370c85d2b7861d6b3331a57e3c9367d3e8f0e4c5c71a25182",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/components/Splitter.js",
+      "sha512": "a1d74df56c84449787010f9b3ca0c3c1d8fb3ca453d7a5edc3b37d3f934337d183e47005dc097c2acd7e4bde9c1f0223030a742183134f3161f2c17655fbf563",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/models/IBrowse.js",
+      "sha512": "254c6db1a25bb677ab024911d4e5e39cb677bf1b9a9c05125dfa33925c4ccdc77441ad4cd01a9f6332a69cee83c8a24a7aa46ec1a778c07de31df01834146ccb",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/services/ReferenceService.js",
+      "sha512": "55105835fa25782916027992d913c41190e6205aa9ad19bf8fd2ac8703fa841e2c67f049ed8d0042e36ed74337b4dd83f64bb93f671487d7fcc9cb821a85ac49",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/services/SharePointService.js",
+      "sha512": "64586d92a4147c9d972781c46bce28bce15aab192b66b2f768fdb1377471a2f9fb2ab88cea3defc0a06efe01ad9c763c04087976ae406770f13b8bb2a7d1d140",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "lib/webparts/referenceFinder/services/SpfxHttpClient.js",
+      "sha512": "35abc6156590f336d7541998b6f073fbbc7dd72772ae8a2f8c1387eff01e81a40ce32ef2866f79d9e3ccfee24bf74df6191a9c2afaff27bf69dcbe0085ab2d47",
+      "package": null,
+      "ref": "diana:own-code"
+    },
+    {
+      "file": "node_modules/@microsoft/load-themed-styles/lib/index.js",
+      "sha512": "a4554c753f13d799e7a8f2fd07e9024bb23d4ee87b3b6b2e6c934fe1b94da2b18d153e7fe37a5091d5dfbb96006b738325c7dc6b8d7a39e5c6f372ab3c6236bb",
+      "package": "node_modules/@microsoft/load-themed-styles",
+      "ref": "npm:node_modules/@microsoft/load-themed-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/Stylesheet.js",
+      "sha512": "dce56eefb46486c4337c615c9daaf7f83920c582d8a2e47835b75e7c9012460036d1d53c7e8e980a84454c1095e02a891f1345ea7ffa1938fd5069b722f4578e",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/concatStyleSets.js",
+      "sha512": "d9a2a1d5a5d81bb790efec37289b5bdb2cd4f370b0af5ab3ca6bb459103bc793f1917135620865c9b7297d742ccdce7f87cffd1c94cde57fa31c5abee7e387c8",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/extractStyleParts.js",
+      "sha512": "1c481ba930e09b6f00f906148f350b2d6b19fc5421b874a36ffa9f1371ce41cc3d15cf76f6d89b1292801c00927135c870c299af6d84a84cb40dba123bc7c5df",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/fontFace.js",
+      "sha512": "9770a949b366a189d6528b74b6f9f109e417a4d1b06071512f6e99dae58d3d044495f3902edf5699d064adbdfb51ea484fa151566becfe2149054eb2eb4fa442",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/getVendorSettings.js",
+      "sha512": "0852ab6dd241d14ba044ddffb1a17c39a580db8a321abe171c5c13071e30260a7be9bc5f490e0b82ef0a1453b6ed1f4c115804bf23593e68b7321691e416cd73",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/index.js",
+      "sha512": "73465138f50d611f53b989d9283f13b5f7839e1e0dda6d2838bbc00b0dbbb26dbfee07f877cc8c208878b3fad3fc4020a71e66a382c966904057d7ca7c2894c4",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/keyframes.js",
+      "sha512": "8f4d073b60100e8fd1fcc5e0258bdc523d94dc2e987dd562447287687931e6b9790aab60ba0d3d92ff8d501113118721947327fd40f6921d71cadba356018bbf",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/mergeStyleSets.js",
+      "sha512": "8a504f7fdf2eb86aa5e661622fbe61725afff0eb0a76c3bccf8206c251ccc9fde73893d47cdafd9915e77264ced64438e790c583a21728e7a80e17dca3f4ee57",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/mergeStyles.js",
+      "sha512": "4cb49c21dd8cfd96d23d355f79d1f9556149da2a9d175f7eeb4f8bf92503e0130c870e8311c28c12fb2daa1c517ad04b9f1173b9cad0b92ca5a249a5891caad5",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/styleToClassName.js",
+      "sha512": "bcac244ce348116a061de9cd78bc2a38eb663c4370c647c8eb69e975108395991b65f9545e43050b7444eef594e086fe5840c2a33a3afa69d1a86bb26cd4b7a4",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/transforms/kebabRules.js",
+      "sha512": "5da124e20b6541d4ab1f6d70c3dbda2e3bd02d59e16f5b111199436200ece93b917f4e78483677e40b85fe97ee24b146524d3f05963faa641f2dc342ca046d62",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/transforms/prefixRules.js",
+      "sha512": "6cde1d798d68f24bda94a070996d51c38bdec72a1a1d2eac982566ef6303dd104638776f3384a0aa7c7031e3d00021ecf19ff497f9cbdda1cfea646a80855eec",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/transforms/provideUnits.js",
+      "sha512": "25ee421b6b80c7cb6048308866168415d592b6c8573d6ba4ae69a624673bb6a03a185ed81a0ade8d9954f499a8aec517d58b4e3e3744800596505ebd07088f7c",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/merge-styles/lib/transforms/rtlifyRules.js",
+      "sha512": "a6e912269b22411ede6fba3995ca2c1b0eab2ecb47a7f694f3bf9ebf44ea98a2b208c7df89183a3ef68e1c1127eacae5139365f1a3a9389c63a8dfd220c9e6cd",
+      "package": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/MergeStyles.js",
+      "sha512": "64a81c8cfe5843b58b34dfaaa9a9dacda7f1932cb7f6b7c4187e4560b9d5f97961289847f0066020bdaca1aaeb33edbf294143de71e3c5a08674c83a7cf945e6",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/classNames/AnimationClassNames.js",
+      "sha512": "41497d61c25997b8b5de3c5f4e82847efb56dfaa22ed97016fe7144701fea9bc24d4dced6ac8528d662587b8e041f5330c687ce5fbf384839dd5f21c0ac684c4",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/classNames/ColorClassNames.js",
+      "sha512": "0ce9cf4583f9f7a5b0f896e7f6f9164d6d50bce640163211fac6ecd142cccbe42f1abfcdf68499eec0c441849b361310ec6ba3d55ed5ab5ddc836a0e29804539",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/classNames/FontClassNames.js",
+      "sha512": "da83f70a3264e186fb12fa96453ec0c01a98768ebc45c3b7c40ae921febc4301f9c7f8d21158e41295f5692596d79411acd78603bc49df0ec12a39595556fa9f",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/classNames/index.js",
+      "sha512": "e889dcacd75967c214b506f2d77194f20c05640ad6978ab8393b1337f4e4fbf3fdad19af71122c4ddb6dff58009b3aaa80f7a49bb22836b595cea3f1b2aefa7b",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/index.js",
+      "sha512": "571b9a67683b754cbaba6072adc687df3e3368db1e9598124588bd772e2ca261f469fb0066a37aa75d6eff49a3ba75fba289542a0775ed4d206322e2b4557c1e",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/AnimationStyles.js",
+      "sha512": "838ad67a63c91ce02660233d68ae9e112f26af31d67e393dbe607c60f6c78c40ba0ef09e378a8dea5a7083c70ea78c9152060187602fe508c8768253dd62405b",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/CommonStyles.js",
+      "sha512": "9ed29b6030189fee5ac500a42ffc661f89c3980f76a88b7b630d3732c8870ed749a6366e34ba64b7560c6958b28527a2d760a8575c0f7614c04621da8af64f14",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/DefaultFontStyles.js",
+      "sha512": "17c12a447a9964e61ac5cd65f2557eec365c038bfa464057dc6428f99694405c25384743bd7c95c4d9a0b6a52d83b3c9ff85a6e4ff425caee12d8747a0a8c6b6",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/DefaultPalette.js",
+      "sha512": "6ec73d5ecf3b84210ace8c1aac030406c87c31c93f3541935b7b5636ba5fdb9e9fc78684456709a89837a76363948c89c4310b10634d937e914f194ead0a5528",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/GeneralStyles.js",
+      "sha512": "86df72fa1e75509a62b0e4838ce42185c7fdbc07b86a4464554c51a5b9368b533e47d11b1b0f4dd0105930109eea420501fe1e37a648d51d7e397753bd84de0a",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/PulsingBeaconAnimationStyles.js",
+      "sha512": "4cc2f00584b5185ed47e7a4e6827e92d09d7d0e4f34a50b6a232cb54a3f50871fe5af41638202a6182c45feae885bdefcd6a58caad8ad2c8d14ed542b68bce4d",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/fonts.js",
+      "sha512": "682046cb02793579952e310691db039efff88ec10f3b048e891a6609282dcd7a15d120f6248b5e2631f31d0c03d43e346983013221a880c41cea60d3ace73cf9",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/getFocusStyle.js",
+      "sha512": "e5a46505aa621963f37fd2aabb91ad4604eacd583c4aa7f7b8ea14dd2fb7abf2f4b9145227dac728b7ba5a88d1fe3e65cdc1ce6b18e47c2f491fb35837c5f23a",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/getGlobalClassNames.js",
+      "sha512": "29416c253e836fa435ed7bfb7fd27a72f42966f763d639f5f07567e940dcbc3cba9656b4d5f47fa464dc02de103ed78c36bb91d82c1257508af1aab93c67a908",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/hiddenContentStyle.js",
+      "sha512": "8ef858e2946b52004d2cc68e23bb69ca0e9e2375193a904cc4e9874a6799cea2f5614ec715a7c6370461a90e74dd30991abf355682b84175bec7c95d524e295e",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/index.js",
+      "sha512": "5eedc77e24ca55b31a0cc9e82839418419137b13b41c5e9dbb3b6876c10d5f1dd2e3f59f1ad9cc17cbb5309b72dd147af9754e34d1f0612f8731a8436f370654",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/theme.js",
+      "sha512": "1d008e07b3e2cbe8e96177a0b65ce3623924ae4bd5279424efd9fe9042cf9a9483d5b943a123ae7c111053e2886ea379e3a8c3c95da27bb36e68569998c7ea42",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/styles/zIndexes.js",
+      "sha512": "eeb529b9c18d7de8769bf0ce567c0509e06790ac13b5c2ec06a21b800eb73c56b53d3fe61a18871857035a31f6ecc6e85f57a7f3bcd0103d1ffcc9f3f401e4be",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/utilities/buildClassMap.js",
+      "sha512": "351ef2e547578ca96b5f1f281f900678355406d328f66aa5b835a203452babb4e68a6d700cf35bcf7b07548a680eade0db446c1475acfaf7abe50dd85cfbfb6c",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/utilities/getIconClassName.js",
+      "sha512": "df1cef30155266798a599ac1dc604cd21962014ad40444bcda9c88e39ecbe6853615e4f5d31ace480d54d232aacd2b1bff83194e2cd4adf9e34e29aefb284a57",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/utilities/icons.js",
+      "sha512": "b57fb6f99fc939f15ad4c01ff88e3a346fe13a71e0c10174fae1742381037e9e817916f56bcf26a03999116a370104e5751f47c6bf9bef2a7c1102ff7d0f8506",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/lib/utilities/index.js",
+      "sha512": "2119132364e7d4411097ae4b0062281c046ca5670671dee1e7ac0cbab64737ffed67ef45311413166c1b5a8cda2290cbd83d52bc01c1418015f5eb6be1ed5030",
+      "package": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling"
+    },
+    {
+      "file": "node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles/lib-es6/index.js",
+      "sha512": "30d3422c33ce03af35edddf45d675c18170abbc60553f876716891513a94a34fe1af9012109cf079d44ed573ffa198103b3b957a696a18d703d354c364448c75",
+      "package": "node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles",
+      "ref": "npm:node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/Async.js",
+      "sha512": "02db14c84897e920653f472a97c8ca7dff3b21803d2ac9529bddb7586e825968934e10f3484ba1141e998faa0c25cd334910de14209a2270abcf179230a345f9",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/AutoScroll.js",
+      "sha512": "192eacc206a8fa764ddf506c3f1847c71f389e03b77a671cce362609d7801506b13e4324a4e0e7ca5886b204b8a6850131ff5281785da053484c10c01a8e61e6",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/BaseComponent.js",
+      "sha512": "69176c80d56aa6856c0d1d2c5cce6f87ff46ba016c4a66ad9f73afd85b0e7c9892b13badfb072ebb030606e67791bd4b2987aa444caa57d46b9e8d78e211fefc",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/Context.js",
+      "sha512": "22ea86f29579bac51dbb62dd57d552f659185669f008628891770655643e3ebffdb9325393157a673d10087a916801ee7ac917549e13205f1119c37f72a2a14c",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/Customizations.js",
+      "sha512": "6aff89d8d7de32a6b3abbd8801520063998206545990cbc9aae393d1f6c90aac25541a056c6a193fd7dfb25fdd8f099e59e2e164f221a7d5379306238375e79e",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/Customizer.js",
+      "sha512": "e3785dc21d3d1c47809538546be2717d13b82e1eb216b093663b66c9ccac9d1c1a9ee9cbe0331987fbc96eb6b36c104b257fa6781a91381dbcd942061bcdcc9d",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/DelayedRender.js",
+      "sha512": "0b2829a56aee5683eee78665a5b0cde5d98c2cfbbe0d4b6323611af7d0bcdd588f1957e2f10677ec75ace4d9c8ed88051c299dbcc628fd19fa21645d224ea8e7",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/EventGroup.js",
+      "sha512": "73cfa1ed57b399b9328c1a391d8f4e285160c2dc5f92360de4282e9ffdfd14425856ff84a1a3bed981210706a68025e0bc7ecf9b134933b9b1ad6bd9e719b254",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/FabricPerformance.js",
+      "sha512": "49845848469791a964485cbc21930c2b46f0b84081fb765558de7d9b2219ed24d7a1da9d8b6ef2f99de7305bb73093ff6038d60bf7938ddd30f4a654b4606089",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/GlobalSettings.js",
+      "sha512": "fbe0972821cddc699fdd951620565c41391b4a103d3422d43620a47dde5b8b9110339f2b04ab1f109c18cbd7ca3fa98aff71332e4eb9493af154883950b8a5a5",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/KeyCodes.js",
+      "sha512": "debadafcfa01bcc19b4d4e620a653394bd8d9404fc144d405eef124afc4f26a38c9ae9dda1b3202ef7efcbda360417d4b8f895a0844e7d62a791a4d7f3ecb77c",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/Rectangle.js",
+      "sha512": "87c1a1751423f8f2b0fd7ca9adb26994f861fccd7f13800ef398eaeb0ec2ff2720774ea3d92d91050b0234dd8dc501e74757767d01046b41053af014d5ae8fcd",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/array.js",
+      "sha512": "b476cce23b7878f41ed9e3d0fbe2bb5f1defea6f387d45ea35e1c2c12dd9f407954a935cbcaf9c6df6ed6261be75a4724ea24f164d7c9907889a9d6f28652ee1",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/assertNever.js",
+      "sha512": "5b8026b51a2edcbf5ea3fd1863bbd24d2d1e91e06a594f8b3f0f7a058f07278fe07158d4c4f130141dfdbff0441f743ed6a3cb28eba68115ef43e38b4aa7d52a",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/autobind.js",
+      "sha512": "bf44f8265158b352259f37b4ff971e5cc46692eadd1d2d00371dd81e3ad9bf1b27507f9b27abab9afbb41fdf3538b6bbca6c59b9c08f156c59b263a981477351",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/classNamesFunction.js",
+      "sha512": "bff2ee9f9fb144a017eedcaddfe6c1dc4381ffdc39f858ddfb95788680c7ad2c85506038ecb3297449af5c17b48ea840380cd8e418a91cad14f14fae6af7181c",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/createRef.js",
+      "sha512": "2f3e90087da39ca2b9fc1553802efd00f6c83911d48f149a5945fc54644d873263faf09870183a05aa9f33424dce4d57d1d5b22722fe9613ae48f4df82e7f76b",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/css.js",
+      "sha512": "bfbebdf7fa5f9112156cd99ee7cdcc1904c3b605f97226af154246351d3c33cb6faf29c3bab123f7e08f94363b9f7ba6059a09ee091845285ec51d5fd90e50ad",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/customizable.js",
+      "sha512": "8c87560772e5097d0d4e2f68f02f426d89b76e19c4ed74d7f61311a00a246ee5777a2a8ba5871ca6484fd397e1d0800e2b891f8af56ed9aef9c6efee6e12c715",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/dom.js",
+      "sha512": "0b9129ecc00d720015a7f4ee325a8134106ba363dde93fb0237c0971ba33f03ac601f1d5f46dc36acfea1da54e13d5e1dcc2154feda87958e3b0d9e92fee2f78",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/focus.js",
+      "sha512": "98c98308ca005e91cd72a48fb1ee39989b220cab7867447c8a42893350c41ad91cbb0717fa162a02cfc47b802859632fc80b393df8b82989d8715489ed6373c2",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/hoist.js",
+      "sha512": "1d1fa74f66d6c8ddfa9643a967421e13b8972084c1f2650022ea868bdcf81c39b0d74b28af0307cab6a8a7e3fe54541b92b44c3ee6a1ff142d50c2aa222de38f",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/hoistStatics.js",
+      "sha512": "9d1f3e2ce99b108a76b9fc0fbaf9b547835372330d77be0e26f70c15b508d1a93d00b70368fa912d6a76c9c0afae1c8e315d78cb5bf325aa87e2518c5ec3e41e",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/index.js",
+      "sha512": "365243105c3de74361aeb01257c4eac6b9f668cf710ea67ccb22fee0cefd30141bf4ca2e4b46eb39496d81428495679aadae265eeb5493bf26e7f9ac162eed7e",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/initializeDir.js",
+      "sha512": "22025b8ea2ec47cb80969b463ce2f2f468d23f790ee5d7f326b0f1841cf5ed8898e2b5cd31745991cb1929b2281756b3a769c5bd3454a5aac2ddb8b963dbcb5c",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/initializeFocusRects.js",
+      "sha512": "d89f2be4a849c363d21e275a8ee210a6707c580600baba5ec9af413e41bbb86a05c0ccbf9be3b1a306fb523120bf9b3f1037fc6122c71b7a15918b9de8a6edb3",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/initials.js",
+      "sha512": "b70f6364ae54e3f6aea13376d03cc448c4535913f280be5f25a1937274ac6849dba14e1fbe16260ea74160129f95fc2fa0bf22ab4dc89b455ef79d352df81e4f",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/keyboard.js",
+      "sha512": "6ad065e118a9825c2c2718a294363c0f9beba2078d8ad90c8812080aabe897bde8170b3438757061e88b01afd3e9d130041be99fb3e367a5642596ee015c34d4",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/language.js",
+      "sha512": "74dbbc3ee099bf87a35333f9bb1d39a86c6e47c853b7007d1138b61130269b31c776ae13822dcbe9e44df2fc6f4ae146f84743f176a1253b57a0a112fb0584dc",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/localStorage.js",
+      "sha512": "747dc24b7982e6b50286626f392375a671ae26cc3ceac9200b56ab9360015da6969c134a815cb18b0befcefba9619ec7170a9b71de91c864e059d0b516aa44a2",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/math.js",
+      "sha512": "e569b684370dc03290a4ca8e341d56576a60438ab0a8557cbd3dea9c42c91407e53ab9f499a875e9f3359ddc941d3b9615f400037deac8dcff65e520b6a2e2ee",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/memoize.js",
+      "sha512": "dc757bf89d025556a788ee46837942d2d029072bca0e9b7465135bbe57c73727b6caa91f1829fd9a6de00ead7c0f21efbb7941b2fa74cb1decdf52e44f9fe858",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/object.js",
+      "sha512": "26b1118d3cf815f29f0daa32d076ca2a02da92e9352accf30daec033581cb7b1c84f205012773277489de06a667e11ab402d373d03a50f8650a21b8a3c390e56",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/overflow.js",
+      "sha512": "230363b61c8b6b105379c0ab339793b4f0aa60a7562095e8eb207ddb7c2e7fcd3582d622f5ef58404acfd769aa5468fae6151bd245ca0f1c91ffee4f24576f18",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/properties.js",
+      "sha512": "f6f94b2e6a4814349c5013a60bf86da02bc717afe8fabfcf5e5ed56f6e80ad46d19d7cae4acee7f2b440d4a1705275b161784d13a907c38c8f40e3c9cc2dbfd7",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/resources.js",
+      "sha512": "991733652ab4819c4e95156c6576a042736799c2f3a006a008b58828f1d6ab23ae9d8528cc08d8a084042955008ffaeb7015a17ba26a02e7eb74aa5a1dff25a8",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/rtl.js",
+      "sha512": "70dbf37b200ccff048f9fa34fbd692cd2693d7c6568868cdf9e16e334ae4aca63e62315746b8bf34d4dac6e781eb8ba6185295b7171a99eec20c6af1da59bfcb",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/scroll.js",
+      "sha512": "169ed63a4782528832c41d283a0434477e20e2113b68da106c3deb46c59befc784a402ff45742fde070e38482f8c6cd9848b8979ecc8d4172c4e63155a423141",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/sessionStorage.js",
+      "sha512": "f8bcd6568426a0fa02638595203c4b7bc2da7e37a61a6e212a666b24e95931069a89692e3a45d58abade3a2230443892a6a90127d142713cb0c5a0adbe44c622",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/string.js",
+      "sha512": "17aead5c48975f0aa408df9fd82ef21084c4b7a2569149e915901baff10db12adaec9fef0b2b15f4f98e255e821e4aa5abb7ac435f110ced25a7af60af146314",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/styled.js",
+      "sha512": "490b8f86dfa6771c9fa685be1cb29760cfb7abc433e22cd845ddb52fdd5404affb096c166f476f51cdb62d3981174b4847af2e9b523f15b5765771928faabbbc",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/@uifabric/utilities/lib/warn.js",
+      "sha512": "6938b7868afa1d5a01867fa038f2abf118e094b8a90729d39d353207e2dbafa6cece2da08212c82fbce5aed0eb91228785666c07c8eeac06e64cbbe426521467",
+      "package": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities"
+    },
+    {
+      "file": "node_modules/css-loader/lib/css-base.js",
+      "sha512": "db9090d3213510cd9bfa1a2eeff89e1292cf548f31c6e0f5ff3fc48196ec7a68abc43230a93043d85ca5c06f18fb9dca76ffd66c40611c902666d79b25bd316b",
+      "package": "node_modules/css-loader",
+      "ref": "npm:node_modules/css-loader"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Breadcrumb.js",
+      "sha512": "cb8c73f84dd79e445b9d3d46745b20a1efe30aca26b3e53f485387accc1a74ee3eec1199cb0649af062910a413925f7d5baa2b4e1f6cc09e8729a53fc5cf8a47",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Button.js",
+      "sha512": "99811df7b8d297f8f2d83e58179804ee494fd3b6fd8829f8c6c84d08927415084a730f57c191f4300b3ca597ba9f174b5366f33c01c535cc549ea3b35981ffcf",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Callout.js",
+      "sha512": "a2bb329e7858978afa3fc56c36a9bf3fc34e3b4b36c00a2a5d7d83983ff27d91bfc468ad274b0f428a7a79efbf0208b725a169b0fa2c5a6f025a1e780e2647f3",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Check.js",
+      "sha512": "17f17202fcee024234f35d3df80c4439c398ce61499e2e56649c6e8f98babdd33c5e904ee64298ed440818c1082529d01e394fc78404796df5c674c2324faf23",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Checkbox.js",
+      "sha512": "21be83d06ba52a5ef9dd3ecbf2c239c196c83cb9c6cca2fe545c81dc5a0c51855c27eae2110ba51b368a9db60c7d9c8ef4d80775c9c9a92393a22e4fa4912339",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/CommandBar.js",
+      "sha512": "be2f42da4c08bf94fbc2fdc51b08891c77d540369660d547fee2716ee0079ee5047756bfa9076abb994f9f59264d6e480a11b7fa9fa9162d115f6c8bc1280528",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/ContextualMenu.js",
+      "sha512": "659781d18473247e94ea83d4bcd7b35955cf829f48964e409ae84904a5956acaa9bf5290758994fa5789858f2633fe035b0b0a6cefd60aa8b1a17ec1f5450449",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/DetailsList.js",
+      "sha512": "1b6bed565ad52e1d81a82cb6762ba83779afd942e985da724885f3758edd142af0d904119e2b6dfb96c40134c5c517b9c5d6db9afa85d5e23a89e3ff2fc34082",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Dialog.js",
+      "sha512": "d8883ad2d47edc04d64ec2a9b4333bb95d4e59c430addd92a301797399e1aa2d463d2d5a359222b8d232f0f69067f518f567411859197e961cb21a037d900f45",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Divider.js",
+      "sha512": "dd76854d98a15636c6cf07a98e00c9fe0fb5d703958ef83445122a16185cf70b71ff05f829c28e2fa8fb32a1074e4a881604b72fb391e886f3ab10e60b576720",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Fabric.js",
+      "sha512": "dee8ca0bb6e827250ac7b5f7e9ee4a8a09dead2674ba21dbedaa836288159139176854196b5279f5a287ad39784212385433325ee3d160123d1894fdd9c79493",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/FocusZone.js",
+      "sha512": "2ce691c069a5ea17d24a5a7cb52630c2e1d8db728a26834275f5157161c6597c600f04693a10359600e8d71cc8fd04ed5e24fed3eac5ab0d542ea0fc7b423d81",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/GroupedList.js",
+      "sha512": "262c5e806e870f6855f11cb9b4121fd28797c1fb1446c2367cc07ff35c2983f7bc3925f7f625384849886deafadff532cea8a04b50a7496a4c6ec7477fb2afaf",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Icon.js",
+      "sha512": "968887b7bf26e74111d08777a9fa71de487f1b5a184f179073de215eab0133eeaa9d7dcb34195ada2d5d617caa7d8e5de5f0fd5ee5b5bccfe1bbdd33adf63505",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Layer.js",
+      "sha512": "fd2da61b3fbe49dd8cd611812ec14b7fcd4dd8816b98a57bdf2e1acf341f9739ac6484b95a36bd745b2df4b19bb5edbbd46ee198864fe52bcfaecd38877a48f9",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Link.js",
+      "sha512": "97ff9c3d741fda1876969ebc0040626bc6e58fe7c820166355cea1c358b8755f3e54af4cf7ab336511a7db404c0f4acd1042c96222e928093df63d5900404ad0",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/List.js",
+      "sha512": "a74750af5d354ea5f485d95ac9f1b6e216563bcc12ce9eb8073158ad4ff8bd299ff1f85c53b6667ad563e463c073bbdd8c3c7693b4d19ffc0543f72627c8191f",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/MessageBar.js",
+      "sha512": "410b58fb6ab18caf772da5b62c9fd9f40e1a39a2576a8a9027c8aa5ab8fb265996e3d66b84cbda35a3357e73d51d8c348704f6a916fb2dd7e9c0a33468ded709",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Modal.js",
+      "sha512": "a911f8a0c444b8f8cbfd97fd6a343b72249e40213976d3f143c59ceedef8e497354ec16edd12ad43b5a46021a7c4a5633d0aed063b797e573d6e7653434b9b58",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Nav.js",
+      "sha512": "52c055435df563f67b0dfd84dca55622ce73011a71c4229bd4d78447d929ae2ef57de5dc283d6a22a4e584c6631cb3bf03b532073a5665363081aad693bf6c35",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Overlay.js",
+      "sha512": "47384f90c9f5190014f3d0bd9086550f2083b5fd48c0be5bcd8bcb7156c6bea5f84404097084156ff00e0b808314e442b64d2069cfd68cb7db3cb3289c898316",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Panel.js",
+      "sha512": "79d397165f82a0964389ee7de9d2783bdb0c20b0c668448765a68c3a7462ff3970a15150e9cdf10094e97a485345234e0b2e8862ea70a16dd52b5c238673f773",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Pivot.js",
+      "sha512": "fc800d437afdec02efff9bc3fda1ef630925ce5aa1361b78c8175007a41046eeae9d6376ce3a48bc678fe8198020ec587fa768a66522165f7ef0bef617d85ac4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Popup.js",
+      "sha512": "c352763f6bf478fbf6b57d5b530d611ec7c9640c306b5b097168cb45a719faf21739355bdfe7e8604bdabbb82fbd76356ab094ed57381a00d47c40f7eca4c211",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/ResizeGroup.js",
+      "sha512": "3236593ea6b2d29e8e23630391da5a989557de7468c109cd317e55bd3efc4db51b26124f740c8b56d5379350e17587669e276f73e5452ffd6e7c7047338037ae",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Spinner.js",
+      "sha512": "409d0f044a091b01d0a49cf662d7841920c54163b8790b1bbdb94630cdd9a828f2136c1b7b284a8a27d20fdd32dd51933f0002260471787cbe65496c94ef0638",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Styling.js",
+      "sha512": "6778d3e0b355c03e4b74bc29c70ec46b3f67176afe73d36ad467a1d9afc87d7b6ba3178e8a4a36d092c69bb6aeb0a9747a2d003e366fc5800e100c02da13abc4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Tooltip.js",
+      "sha512": "915793741e915a1ddfbc877c738561fa5251eba720b35e77ace4b086248e1cd8a7ddd90ebc10084f6727758cda67234bfd7b84d0bafdd03bb7e21797fdfa2bae",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/Utilities.js",
+      "sha512": "f6b7d34062bda39d245103d0a14a42f0de168b3afdabb67dbb339ae311315c4dbb6f719efe1a47a8ae4958055a9157b0c395b4446590f6cda7af267f56ca5de4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/common/DirectionalHint.js",
+      "sha512": "5cdd2820484895c3b6a35103c98c7a45ef55ffefcd3007903c165cf7e8c4e1a3737072850bcb9e2355fcd02c5140238208ff3a6a20aeb2b3e6d0303358381a46",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Breadcrumb/Breadcrumb.js",
+      "sha512": "d71a1c31ee1b1a931f5cee4e715934ac5e286a28379e9df09f7a212b6a98a72b0c95e4d541caca4b5506539c8d75b8c9944da79e4b13cbe9b8c75db6c6ac1f69",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Breadcrumb/Breadcrumb.scss.js",
+      "sha512": "b9ef33556500c02f3a99f198d17ada218158b506fa2f950e318c22eb3324afa169cc87f6854b3c37ae34748b217097cd630f7064ae89d1a89882ca72864b7d68",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Breadcrumb/index.js",
+      "sha512": "0128a10a74455ab106f6c7c2a227883d6ab1f1ced0a26581c61166cfb627d984c4d6259ad5c75097a4469de8eb32613baaeecfc7dda1cb3f953436ada8edfa9c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/ActionButton/ActionButton.js",
+      "sha512": "d5e2431afaef3bef98793663e5c399ac8b70876e5596702a812d3542cf9c84469fa105c3d56a2dc5cc300d4c439e57bcf78db4b64af4c69b6f14f0c5489dd8d6",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/ActionButton/ActionButton.styles.js",
+      "sha512": "d0f2ff6fe375f2fab40121fef29048b8853dee28739374a152ce83609ae1b908d02267aac57029e45a8f2a5cd9c733844ab8b601c05ddadb0da02ded09f3fe9d",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/BaseButton.classNames.js",
+      "sha512": "48ff70144c8a59dbcd520ead9c391f11569ffdf18abc80fa82bbe4f46688197e7369240d357bc80d019de82d3aea10c9db08d981c37d4f6b2259decc4525b344",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/BaseButton.js",
+      "sha512": "f6f9920aae4f780f96d9336bf56345b3143e53efbf05328fd301b04d3226638adfa20b69e562c8f5e791ace883a3e5028daea2abaea4f73845bbf260acf295e3",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/BaseButton.styles.js",
+      "sha512": "ade3e4768dd279eb232132d07e001e9746531d24976b44df9b4332d7d59a7bb4f6c3b0789576a5951a5050fc8ec257c12905540b1995cc21d8773e7ee3661045",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/Button.Props.js",
+      "sha512": "413c4c4c304fd780dc0ccd03347766eee205acc270dbe20833178669e7bb61ce30607d75b0d13b2f21f5d8ae4fa2292b25d15021e4586a46002301dbf560caee",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/Button.js",
+      "sha512": "0ea625dd69a77b7d76c89de47cbddbd8418efd665e71638bd2d1499ec6a7a0d5c24bebe519c43d35b98bf118da88dd9ea014b57101ab855c228773e3d5e414d2",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/ButtonThemes.js",
+      "sha512": "d72b7dc150a6a12eac6a30772f41c3b11aabc1a82230b00a9b8a9649c994593d6c5b2b25348533dddf58bcd5a2d86cb786fc10376f25c941c8622ed29598a470",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/CommandBarButton/CommandBarButton.js",
+      "sha512": "07f9241844514f7e5cc3469e3820b64c2e7138999b83b422229f87033ff0569de9baa005cd9a8c04089e60ba31928b64a114df7e140b6ef8b6d17d5ba8476009",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/CommandBarButton/CommandBarButton.styles.js",
+      "sha512": "375da702fa40050d816c10da33cc4215974a2a6602f0acc314ed74ac5d9b614e0cd882792d17e5eced8b2fb2a8e1761e637d0b59895c92789580e36dffd5c8c1",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/CommandButton/CommandButton.js",
+      "sha512": "86b613f6a9c54b89e2e9d630951f89be2a207b792878fddaf722876b411570580d6fb1dc40eb9f0a2aa53e7bf8753c9ab0da8c8dd945920dad0b744701555f03",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/CompoundButton/CompoundButton.js",
+      "sha512": "7c5e8e07a98bc184d5355d6b0200edd6b676287349fc7fa01e52e1d6378074ff8bd11652881269e0297852afa1952ebdfa46e6934fc73da125fce99304cb681f",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/CompoundButton/CompoundButton.styles.js",
+      "sha512": "d761aeb0f630034e604a5e050edeadef06863e78e4fb771777e9d57a4e9780f713732d5238a00a00fcbed42448c8e3a538e44de58f070fae1872b67a102dd608",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/DefaultButton/DefaultButton.js",
+      "sha512": "a1e386967eefc24e7175082401c74393007c57e39428c06fa32a117ada2a5b0dca6876030e8e71e1634d14e2ad355846347f3583955bc1572a50effd63c0f977",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/DefaultButton/DefaultButton.styles.js",
+      "sha512": "627db8120816ceb851b789ee578093d44346faaf7856a310391a61dd5274f82b40ad04afc50090e2b13e415299171908b49188b874c6dbf0a3d9ad59e7541e26",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/IconButton/IconButton.js",
+      "sha512": "42c41ea17010424d31ce9b1c375a0cb08689c4ab1ed5d1aea7a78cced559453c4644f59deed44ed5c93e10d0ee2d7854517debd58eb65823e92d5320cc0618f5",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/IconButton/IconButton.styles.js",
+      "sha512": "3860cc7d54c1f90fefc9708da8f770b44392a8315ca62a0c414eb545338551f28d385fc542116edf3b9291e0b01cfa558911a9a006596766bfb59d04762ae6db",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/MessageBarButton/MessageBarButton.js",
+      "sha512": "88c3c5628496648eaf61208b630cfeaa1381c4df77f033b22e972589b34da8be28bb13c5361d42a74da28821c63c39ff63946956e0861cdbeba46ae82d46b15a",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/MessageBarButton/MessageBarButton.styles.js",
+      "sha512": "67bddbef7ea4bfb0859a1f402cd232f770d7ff2b4a693b2a955730760f109a40e9eb66968e1201a556a33f5281a029963aa7ac83acfd7c78b462a97dea00228c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/PrimaryButton/PrimaryButton.js",
+      "sha512": "392f413988facf724f44e4bbaab3a3df11b7bb8ca1241e4597e8cdfad2edac7e272806a135e7d3a0dc26a68dfeab400bd7243a14f03d4756cc4248886c65cc26",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/SplitButton/SplitButton.classNames.js",
+      "sha512": "e86c7eba66322294848e640754512b8f64a0de460cbb6eb4bd84f7a8519656e233a1114002ceb2ea7d65b7aae6157db9904dea85f22943c7c32d5777a5f67349",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/SplitButton/SplitButton.styles.js",
+      "sha512": "92ba7cb8534aa2e08c016fe6faf9ddf7bab6c6e919e5c326ac42b895c4be34cddf47e77340f746e2b0219f9f374a9a061919b42093388d19064b057e217f1bb1",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Button/index.js",
+      "sha512": "9fb935e1a926a45385959c85e3c5f56a30754ba4478d883e6104e379411b87cceac8b432d612d5a7f339b52b9057ae27e602b0aba2ba15c8149206e823eaf3b5",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Callout/Callout.js",
+      "sha512": "1d567d62876f31686bca6ee5ad49cf9640b7e1f67519c2a20245d67245eba91124bdb6c5d717fe6527109912d45eff66dce72f7f176efcf6f7537e541d4e563f",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Callout/Callout.scss.js",
+      "sha512": "e37342adcff41c7f38e214c4b2309751be4a38064cee923f6408bac470c05420b6293c42484b760c23919135b088536dcc45cb9ec8da711557a62a13eea7f707",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Callout/CalloutContent.js",
+      "sha512": "39d23c4ff4ad0b4ee2c0335c86d649429297a7c1f3e73f95c4bffad43066ad7f6ca56358c52c880290aab136cea93b801a0d1481ca0194319003f185a086a4a2",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Callout/index.js",
+      "sha512": "1533b83da13ab20e281e1a1dc047fc95c4332eaa50ec8aa73cc36fecf637d016aea2ee3610913d811e738fde0d109ad558f3d3a5b2d965e95dd55b0ea04c237b",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Check/Check.js",
+      "sha512": "b9540257b9c435581554f029574f69e4f315f19f4aea87a655c73c9a2d44e11e01d884c624be4834c8cf55b3f5de4230d45df63201fbbe9182e1d4c6a06626e2",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Check/Check.scss.js",
+      "sha512": "c8e1f71d76c9bf807ec96d63014c30b9d651705ca2fbf3fa05432d9536d85fa1f5dd7957f35d7497d007c1fd7ea7b3742eedd3dfa7373dc48da14a731a6495d8",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Check/index.js",
+      "sha512": "8a198287fee5f0a382d2ab80a88be6c81048220d71f32f376fdde80242aedfd3ec9e64c0dbf46908ef4eee773e34230ae8dca8b0f258db0474a2e4f6f9e682dc",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Checkbox/Checkbox.classNames.js",
+      "sha512": "3ab743fe03967661b74feaa5d48eb80c3068304be92c2362281284a995785c3c8bf1a216d46437bb1bf77251d10946b3718ac8d612d079b991c6ee22a3dcb914",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Checkbox/Checkbox.js",
+      "sha512": "f34bad63e5192b94b45e90329e0347f38dbfcf0038ab9e7f7d335e246dc528e9632f603c68ffd7e36e913566ed26773b6317a6567d3520a1eec6b81394e653d1",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Checkbox/Checkbox.styles.js",
+      "sha512": "c481d4b1d020fd66188ec4bc6a0cf372771d49c272a0fbd077198046154d70a5d5da8ea8e47ca759904c66db46692fe01bf10badeea9cd0e3beca686d80979cb",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Checkbox/index.js",
+      "sha512": "ea4616ae6c9f95669f235ad6dd0fc425b869b4923eb6fd68c963e5e00c0a51ad4d0b9c57f1593ed56896eec980026e55442feae385a0521bb874d0a3159a4307",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/CommandBar/CommandBar.js",
+      "sha512": "bb2ce4e1a6ae2cc14188c3545a389ffa8b76cea577bdc5a34f9ba3a45eefb418536fe040957c58cd102aee6483f22c626836b37aee96e13f6ee9d338bd2e21d9",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/CommandBar/CommandBar.scss.js",
+      "sha512": "c7a695e171a1f73981326aabd6d201c5d893c86d8dc732b051c61973a0fc3150e1afb1ee9dcc43e5588e4a03bc1cc6484b491099da55089d5752af79ff6344a7",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/CommandBar/index.js",
+      "sha512": "80265c08baef662beda69c3d83a89bc2c9dfb900ffcfa82468c29528b818e49e166a1ab6acbbca58bd172fd85cba94dead4bfa42cae99e4349f8f017230e0fb3",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/ContextualMenu.Props.js",
+      "sha512": "93aa13dfd6018c68991a716f025d7af3c851868df84573082601c2c826f70ec609f696b495ad739e4f18be388623582734943e1d9f7b02d373c778218a44a394",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/ContextualMenu.classNames.js",
+      "sha512": "1543122e8801223015e78d85453bb17eadf3d5bf8fd62ffd8178812c5bab09843b70bf48ccacfb8cb52f1add6116726a0299a462ad294bc44512be87cf694de4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/ContextualMenu.js",
+      "sha512": "6c72294d671507256ef45c7f35885d17978bfc4a146066846879458022e820a40e0aded6e663967c4affabb76dad63ef25c02610f136c020802492da4900259e",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/ContextualMenu.styles.js",
+      "sha512": "d2160155587eeecd21ac1d6d98bca64a9eb01861b10ab5c99f69162715b1ea7e3b505bbd6a5e17e260689fedd4c2eb8a874e02646bb18d298c1b9be64a4ebd69",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/ContextualMenu/index.js",
+      "sha512": "b1eb714a710998c393c04a0c923e909d5850b6e517b04917392216b8b475a036deb1476e7230f06df5ab0020753866d19b66d02ae682dd7a3f48408de35f35fa",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsHeader.js",
+      "sha512": "b8c7269c2594fd6ca2bf95a15d4793b635218f2b6159fac77ec63ea9bd4929d051dd0b00ad01b87061f85109b8ab945a036c3a74e139d25743ecba5b43973f02",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsHeader.scss.js",
+      "sha512": "b34a76ab284fe3eeb757befc17b4d12504750feaed9985142d54fc3bb2861ce1eade5acc141502534d99724bf2e61a6c0c478e0c2956846fe778cbf64641aaa8",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsList.Props.js",
+      "sha512": "701968a28208aea0fb77998a615dfc2c85b2283c27b3e1991ac405693ae2db86fc285215f217db046a699cdd8d3951db88c8621e9388ba5fee782521d90341db",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsList.js",
+      "sha512": "d8861ca0b1183073728ab6ff438bf622bcc5ee8f8cbaf3932ae29258cef035f1acf6ef72f669697cfe2fdbea11d18c8c0a9fec0aaad9cd9805a96e7cc66d1329",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsList.scss.js",
+      "sha512": "b2e3d49f6f656cb036e694b64a15575b2d8fbbe394a15cccc7ab4c2f452dff9cc8b219cd7fbc128974e58a6ea91233f113ff4380a875c15407d9e4002d72581a",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRow.js",
+      "sha512": "9c892c6083ff7248db260848e84a8f66667a0b783b41b83a1ebc1b5f72ccb0a77e55878c439f5f80b5b1ebac4b038afff9d0e8b097f22028cf0f77094f25fa6e",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRow.scss.js",
+      "sha512": "8b614585f7c96e42a3b6b3d0c8c0b35d101a23afd23e338802b0790b4a63d15563691f606204c45dd91a5f6329bb946f24bdf1a5cff48e95fe322f00757bbb3a",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRowCheck.js",
+      "sha512": "6a639ff367eb5c79f4dd3fd4dc1ab3dcca0459eedc4d500546cbaea2ec5965ff38e3ed8c5c4199f19226ef5ca398240b589b4aef00a0fa55fa9f930d1cb3a1aa",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRowCheck.scss.js",
+      "sha512": "95ec820d262cb95546ac72d3275ae559635b40000cf32cd072f094a7851a85cbdbf5fa9b334abbe62a904783be0ee8aa666c2809fa2db413febecfcdde9955dc",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/DetailsRowFields.js",
+      "sha512": "02ee98f563abbc1f408b77cee7855c37530f251ce87daba233da3724ee4dcad9ab9fe5a60763cfb2773964001b5bc9b60eb036dbfe02cbc453f30c4dbd55a0a4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/DetailsList/index.js",
+      "sha512": "d1aea94595e67c42ee6a097fbd014407884abf7f545d4de7453ebba5aeb43f0ccaef125d39a8d4e8a94254352c3fd61cf4100aa8dd3f5f5ffde7044e9e7968cb",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Dialog/Dialog.js",
+      "sha512": "42c033e693fbdd60c47dc64206f11f52bc881c8568a7e1269b5cdd66dffc19c186646624a07fa777715d023603d5dfe41ca8709ce7bd4ee6924929f12a5860b5",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Dialog/Dialog.scss.js",
+      "sha512": "7d8826a759a5d5bf42d0f0ca81eb4cfc08854d3bc435438ca5b70c233cd0e6635ff7b600cf2258bb2f7347fe2559ebb8621ef3de06ac5be77f7fd6ecfc569f05",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Dialog/DialogContent.Props.js",
+      "sha512": "1e45fd2c20f40690f4f01f93cc9bb37c0cddb3be82e57ca8bc9fd124d55c34d7f636c17805f236735c502cc88803acb9e4cfb453d0e22d49b927828aee073fa4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Dialog/DialogContent.js",
+      "sha512": "9791440a30f3619b26daa6bacb5d2a6c25da201ccfa1b15585494b3343f80469c51933f93851ac825d8fd3f58203675678dad3f491d8605f91c1aa338df5a72f",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Dialog/DialogFooter.js",
+      "sha512": "9470021aebede2f19a4dac258d87011b6c18af4b1df76421dbf0b10a3b25395c0b38476dfc10080a5ae524e79507978516e3711d6ada254e3d0a01d6feea5b2d",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Dialog/index.js",
+      "sha512": "0ff7943f19473dd63fd484bf91a07ac508412c86bb2ba58ab7dcf59afdd7b3fd44fa92a4ebde58c85e0a29dc6c6c1817039dd17c33622dda6e64a1f420071189",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Divider/VerticalDivider.classNames.js",
+      "sha512": "1804939b434588ab731c1b1b0d24930141e81a78297752d5e49606557add953d28e7d8665b1ffb8089aa8280db524b79791813485f13da92deaed36992e66e6c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Divider/VerticalDivider.js",
+      "sha512": "56701d1fc4ef3dcbccf9f23c884f88631ad57e3d1f258ea4a2740fdf2a7a81abdbcc635bcbc59e9df455da99871b8f6083bf02d46bf0a43e7bab3d0b2a7d7a28",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Divider/index.js",
+      "sha512": "2bed9b9542cd06a87dd8bffa9fc7abd38673f399e39610de8bed533ed2d99f6f296c9fdd8b05b26ffbcc195903bff4c5ad0890cbbd85f92b674042a46367fcf5",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Fabric/Fabric.classNames.js",
+      "sha512": "1d8b6844008b3efd2d145ae66b61ab71f59d8e723672c624897e5c7ebbc7404b74f54c1fc0cf50263fbef6232e00a2a84831d7529bcc1791a3572897c2d4922d",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Fabric/Fabric.js",
+      "sha512": "0d810e69f6c8a8d1a5fbbd472f3a73dc47eef16b82e5eb4dc1f020a7bc266829fb75610ae56bd5019d410c096a1edf92f186c07ec00fe9f4b33769beaa2d302c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Fabric/index.js",
+      "sha512": "2ef706543aac6a7661f7b625371634a2503542b8736d28029bd12885b4647803657a4f76a5c08a1d1e763ea12f52b474665ec273f3dc41cf4e4da911e3ff9a8f",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/FocusTrapZone/FocusTrapZone.js",
+      "sha512": "dba27fdc7d65cf21e120d63e0e904463f53516a234910a42f96cb252709629468a471aa7f8582aadfa2008c728fb42f3a2a9eecea50a62f564b50116e2084033",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/FocusTrapZone/index.js",
+      "sha512": "f1ff8424893f270224e8b0b892194dba5f1f986c83e3612e63655f3ab4027d73bfb872d8ea43ed4ae4010c2adb6f46a4e99e7a9fbe3316c40e3253b63171f2f9",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/FocusZone/FocusZone.Props.js",
+      "sha512": "7693971fe440b3e283845a71358c09b0ce8a72b7879d49098e5fc0d24288a4fa6409056fd42a10d15a0d5938d40ae786c365b27de7cf292c4e2b66afa7c6c57e",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/FocusZone/FocusZone.js",
+      "sha512": "ed4a2fc67411e38ac57d72d6a279eeacf34d5b8261c2abf5fc1601af22e6da5bf4ae2541667cb6315c74cb63902744bd4048f0fb410440a4deaa27dbd5e1d2b1",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/FocusZone/index.js",
+      "sha512": "5cbd8baf1c3e04362585af14021e9034b2484bae3948805c633fcb9ccbc2e4e4232153a3dfa31c6afc540971e8e0b3d7382798a4972efd8ef89990655dd03706",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupFooter.js",
+      "sha512": "37b9b98e8e8c45c60523d0f8448392aced47f9a0fceeb1ff1700c313c5fe54705002f0c89f9200e3e8a020c5aad48dbe13fcc8f54fe31e200e97f272186c9872",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupFooter.scss.js",
+      "sha512": "f503283afb7765e7920efec600bce1346b51ef324aea4a19f15ff783422f383d76b1c4d582330fe70d49e16bf694c914548818c207c985e5b668664a19533c33",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupHeader.js",
+      "sha512": "db1b54f37adc72f6dfd0b8eb33f7f11dffe5ac55fc6e93f2618cf84673b0c6d6d42c10f51fe3a83ed516d8cc09d897e3f22d1171f8c259c3b4248b895b78d970",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupHeader.scss.js",
+      "sha512": "4842c1184d8f13f8bfcc4c29c9fb164eed3b127275ca0d55f4d4f35a0d1b2afc9afa28cf03f620be2b0e250644b2244b4198889e5f9fc4be60415a58fe118454",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupShowAll.js",
+      "sha512": "590b8624650aaa1693a95cdc0848cd5bebfcfceb508941f9fb59d93420c95f48dc3ca11a491c7ce4aead8051b23b9d6d12bb2a18be80cb417e8b7b73734a406f",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupShowAll.scss.js",
+      "sha512": "e8b5f7f0a8b7926f20506f35f3042ed573e5b64975fd4ab5ba3198467f82145b06482f4a22d19e3e44009240a827c037cadaf94204208444153a2e921250cd5c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupSpacer.js",
+      "sha512": "1f28c8665089fb9b21b440485488cfc4dc6c2a86b88575be70a5d5ae8603f62b31838911f5654692227784abf0e01d7e2d79b3ee6cff3db1e7824e8214bc1101",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupSpacer.scss.js",
+      "sha512": "27fbc44cbd301f82462deeb5a65387abd6af1c50555eb55f2dfd2195ecd53257168034af3db5bd2dcb4b10b805e4fc95b2241816d1a777c7c3cc13262bf2f5f8",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupedList.Props.js",
+      "sha512": "d0e532bbffe5ea44f93e9b85efe67fccd24b8a1232b49a61d5a5f76071a1c292d10301c1df36ee154f016ee69d9dd48cbcdee6e825b1fdf944a58df9b789e252",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupedList.js",
+      "sha512": "1caacb6576264908c946c6b49267ef56526f4eceeaa3d3de7093a09fcdeae91d9448280a1082c6985bb7154c724f008e948b13e119ded35d79bad1ab510606cc",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupedList.scss.js",
+      "sha512": "4307587f6e6025c63e78d3556cb3c500f0851b5be41195a8e19b69fe73fde61fafc98662e9a1cc0148d686e8b06358b0e77abf0bb9d3373dcfc5b40d986d1766",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/GroupedListSection.js",
+      "sha512": "112b06f36841b943cfc9833d58645a25b6e22934ed54d6d66880ae5824cd9f6ad4945c7d0a60e5db1adfcb362e46e2747868088878a6329aef1efdd1c2e49b17",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/GroupedList/index.js",
+      "sha512": "6a407497c57e4b73a1a71867350f35cf45a5d6aba89687f4054ca908c93a8f3d5719d133d209e6c739fcaa8133b09c949dfeea993a8e629b0744003cceb72083",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Icon/Icon.Props.js",
+      "sha512": "0fefc12309550b19817bfa7093025ecb9db90c111382567b90989f6cb0d417684fa98a35279aedfa1fb07009ad5ff9f35ea1cb51ed3e73568249e2ce68629d89",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Icon/Icon.classNames.js",
+      "sha512": "04ef2968e3405edd67d46811b3b2fcf7a6ac0972376e1e437f5f331d24e3be7eb05c8d12bb587fc4a4e40d77d5bc4bba957e25c4a3d8a2063d5e0affb8a54f13",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Icon/Icon.js",
+      "sha512": "6811270ec2132e6a91b7e8e9176cc58f2c3a3b78b3b4e8bb317b4a58c264986c7fa06b0e27eaf551991e4dac3d59b6463f3649f2ef15572af108f4d4a4450b4e",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Icon/index.js",
+      "sha512": "43573aa34b4a61c90f7e153b5c6abf8e21e46d9e617afc78f1da46e1bdd815981d4600c68311aa8f82e2f8b357188eb3fe46f2ddf8647bd5a9f2b61e211f6296",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Image/Image.Props.js",
+      "sha512": "89a29816ce7e2566be5ad152f3dd846b92a37e5fefcca4c5a4c962a3a65f1b864bfa68e7314bfd4a842e9b6ea1ad95394053f1193e3e2600a20b8b83c375e8c4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Image/Image.js",
+      "sha512": "339991d206d27f1145cca4049aff986c5fd3b3e419a30ba5b11f384e6394117532bfa259d3578debaa6382fdc741b02d24aa05f4fa880d69425423ac84078d59",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Image/Image.scss.js",
+      "sha512": "f47c2539a4e403c340f0fa045b9593ec7d71d071d7b0abf4fd034577d965f67a5836c6caeb253cd958c57c2f037a5f8c817ab6fab706692ab9d632dac3b1dc89",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Layer/Layer.js",
+      "sha512": "45623a29c8e43a8a231a8b9f20ec1ad5603cba9e7b7c29c7d833598df74242ea179797f9e5e2136d1d4729c7101dcf21637043348ff78b790810a5714d931a40",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Layer/Layer.scss.js",
+      "sha512": "c151a59d5717faf92cc4c64f8788f916ba3624ff2ba5f8dc2371c6b70ea1e244027fd33d16f278059b0f53a4e1791f7ad8b3c32f28bf0eef75b1610e1b3fff08",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Layer/LayerHost.js",
+      "sha512": "ae8df9a52f99c1908bae11d06c639055962c9e2d820ae1e8fe2824f765a893ffb6f5a095551a77ba4bd958b65d22658398ccbd0624fd5ec7e8de1f57a34e131d",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Layer/index.js",
+      "sha512": "c42b4f83a5c29ac9f70b1196c2a984e298e9e66e1b54bec31617a0f758541bd6bf8c7bb24c2e266fc71f5fc4e5112f43a68bd3c1a14224c406aabf1b35f2e448",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Link/Link.js",
+      "sha512": "9046e6581081c9a6a1e6f9bb68e688833fa34e17f8ae29e10e18f07c6f9e7810ffc993e6062cb212cd3515e35ff5c76d9baa9e566f4c54dad1b0c709afc10759",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Link/Link.scss.js",
+      "sha512": "9efd81a1d0fac68b4d78c16fcf0d50262a1076c98ef3e2c12430ae3b247466bc51a4e4c70ea22442316c15255e9016613b02fc889e1e822996f0041fbcb42f70",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Link/index.js",
+      "sha512": "d9fa1c654735281271bde9201e5d7a040a1cd6360662cd3d9665ec40711a4ed6d6f3575d46aeaa39a8dbb740ad2fe907b007ee9b5c54ac2479ef113b1d54dbdc",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/List/List.js",
+      "sha512": "7182686d462db931bfe606f7a33f4751dfd40720961375fe1d8a544246de4a4d374bca071fdb15ea9584720086aa5ecd86c5b97a0bc0c7f27d4497298ee67048",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/List/index.js",
+      "sha512": "13f4a0f58acd772c3305e1ff799ef838a51df8cbe7d925ce950bb640ac8bf78f4ad8b0fb29a1559c0f244267d8d9b3e8b65480331ac036ea2eec9baf45eedcdc",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/MessageBar/MessageBar.Props.js",
+      "sha512": "10224d6f7ee3eac9357877ec432063051e4d16280a0baae0611019002801d533684032667f94eb606c6fc27fb6d9b4a48d09075413891a372c44150a9ed11191",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/MessageBar/MessageBar.js",
+      "sha512": "1865f0c87659253a11cf65b4b2f073f398902d72e0727bb99e59d4476f0c3209ff36fef6f53ea69406a22a32503d8d51088fd082aa1e86170012cda600924c58",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/MessageBar/MessageBar.scss.js",
+      "sha512": "13a57152a1232c0fe876d4afcbce7d7a2c7f13f7783d842a45d2822eb44a5e25d7633ed2ac8fe08cacbc04873e623598de73fd050211b73a79e1b53da1a7e9cb",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/MessageBar/index.js",
+      "sha512": "c43da82dfc7c33e38fc617181028b32a79caa132d926b1ff3188536a5e0c562b79be46d6ab5203de2ddc3dec610c472810168a8517c1fd08454c71b2fead7988",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Modal/Modal.js",
+      "sha512": "4ed26ee50b70287436b7f4138ab4f1ec391d6652c7b7819f333f121ae418736a4c79fa5c09ca492c3817cb65c615e8041223ef6f71e09599e77613ca7a3b23b0",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Modal/Modal.scss.js",
+      "sha512": "defc1c879ad28840055720e14e8a21b61aa4f45b16755b7870c3c48a74d25aa4f082fef227d32591230d6bddc542711cd11cf1796d2ef1072355631962445366",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Modal/index.js",
+      "sha512": "904f44b93cd20d33c678c6774d3542ca1fd7bfed479c3e3f57d8d321d8bf9313257a24eb16444d4f0975e0e7f998fc08de0fdeecbbc16647ad18151a8c3785b9",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Nav/Nav.js",
+      "sha512": "c27a1d944bd2dd1b57ff0c289c4f232cc7e18882820d99fc64cbebdc6379a6112e0213169eb07fc05d068daa9c7b9778793595adb0a56c4a51152325124c85c1",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Nav/Nav.scss.js",
+      "sha512": "ce4152ee58aa38ffc87bab8ba5f1081c59a7e6922fb34cf81c08c3a732aca4b97ed66a92d5157917106e73c2e8d95d0ec48c6f3bbe17cb91e5b4507ec42c8b91",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Nav/index.js",
+      "sha512": "516bf0e9ee137988d65a0e76314e0c8a5e8eca72823f0edb559bb523b5dd924d7b6274dbc3d0d8ff9d523723725f142dfc5e3788eb172b6b4039407ec34b5500",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Overlay/Overlay.js",
+      "sha512": "61aaa414aa738a82352b4f64d409c4f7d72b2b9ee29b581b814fb0669d178a54727a35a36c945fb757683f9952d0cdd36b8d67c2b85157739f4853dd1055be0b",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Overlay/Overlay.scss.js",
+      "sha512": "81ee7c61511866edaae6a20db03815d737872ac2b21bdf31f80d025cb99555f52aa77f0bb7d21f0bc881d03e58232e75a0aa88586abfc68355971db377a9abed",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Overlay/index.js",
+      "sha512": "b1c8ac1a411c41064b64bf15dfa8b5506d9eb6d82ee317553ff294dbb4bfbbe0b6e6be9c7cfd88b183fe348dba036a289852b612ea7ad938357a5b10c73514b2",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Panel/Panel.Props.js",
+      "sha512": "c2ed4f6bcf7917ec3dd0447c9650001fad1689628a0a705cc8366188d6dd8c1e7de8e8d7b645c2ca798ff499419bb62973fcb09a943d16768bd41b3d0b23f2da",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Panel/Panel.js",
+      "sha512": "cae91e0f5eb55b0d734cb9367eff4bb4e81c7f5038b7b6e6747c87c3596dc6fb5bac3db4505745f6601e709d2c47a6945c875c99e21d7a20569274ffb0352e3a",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Panel/Panel.scss.js",
+      "sha512": "8f1eebeaf9376ff8b3773ea9fd7dce2fd29565657400fbcbc57dd77c746fc7cb7890dcbb6ba601dbd3ad581795148d8291fac886810142be6fcbbe57278a6662",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Panel/index.js",
+      "sha512": "92cf0b247e24b6fb7b4f64613565a821534511793877b87004b6d8bb63601534b0ee71b8b36b20e482b3dbd9f3892e08dc8831b466e6dcca2dd5fda3137c7ab4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Pivot/Pivot.Props.js",
+      "sha512": "08d63c944d97f983ad3801963444b34ba294548040336d770b2ebe8cec12ca733406b71ee4d937e493cb1a9d84a981f43be6d8fa8bdee1be97beaa6f75e6bf3c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Pivot/Pivot.js",
+      "sha512": "472c263bf32d2ffa286d12d3447731553be5407d0f03f251b32501202a8ef75d499f29fbb07ce138930490085e8157d305f9508073775a90afdb4fae69ef2461",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Pivot/Pivot.scss.js",
+      "sha512": "f5bac097e7a1c8a3da6b8a1322ae867f8dcbf0b34ba98ee98c0dcff55d061fd5e3f96a9747836001e35d76d31dcb9c1f3632582a41c15db98685e882e2c6bfeb",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Pivot/PivotItem.js",
+      "sha512": "447647ab99b95d9c6fea61baefb8a28399a98aa619f54e63df84e0d6c4ca2ab2b5f2fa4334278405fbf3662fc852b4fd1c144446831813d2348191daaa7629cb",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Pivot/index.js",
+      "sha512": "603ac8c22c9c38f1bffb3a22c6ba79be2aa5be4cd3d3961d8229936792e8431cd0d5aa6c86ddc07cbb370442bf953bbb30d6a988fab928c876ca316a790d3a39",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Popup/Popup.js",
+      "sha512": "b1be50e73151364c8c84a6ac4166d68d4604b42f8dbd992857c6e1f496f75cac1684f7d0114a0b27f0a7c5478c9557e7d8ee974d454d9c920132c43850f0059c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Popup/index.js",
+      "sha512": "a974b5bfbdedc4fbb6d4b531f4a2fc27fd7b4925b7c3af8eb992903cc4b38ee0a15990929412e9bf25c1b383741beca1e65ad492673c89c4ee592cefc6b87e7c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/ResizeGroup/ResizeGroup.js",
+      "sha512": "16b4f13fb04cf457de826cd5f65e5a9c18dfbbd05c0e74bd09a5a52fec943cb1863e6e5330812a75781314893ad159b391f14edc80b1d8485a0200b596e6cb22",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/ResizeGroup/ResizeGroup.scss.js",
+      "sha512": "14e4cdccce44d8834d6e90da5a0804b54021a52d9c9ff08974c9c9b9739523e50ed0eff931bf26e34e517a97c5da16b1ab21940c54a529923005c5ecc1a60099",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/ResizeGroup/index.js",
+      "sha512": "2513245b52ec1aed3afe196b82f81fbc455febddb2b59e202092c6105a60de28987ba240c0c3febc6d441724613865aef523744e14656c0ec899f88aa7f600bc",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Spinner/Spinner.Props.js",
+      "sha512": "6181a70289aba645a479ff24ef1a37b393c5fe437e3e39fd5130dab122e298cff21018b3c5a4a5dd25ccc519d0d73068f737931bea707d02b0fdf4d79f6ee0f3",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Spinner/Spinner.js",
+      "sha512": "1c51f50e7dbf315ae08ba4a4caf5fc4cdf740fe6390a65b3f8f67cd31ec5e529d4e9175abd350bd34113c86b476fe8872804f79f3a92088873e7c0d247891da9",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Spinner/Spinner.scss.js",
+      "sha512": "1ddd0f69c29a0697b7a7230614246df9a4a8020663a6fd6174c85404f7d386a4f1bb8639dd5e6179d1a01aa9ec7b101ad98ce5259f684d0e805395083a0d05b8",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Spinner/index.js",
+      "sha512": "222b20719b6635d057342379250051f16725c0e1d5174c19db79bdc758783d83c2881a1158d9dbfd80e1b5cf5977119d9d49a8d0c78c186272f7de2f5d966c26",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Tooltip/Tooltip.Props.js",
+      "sha512": "1e60f6d50cf3399026b5d022ced8327670636929d4cda49b6b4eccb3609f18e25bc0814f5bd077913afb00e516fc5eced8c0ef3fd63d9f6307036792c575239e",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Tooltip/Tooltip.js",
+      "sha512": "1f227b519b4e00b79096408b91d421ca130a5c1afcb66e26282ae27b9dffb8e4c9db6b108319b3e046d66c7dc3f0c603b7e8c91856763e82f6968bca8ea3a694",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Tooltip/Tooltip.scss.js",
+      "sha512": "2f5f0306c94de0eaac957fa376e9e8f3b6a9892eb35dd004ea21b170f4af16b8c4df981b7a4492c4b3a940261459b45528936b7c55ec70e245ce61440655f025",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Tooltip/TooltipHost.Props.js",
+      "sha512": "47ae2e41d11eb75ae385caeca9d7e96add6a179a8591b1c19211af01b07e7df87a6d114969690b6d8b7a851d7c2dec91033a9120194ba94fbc96b5da7f6cff39",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Tooltip/TooltipHost.js",
+      "sha512": "4db94cf60c7200caf052853b7b27c88db77c37413dfa549f9cd6dac9f0cf7f523f0b768ca803cffb9fe3f9c37eeb2fa87d64bdb60e4e0e5c6595009f22a81aa3",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Tooltip/TooltipHost.scss.js",
+      "sha512": "3bbd515bb820d3265d9406bfb1de7a8abcd8062c39f6d87a951edcfb9f01cfb99589cf2be98b61a7a409ff6a7839ad1c16682710579b7d52a95cf6882f63327c",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/components/Tooltip/index.js",
+      "sha512": "f00d8fba9520965e35456008d6960190aeb0aad3d67c0ebbe15aff6f359f7acb0fc4427b6f46a5193202bf58c050606a639539cf6b43cbd32e24d811af59a23a",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/decorators/BaseDecorator.js",
+      "sha512": "00d87f05f5d93308307ec2c5b4fd1b50a15ca92f820621a477777c7cd0b43bca71f360be45d225fa26ef8d10211bbb11f6c178c6ef147ed8699895fde0b70896",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/decorators/withResponsiveMode.js",
+      "sha512": "a5ac67e49a49a91b676d2c9bcbebde175544a589a055072e95ef91aa0a959383604f1027db66c2762cf6b692146747cb25630d46953f93ae27f168f73cd4d9f9",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/decorators/withViewport.js",
+      "sha512": "a747ae9fe43259380f9fa55ca1c823228c382b348dd26d83a9f72d69af938287ad1bb05e3455b05da1175e29b1f3512580cf1d015e43eeeb291f44c6dd0b8735",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/dragdrop/DragDropHelper.js",
+      "sha512": "31131fa386e14c1195d93dac414939d7e2b8bea4239af27389b474313eaa1ef7ceadd01239a8cf0f762243ba3e35cd8060ba95316d18125130a861cfc10151a4",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/positioning.js",
+      "sha512": "34c07ef984971cdd304bf775f170a6c0acfac4a33e4852f64d2c733ddc7c64cd73355fd838920659f2f0154f5dc283a516b53220cbfc3ce6c6b33dd117faae77",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/selection/Selection.js",
+      "sha512": "b2866c6a8f196de0c14da1a10f53f393c495a8ea6d197ea52fe0ec4ac455c9b9247d3e8accf6927e432344234bd431bf46029ef8cdc54f2465b809515bd4dd1f",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/selection/SelectionLayout.js",
+      "sha512": "6c96ffc0c1a3cf671ca8080928a3e01fd4a13cc5c416a26fa86c117faf7e13fc913a274db26a05074f1a81173e6d846a386a5eaa524191698dd73a26df1b24a0",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/selection/SelectionZone.js",
+      "sha512": "74f21ed287053bb7d525804cb04d943238896c0dfde20b85b1222adfa633b69003618e624b0a88ddd9f7d737496c30c2b25c0ae534edd9e7329b37de7bfac991",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/selection/index.js",
+      "sha512": "1b1ecd691a0a7e5fa022be14d46036a8d5e202e20d55abd67d0d21300f49ad22bd9f117c1c7ae2c6d04f6b6b69c7a091fd4f0bec3e769df7e77716dc4f3130d1",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/office-ui-fabric-react/lib/utilities/selection/interfaces.js",
+      "sha512": "413a532e30f1b3cfc12a7b8f79ec1f978bbd1a5fb7b0791fc9f205fdeb2daf6df5755b0c5221196f976011d7125f1fe552b3162138df4192cf8360b2457207b8",
+      "package": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react"
+    },
+    {
+      "file": "node_modules/process/browser.js",
+      "sha512": "efe6ca97f965d6155a494329f2c22cad412fb98230e1552978811d640d7e9a4f98122e72f1db23a77f9563828f76859a8137697a896907dc57d9bef027597d40",
+      "package": "node_modules/process",
+      "ref": "npm:node_modules/process"
+    },
+    {
+      "file": "node_modules/prop-types/factoryWithThrowingShims.js",
+      "sha512": "e1eb6a5fa35d9115c4b0516b6367dcb675a74f12ffd974deb634278543886a6199f6a5bf05a41665de65d0df0f926e94ae020bb706b012deb76dbe73fa95bf49",
+      "package": "node_modules/prop-types",
+      "ref": "npm:node_modules/prop-types"
+    },
+    {
+      "file": "node_modules/prop-types/index.js",
+      "sha512": "6ae0941fb2c110d410ed577505983986670f74e3ac1603f00f24acd6b4d6802d26a64d6119de3110c1eafada44140c7ffb2abea66693dbc7611b897349c48f0d",
+      "package": "node_modules/prop-types",
+      "ref": "npm:node_modules/prop-types"
+    },
+    {
+      "file": "node_modules/prop-types/lib/ReactPropTypesSecret.js",
+      "sha512": "dcd6b43ad6a97c0dccbddce41464c7357e26e7decd3ed59dab3024b65d6cb5d3b52b25ea694982e1028df927e5be1ee731a186a4526df7d3b944e1e191f1677e",
+      "package": "node_modules/prop-types",
+      "ref": "npm:node_modules/prop-types"
+    },
+    {
+      "file": "node_modules/tslib/tslib.es6.js",
+      "sha512": "17e523d44d2be2817b204f78f1778f745772da6fe2c0e2cafd62f881ffa0e41229542d23ed7b8ef1081eb098664b81628f16717601df081751eb8b8bcdeb7342",
+      "package": "node_modules/tslib",
+      "ref": "npm:node_modules/tslib"
+    },
+    {
+      "file": "node_modules/webpack/buildin/global.js",
+      "sha512": "a55765e43b79fa692b69d93199c02c5bcdbee50651caf0466458858fd6e399d706aba8f91b86fdabefb5cf44f4e6aca4919a80f7d8ead1a0bf12c5fcda9710c0",
+      "package": "node_modules/webpack",
+      "ref": "npm:node_modules/webpack"
+    }
+  ],
+  "copiedArtifacts": [
+    {
+      "artifact": "ClientSideAssets/webpart-referencefinderwebpartstrings_default_1545497eb912a282cd12459a1864f2cb.js",
+      "source": "lib/webparts/referenceFinder/loc/de-de.js",
+      "sha512": "8b7274910fd1eab23cedf5daf51f56cdbbf632f48bd02ffc93cc75958f76edade3918b82d02335163b8352b4edae549fd46408ad0b5b57aeda27aef6a6e5a52f",
+      "ref": "diana:own-code"
+    }
+  ],
+  "packages": [
+    {
+      "path": "node_modules/@microsoft/load-themed-styles",
+      "ref": "npm:node_modules/@microsoft/load-themed-styles",
+      "name": "@microsoft/load-themed-styles",
+      "version": "1.7.9",
+      "manifestSha512": "80a4c32e4c487dcc98ab601e3b9a6d6df2d289f97989748ade785af4cf9bc80b93d1c1e7e408b3b536959662d5ec934f6b7cedbd32d4df67d6e620089e331858",
+      "registryHash": "5f10f1bd2765d01b2b177bfe1901b04183c5088f48b470d519d8c827d77640bccbf87447c247f319c67b7e9afb47835e986204cff8d01e0d5ad782385d2dad50",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/@uifabric/merge-styles",
+      "ref": "npm:node_modules/@uifabric/merge-styles",
+      "name": "@uifabric/merge-styles",
+      "version": "5.17.1",
+      "manifestSha512": "c2ca94f7bdb715c03dca4a60023540e200f11e24a470f9416f8e82d06e2c653429b6701b4c7996f5906d8597044346debfec5a958823f5625faaf9bb2d54bcee",
+      "registryHash": "e3f12d3ba36cee436d2b10bee889d287055078d4040d3e47f04c7b9bf8b83ab4fd8bb72c8dee18c0140f924a66df5a89c04644c83edb6c0c322decc8eb7b0b86",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/@uifabric/styling",
+      "ref": "npm:node_modules/@uifabric/styling",
+      "name": "@uifabric/styling",
+      "version": "5.37.0",
+      "manifestSha512": "f6cd9292eee6ace5d4e4424ca894acfe30d09954e7f91c44c4295da7c9b05da79b5bedea57c0b11e6098434baf9af703a0f2a88cfe6bd2147aee084aeb34c459",
+      "registryHash": "de10b48ad5bf856483e49e2e00dcd42a4f1754659436453e54b8c48d6b10ea2e65bf014669a9d1e90cb46d39197451aa1563177bdd429011d5ec79ef131eed08",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles",
+      "ref": "npm:node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles",
+      "name": "@microsoft/load-themed-styles",
+      "version": "1.10.295",
+      "manifestSha512": "932a64745a0d8fb13422ad26a06d7b61e077be6295bfe02c6a1ea5d116f109d331ec7b5e1f63e268d6a2cfe66ea19935a3d1b54d2bab470d2b807ea30483408a",
+      "registryHash": "5be233101c3c6ba2ce39f449334d9d4d3ec10d98a3c66f99ee586d380cf5fb2f6f426d4a773f639403bea8210ab1fc6d50e98a8a55bc0c846a170d9a52029e1a",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/@uifabric/utilities",
+      "ref": "npm:node_modules/@uifabric/utilities",
+      "name": "@uifabric/utilities",
+      "version": "5.34.3",
+      "manifestSha512": "a0b338f6a35cb7b8338af9778668204256e3444fd51af74e93f942477028ec77de8d5a3403b485c3b3fa4e18a03c2e81c476eda73ddb1b72f68927a2a0731bd7",
+      "registryHash": "e9d11116434d094acf52e346d67c650c3bedec33798716f8d73a7d0262a12b97176536026e59a52c1bdbfeaca27a50a789c7e86a0a00fa5a87f4d827484f2efc",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/css-loader",
+      "ref": "npm:node_modules/css-loader",
+      "name": "css-loader",
+      "version": "0.28.11",
+      "manifestSha512": "f34dc9afd08e93d20c6f12a8e5e14144a8e3f810eeccf316c565ab243020ec36e1707e19de06e4325ff914271bee5db6fbecad410ad9c1b8c81943ef008eb5ce",
+      "registryHash": "c28bc7823031f1920c1922fca53cacede740d42966cf11de63a9ff77dee0839a1d82cc4480a8d42cf474be2ab20be1563022fdb1faa80bf402501a3adad2ef3e",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/office-ui-fabric-react",
+      "ref": "npm:node_modules/office-ui-fabric-react",
+      "name": "office-ui-fabric-react",
+      "version": "5.21.0",
+      "manifestSha512": "8af8df5341077f9d8007c701675333383ff23b19468b437d53b462a20d1b270b1aba263de84c8ed6aae846d92da0fc901f30e41070bd338e698f771f2985a329",
+      "registryHash": "f4804b2ba254598bdd0ae98acb08e448fee67ff32a4d1a2b3f5a97b5bd9cfb0d9f4091f83647418da9ced33af7edce553f096a7342af3dfe7513db75354ee84e",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/process",
+      "ref": "npm:node_modules/process",
+      "name": "process",
+      "version": "0.11.10",
+      "manifestSha512": "3f74c86532555c8822585eaa6a633db014c314db5969727e5a9459bb953a62ed44333c765f51eb49ce060b3c2cfa2d53e91a6efdb0257b4a7c6633704ff85dc5",
+      "registryHash": "71d19e7ff76b585a32743d49b0ccee15ff35d349d997e193fb269c7366c471e7797fd463938cfe5ad1544c1bbd3e13a2f63fe37e604fbb498c118e3021d005f0",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/prop-types",
+      "ref": "npm:node_modules/prop-types",
+      "name": "prop-types",
+      "version": "15.8.1",
+      "manifestSha512": "ba7782fa9f98c36b492ed6168afb20876f06b34cff5ef257aa86a1e2865b36a246896c2d8c6f5463a0f80ef2859b4639eeb6c73fde4e082bcde4f8a6528342f7",
+      "registryHash": "a23f3b0a064809dba5528868815011ec08e50b4df6ed4e1e9782fa780bcea827ae74c0d553435384d695f9bf437f87578123f58173139cf7617deff6a831f972",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/tslib",
+      "ref": "npm:node_modules/tslib",
+      "name": "tslib",
+      "version": "1.8.1",
+      "manifestSha512": "dd487e8156c37d9ac35486462844a22deb0a83175a5e2023c6caca8645fb1b4c15d8f5052a729482f88df5227aa9435cebd3a96cc638f8cf38f5f7a8b2187264",
+      "registryHash": "d77fdf10bf2ba3df759a3035c37e5723f1521c5e1d2362feccdc642499c651c8c51b81edfb7ced06eb0e9a0fc31623a4b3934a257df05d21beabf9ca52685ee6",
+      "registryAlgorithm": "SHA-512"
+    },
+    {
+      "path": "node_modules/webpack",
+      "ref": "npm:node_modules/webpack",
+      "name": "webpack",
+      "version": "3.6.0",
+      "manifestSha512": "6764587b5181a0da3a47e69a6038a6bbe879a5dedb907d262f46abfb4215d09cde16d66e725c2f4cd78c6d541389fae33f11ae32338ce0a5ff1dfb0a8f06669b",
+      "registryHash": "3ac1d3dc3d16d0a98f3e1eb4b42edab0d9ce9924fa6ca4e247dd14c84753f50628689e0e60de0683b58ad64dd5c472b4ed9a226163ec2af952fe0023c0bfef44",
+      "registryAlgorithm": "SHA-512"
+    }
+  ]
+}

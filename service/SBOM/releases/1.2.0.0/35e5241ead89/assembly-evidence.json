@@ -1,0 +1,52 @@
+{
+  "payloadPath": "ReferenceFinder.dll",
+  "sha512": "7739668016e7da3533571cdb65e7facf4e66525ab1e552bab8fb9fe9e92569d3e85509daa61a63ad73d47806afcd5fe236aa2acde21e9e4aedd95aeb0929a4a1",
+  "assemblyName": "ReferenceFinder",
+  "assemblyVersion": "1.0.0.0",
+  "fileVersion": "1.2.0.0",
+  "targetFramework": ".NETFramework,Version=v4.8",
+  "publicKeyToken": "de52fd6456f504ea",
+  "strongNameSignatureVerified": true,
+  "strongNameVerification": "Windows .NET Framework StrongNameSignatureVerificationEx, forced verification",
+  "directReferences": [
+    {
+      "name": "Microsoft.SharePoint",
+      "version": "16.0.0.0",
+      "publicKeyToken": "71e9bce111e9429c"
+    },
+    {
+      "name": "mscorlib",
+      "version": "4.0.0.0",
+      "publicKeyToken": "b77a5c561934e089"
+    },
+    {
+      "name": "System",
+      "version": "4.0.0.0",
+      "publicKeyToken": "b77a5c561934e089"
+    },
+    {
+      "name": "System.Web",
+      "version": "4.0.0.0",
+      "publicKeyToken": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Web.Extensions",
+      "version": "4.0.0.0",
+      "publicKeyToken": "31bf3856ad364e35"
+    }
+  ],
+  "buildSharePointReference": {
+    "name": "Microsoft.SharePoint",
+    "assemblyVersion": "16.0.0.0",
+    "fileVersion": "16.0.20326.20190",
+    "sha512": "8784271d4c608f596804fd0c458543e9374ed93e9e05ff46c3308a683e4d492e59445c5cb765a86070efab437a4e2d056d63d87b189c8850e66cade3f35a45d2",
+    "delivery": "compiler reference only; runtime farm may differ"
+  },
+  "build": {
+    "configuration": "Release",
+    "msbuildVersion": "18.11.1.51303",
+    "referenceAssemblies": "Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3",
+    "nodeVersion": "8.17.0",
+    "webpackVersion": "3.6.0"
+  }
+}

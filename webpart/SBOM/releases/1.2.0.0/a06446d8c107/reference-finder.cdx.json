@@ -1,0 +1,1893 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:d73373ab-59ab-4cc8-b8e0-dc76ee97e49b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-11T19:17:10.325Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "product",
+      "name": "reference-finder.sppkg",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a06446d8c1074c8de9eddff06bb014e2f75879370983cdecd037d5660dd4b5ee34d2f6d6ed1315dc4ac75f726879f87398f0da39620e71f68fbbf031d11f0eae"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a06446d8c1074c8de9eddff06bb014e2f75879370983cdecd037d5660dd4b5ee34d2f6d6ed1315dc4ac75f726879f87398f0da39620e71f68fbbf031d11f0eae"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "reference-finder.sppkg"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:product-id",
+          "value": "ba53d5db-0aa4-4c2e-be37-51f4f9df29b5"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        }
+      ]
+    },
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SPFx Release SBOM Generator",
+          "version": "1.1.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "diana:inventory-purpose",
+        "value": "release artifact; provisioning and build environment excluded"
+      },
+      {
+        "name": "spfx-sbom:inventory-profile",
+        "value": "delivered-packages-v1"
+      },
+      {
+        "name": "diana:evidence-provenance",
+        "value": "original-build"
+      },
+      {
+        "name": "diana:lock-sha512",
+        "value": "37498dc3e6cdf3a81df73695640127fbdf6a7318a2fc27c3dfcb5c17310298320088e91e065e3e2db586a47bee06eab8b216c408f13d492985f9024b82e6f675"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "diana:own-code",
+      "name": "reference-finder Anwendungscode",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 sections 3.2.1/3.2.2: own code merged into bundle"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@microsoft/load-themed-styles",
+      "name": "@microsoft/load-themed-styles",
+      "version": "1.7.9",
+      "purl": "pkg:npm/%40microsoft/load-themed-styles@1.7.9",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5f10f1bd2765d01b2b177bfe1901b04183c5088f48b470d519d8c827d77640bccbf87447c247f319c67b7e9afb47835e986204cff8d01e0d5ad782385d2dad50"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/@microsoft/load-themed-styles"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@microsoft/load-themed-styles/-/load-themed-styles-1.7.9.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5f10f1bd2765d01b2b177bfe1901b04183c5088f48b470d519d8c827d77640bccbf87447c247f319c67b7e9afb47835e986204cff8d01e0d5ad782385d2dad50"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/Microsoft/web-build-tools#readme"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@uifabric/merge-styles",
+      "name": "@uifabric/merge-styles",
+      "version": "5.17.1",
+      "purl": "pkg:npm/%40uifabric/merge-styles@5.17.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e3f12d3ba36cee436d2b10bee889d287055078d4040d3e47f04c7b9bf8b83ab4fd8bb72c8dee18c0140f924a66df5a89c04644c83edb6c0c322decc8eb7b0b86"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/@uifabric/merge-styles"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@uifabric/merge-styles/-/merge-styles-5.17.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e3f12d3ba36cee436d2b10bee889d287055078d4040d3e47f04c7b9bf8b83ab4fd8bb72c8dee18c0140f924a66df5a89c04644c83edb6c0c322decc8eb7b0b86"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/OfficeDev/office-ui-fabric-react#readme"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@uifabric/styling",
+      "name": "@uifabric/styling",
+      "version": "5.37.0",
+      "purl": "pkg:npm/%40uifabric/styling@5.37.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "de10b48ad5bf856483e49e2e00dcd42a4f1754659436453e54b8c48d6b10ea2e65bf014669a9d1e90cb46d39197451aa1563177bdd429011d5ec79ef131eed08"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/@uifabric/styling"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@uifabric/styling/-/styling-5.37.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "de10b48ad5bf856483e49e2e00dcd42a4f1754659436453e54b8c48d6b10ea2e65bf014669a9d1e90cb46d39197451aa1563177bdd429011d5ec79ef131eed08"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/OfficeDev/office-ui-fabric-react#readme"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles",
+      "name": "@microsoft/load-themed-styles",
+      "version": "1.10.295",
+      "purl": "pkg:npm/%40microsoft/load-themed-styles@1.10.295",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5be233101c3c6ba2ce39f449334d9d4d3ec10d98a3c66f99ee586d380cf5fb2f6f426d4a773f639403bea8210ab1fc6d50e98a8a55bc0c846a170d9a52029e1a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@microsoft/load-themed-styles/-/load-themed-styles-1.10.295.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5be233101c3c6ba2ce39f449334d9d4d3ec10d98a3c66f99ee586d380cf5fb2f6f426d4a773f639403bea8210ab1fc6d50e98a8a55bc0c846a170d9a52029e1a"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/microsoft/rushstack#readme"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@uifabric/utilities",
+      "name": "@uifabric/utilities",
+      "version": "5.34.3",
+      "purl": "pkg:npm/%40uifabric/utilities@5.34.3",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e9d11116434d094acf52e346d67c650c3bedec33798716f8d73a7d0262a12b97176536026e59a52c1bdbfeaca27a50a789c7e86a0a00fa5a87f4d827484f2efc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/@uifabric/utilities"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@uifabric/utilities/-/utilities-5.34.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e9d11116434d094acf52e346d67c650c3bedec33798716f8d73a7d0262a12b97176536026e59a52c1bdbfeaca27a50a789c7e86a0a00fa5a87f4d827484f2efc"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/OfficeDev/office-ui-fabric-react#readme"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/css-loader",
+      "name": "css-loader",
+      "version": "0.28.11",
+      "purl": "pkg:npm/css-loader@0.28.11",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c28bc7823031f1920c1922fca53cacede740d42966cf11de63a9ff77dee0839a1d82cc4480a8d42cf474be2ab20be1563022fdb1faa80bf402501a3adad2ef3e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/css-loader"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/css-loader/-/css-loader-0.28.11.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "c28bc7823031f1920c1922fca53cacede740d42966cf11de63a9ff77dee0839a1d82cc4480a8d42cf474be2ab20be1563022fdb1faa80bf402501a3adad2ef3e"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/webpack-contrib/css-loader"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/office-ui-fabric-react",
+      "name": "office-ui-fabric-react",
+      "version": "5.21.0",
+      "purl": "pkg:npm/office-ui-fabric-react@5.21.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f4804b2ba254598bdd0ae98acb08e448fee67ff32a4d1a2b3f5a97b5bd9cfb0d9f4091f83647418da9ced33af7edce553f096a7342af3dfe7513db75354ee84e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/office-ui-fabric-react"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/office-ui-fabric-react/-/office-ui-fabric-react-5.21.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f4804b2ba254598bdd0ae98acb08e448fee67ff32a4d1a2b3f5a97b5bd9cfb0d9f4091f83647418da9ced33af7edce553f096a7342af3dfe7513db75354ee84e"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/OfficeDev/office-ui-fabric-react#readme"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/process",
+      "name": "process",
+      "version": "0.11.10",
+      "purl": "pkg:npm/process@0.11.10",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "71d19e7ff76b585a32743d49b0ccee15ff35d349d997e193fb269c7366c471e7797fd463938cfe5ad1544c1bbd3e13a2f63fe37e604fbb498c118e3021d005f0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/process"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/process/-/process-0.11.10.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "71d19e7ff76b585a32743d49b0ccee15ff35d349d997e193fb269c7366c471e7797fd463938cfe5ad1544c1bbd3e13a2f63fe37e604fbb498c118e3021d005f0"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/shtylman/node-process#readme"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/prop-types",
+      "name": "prop-types",
+      "version": "15.8.1",
+      "purl": "pkg:npm/prop-types@15.8.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a23f3b0a064809dba5528868815011ec08e50b4df6ed4e1e9782fa780bcea827ae74c0d553435384d695f9bf437f87578123f58173139cf7617deff6a831f972"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/prop-types"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/prop-types/-/prop-types-15.8.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a23f3b0a064809dba5528868815011ec08e50b4df6ed4e1e9782fa780bcea827ae74c0d553435384d695f9bf437f87578123f58173139cf7617deff6a831f972"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://facebook.github.io/react/"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/tslib",
+      "name": "tslib",
+      "version": "1.8.1",
+      "purl": "pkg:npm/tslib@1.8.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d77fdf10bf2ba3df759a3035c37e5723f1521c5e1d2362feccdc642499c651c8c51b81edfb7ced06eb0e9a0fc31623a4b3934a257df05d21beabf9ca52685ee6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/tslib"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tslib/-/tslib-1.8.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d77fdf10bf2ba3df759a3035c37e5723f1521c5e1d2362feccdc642499c651c8c51b81edfb7ced06eb0e9a0fc31623a4b3934a257df05d21beabf9ca52685ee6"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "http://typescriptlang.org/"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/webpack",
+      "name": "webpack",
+      "version": "3.6.0",
+      "purl": "pkg:npm/webpack@3.6.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3ac1d3dc3d16d0a98f3e1eb4b42edab0d9ce9924fa6ca4e247dd14c84753f50628689e0e60de0683b58ad64dd5c472b4ed9a226163ec2af952fe0023c0bfef44"
+        }
+      ],
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "logical"
+        },
+        {
+          "name": "diana:lock-path",
+          "value": "node_modules/webpack"
+        },
+        {
+          "name": "diana:bundling",
+          "value": "selected modules; not the complete npm archive"
+        },
+        {
+          "name": "diana:hash-scope",
+          "value": "npm registry archive; deployable SHA-512 belongs to containing file"
+        },
+        {
+          "name": "diana:hash-filename-exemption",
+          "value": "TR-03183-2 section 3.2.1: modules merged into bundle"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/webpack/-/webpack-3.6.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "3ac1d3dc3d16d0a98f3e1eb4b42edab0d9ce9924fa6ca4e247dd14c84753f50628689e0e60de0683b58ad64dd5c472b4ed9a226163ec2af952fe0023c0bfef44"
+            }
+          ]
+        }
+      ],
+      "manufacturer": {
+        "url": [
+          "https://github.com/webpack/webpack"
+        ]
+      },
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "bom-ref": "platform:sharepoint",
+      "name": "SharePoint Server 2019 or Subscription Edition",
+      "scope": "required",
+      "manufacturer": {
+        "name": "Microsoft",
+        "url": [
+          "https://www.microsoft.com/"
+        ]
+      },
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "identified"
+        },
+        {
+          "name": "diana:delivery",
+          "value": "required host platform; not shipped"
+        },
+        {
+          "name": "diana:build-status",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "external:@microsoft/sp-core-library",
+      "name": "@microsoft/sp-core-library",
+      "version": "1.4.1",
+      "scope": "required",
+      "purl": "pkg:npm/%40microsoft/sp-core-library@1.4.1",
+      "manufacturer": {
+        "name": "Microsoft",
+        "url": [
+          "https://www.microsoft.com/"
+        ]
+      },
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "identified"
+        },
+        {
+          "name": "diana:delivery",
+          "value": "provided by SharePoint; not shipped"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "manifest requirement, not measured host version"
+        },
+        {
+          "name": "diana:spfx-component-id",
+          "value": "7263c7d0-1d6a-45ec-8d85-d4d1d234171b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "external:@microsoft/sp-http",
+      "name": "@microsoft/sp-http",
+      "version": "1.4.1",
+      "scope": "required",
+      "purl": "pkg:npm/%40microsoft/sp-http@1.4.1",
+      "manufacturer": {
+        "name": "Microsoft",
+        "url": [
+          "https://www.microsoft.com/"
+        ]
+      },
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "identified"
+        },
+        {
+          "name": "diana:delivery",
+          "value": "provided by SharePoint; not shipped"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "manifest requirement, not measured host version"
+        },
+        {
+          "name": "diana:spfx-component-id",
+          "value": "c07208f0-ea3b-4c1a-9965-ac1b825211a6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "external:@microsoft/sp-webpart-base",
+      "name": "@microsoft/sp-webpart-base",
+      "version": "1.4.1",
+      "scope": "required",
+      "purl": "pkg:npm/%40microsoft/sp-webpart-base@1.4.1",
+      "manufacturer": {
+        "name": "Microsoft",
+        "url": [
+          "https://www.microsoft.com/"
+        ]
+      },
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "identified"
+        },
+        {
+          "name": "diana:delivery",
+          "value": "provided by SharePoint; not shipped"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "manifest requirement, not measured host version"
+        },
+        {
+          "name": "diana:spfx-component-id",
+          "value": "974a7777-0990-4136-8fa6-95d80114c2e0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "external:react",
+      "name": "react",
+      "version": "15.6.2",
+      "scope": "required",
+      "purl": "pkg:npm/react@15.6.2",
+      "manufacturer": {
+        "url": [
+          "https://github.com/facebook/react"
+        ]
+      },
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "identified"
+        },
+        {
+          "name": "diana:delivery",
+          "value": "provided by SharePoint; not shipped"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "manifest requirement, not measured host version"
+        },
+        {
+          "name": "diana:spfx-component-id",
+          "value": "0d910c1c-13b9-4e1c-9aa4-b008c5e42d7d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "external:react-dom",
+      "name": "react-dom",
+      "version": "15.6.2",
+      "scope": "required",
+      "purl": "pkg:npm/react-dom@15.6.2",
+      "manufacturer": {
+        "url": [
+          "https://github.com/facebook/react"
+        ]
+      },
+      "properties": [
+        {
+          "name": "diana:component-kind",
+          "value": "identified"
+        },
+        {
+          "name": "diana:delivery",
+          "value": "provided by SharePoint; not shipped"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "manifest requirement, not measured host version"
+        },
+        {
+          "name": "diana:spfx-component-id",
+          "value": "aa0a46ec-1505-43cd-a44a-93f3a5aa460a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:7058b51c-8e23-4f87-8905-a2a042df17dd/WebPart_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+      "name": "WebPart_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "58ea0ffba4a64f78a900cd2ecdc981d0e5f6bb830872fed510b223216715172ccb551ba477994d4c4cc39658c8fe0b0d87edd9851b07ef22c2748e7e1906d731"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#7058b51c-8e23-4f87-8905-a2a042df17dd/WebPart_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "58ea0ffba4a64f78a900cd2ecdc981d0e5f6bb830872fed510b223216715172ccb551ba477994d4c4cc39658c8fe0b0d87edd9851b07ef22c2748e7e1906d731"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "WebPart_7058b51c-8e23-4f87-8905-a2a042df17dd.xml"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "7058b51c-8e23-4f87-8905-a2a042df17dd/WebPart_7058b51c-8e23-4f87-8905-a2a042df17dd.xml"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:AppManifest.xml",
+      "name": "AppManifest.xml",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8f9456dc6e2c0cb0df9db5b4f33f2022a1e4fe385cbf48037270015691217501bc9a3a411197f9ee1c38aa360bbc6161473b4cda072a53ba097fd629a40c3e6c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#AppManifest.xml",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "8f9456dc6e2c0cb0df9db5b4f33f2022a1e4fe385cbf48037270015691217501bc9a3a411197f9ee1c38aa360bbc6161473b4cda072a53ba097fd629a40c3e6c"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "AppManifest.xml"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "AppManifest.xml"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:ClientSideAssets.xml",
+      "name": "ClientSideAssets.xml",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "964d9f74fc201df20a01b752e471d4dded81aa9cf36378d38fb459cc9b9c97d91828ec2f0fc59fe54313478c38011ebda4aab0086070165dd2f4be7f7dd9a09c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#ClientSideAssets.xml",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "964d9f74fc201df20a01b752e471d4dded81aa9cf36378d38fb459cc9b9c97d91828ec2f0fc59fe54313478c38011ebda4aab0086070165dd2f4be7f7dd9a09c"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "ClientSideAssets.xml"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "ClientSideAssets.xml"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:ClientSideAssets.xml.config.xml",
+      "name": "ClientSideAssets.xml.config.xml",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ee8aed84fc5f022253424f6ebb914f592f7e28f00c737dc1f8058d8361e068fa3aadc1823d73d9c935d49889afff80e1f5ba62e84e955b6b6ea8cc1f37796161"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#ClientSideAssets.xml.config.xml",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ee8aed84fc5f022253424f6ebb914f592f7e28f00c737dc1f8058d8361e068fa3aadc1823d73d9c935d49889afff80e1f5ba62e84e955b6b6ea8cc1f37796161"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "ClientSideAssets.xml.config.xml"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "ClientSideAssets.xml.config.xml"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:ClientSideAssets/reference-finder-web-part_4031675dd17eb7bb1d3c1be4a8e5008c.js",
+      "name": "reference-finder-web-part_4031675dd17eb7bb1d3c1be4a8e5008c.js",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "60505f4f99c7d916cadb4a3d8254ad9b36b38d14e9982c34aa8adc0b3fbfa1ff9249e1e8f96f1c47577173a7ac70eb6148a4b5e2a4d2215d47bfa4a4546bad3f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#ClientSideAssets/reference-finder-web-part_4031675dd17eb7bb1d3c1be4a8e5008c.js",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "60505f4f99c7d916cadb4a3d8254ad9b36b38d14e9982c34aa8adc0b3fbfa1ff9249e1e8f96f1c47577173a7ac70eb6148a4b5e2a4d2215d47bfa4a4546bad3f"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "reference-finder-web-part_4031675dd17eb7bb1d3c1be4a8e5008c.js"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "unstructured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "ClientSideAssets/reference-finder-web-part_4031675dd17eb7bb1d3c1be4a8e5008c.js"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        },
+        {
+          "name": "diana:webpack-asset",
+          "value": "reference-finder-web-part.js"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:ClientSideAssets/webpart-referencefinderwebpartstrings_default_1545497eb912a282cd12459a1864f2cb.js",
+      "name": "webpart-referencefinderwebpartstrings_default_1545497eb912a282cd12459a1864f2cb.js",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8b7274910fd1eab23cedf5daf51f56cdbbf632f48bd02ffc93cc75958f76edade3918b82d02335163b8352b4edae549fd46408ad0b5b57aeda27aef6a6e5a52f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#ClientSideAssets/webpart-referencefinderwebpartstrings_default_1545497eb912a282cd12459a1864f2cb.js",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "8b7274910fd1eab23cedf5daf51f56cdbbf632f48bd02ffc93cc75958f76edade3918b82d02335163b8352b4edae549fd46408ad0b5b57aeda27aef6a6e5a52f"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "webpart-referencefinderwebpartstrings_default_1545497eb912a282cd12459a1864f2cb.js"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "unstructured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "ClientSideAssets/webpart-referencefinderwebpartstrings_default_1545497eb912a282cd12459a1864f2cb.js"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:[Content_Types].xml",
+      "name": "[Content_Types].xml",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "67228a83d56f812db30ef6d219833f5af02961a0599c1a651f780c78fd5932b629c05c0677f9da2d1451423e9bda204275afb1d71a58691a99b1ee5a18c91205"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#[Content_Types].xml",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "67228a83d56f812db30ef6d219833f5af02961a0599c1a651f780c78fd5932b629c05c0677f9da2d1451423e9bda204275afb1d71a58691a99b1ee5a18c91205"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "[Content_Types].xml"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "[Content_Types].xml"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_rels/.rels",
+      "name": ".rels",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "46db03878d3988672848ac4778eb54aebf81e09f584d79c9cb1bd9eba449a5e0df03ce5215797a77e0f9c8ccf553496356dc8ddb81541cadee55d085b95262b3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#_rels/.rels",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "46db03878d3988672848ac4778eb54aebf81e09f584d79c9cb1bd9eba449a5e0df03ce5215797a77e0f9c8ccf553496356dc8ddb81541cadee55d085b95262b3"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": ".rels"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "_rels/.rels"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_rels/AppManifest.xml.rels",
+      "name": "AppManifest.xml.rels",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "63d8de2336e9ff9885870479e98a7a1a2d3b838b35cf7c57406ad198d5ec33f92965f54d40e161253ee88d518b8528749ef4ebab328545d0a45488864d26608a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#_rels/AppManifest.xml.rels",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "63d8de2336e9ff9885870479e98a7a1a2d3b838b35cf7c57406ad198d5ec33f92965f54d40e161253ee88d518b8528749ef4ebab328545d0a45488864d26608a"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "AppManifest.xml.rels"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "_rels/AppManifest.xml.rels"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_rels/ClientSideAssets.xml.rels",
+      "name": "ClientSideAssets.xml.rels",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e170067be7c479e9a66edd994d8ed48bddeee6dcbcc5ecc05d5e81389ca80eed5571757fe92a850b3da4876e98e3910b3f04e0ee37e824ba0e37a0d760393c68"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#_rels/ClientSideAssets.xml.rels",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e170067be7c479e9a66edd994d8ed48bddeee6dcbcc5ecc05d5e81389ca80eed5571757fe92a850b3da4876e98e3910b3f04e0ee37e824ba0e37a0d760393c68"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "ClientSideAssets.xml.rels"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "_rels/ClientSideAssets.xml.rels"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_rels/feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.rels",
+      "name": "feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.rels",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a6d1e385ec4c1dd975a807ba1f0071e51b6fc0ba2e074ad3a3862b86ae50e67321fa17e855ad8614ddfe656ade1e718de422f1553b9de89fb7efdc147375bf0e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#_rels/feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.rels",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a6d1e385ec4c1dd975a807ba1f0071e51b6fc0ba2e074ad3a3862b86ae50e67321fa17e855ad8614ddfe656ade1e718de422f1553b9de89fb7efdc147375bf0e"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.rels"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "_rels/feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.rels"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+      "name": "feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "45e720ab892b57fc7126d18a33104fb5299de60519ae87f9a2dc8f31e138ea6432516401131b5b03d22539b69512c3dd29a2a8461f881a775f3684cfa487619f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "45e720ab892b57fc7126d18a33104fb5299de60519ae87f9a2dc8f31e138ea6432516401131b5b03d22539b69512c3dd29a2a8461f881a775f3684cfa487619f"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.config.xml",
+      "name": "feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.config.xml",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "31ec7bc041eecff6f44dee917d1109b21502c059cb23ea1bd789900631722b4ac067a912f8b64faaae47973c5a179b99e491515a4a72cc186585b336d83d57ef"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "reference-finder.sppkg#feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.config.xml",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "31ec7bc041eecff6f44dee917d1109b21502c059cb23ea1bd789900631722b4ac067a912f8b64faaae47973c5a179b99e491515a4a72cc186585b336d83d57ef"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.config.xml"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "structured"
+        },
+        {
+          "name": "diana:component-kind",
+          "value": "file"
+        },
+        {
+          "name": "diana:archive-path",
+          "value": "feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.config.xml"
+        },
+        {
+          "name": "diana:version-semantics",
+          "value": "version of containing solution"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "diana:own-code",
+      "dependsOn": [
+        "external:@microsoft/sp-core-library",
+        "external:@microsoft/sp-http",
+        "external:@microsoft/sp-webpart-base",
+        "external:react",
+        "external:react-dom",
+        "npm:node_modules/@microsoft/load-themed-styles",
+        "npm:node_modules/css-loader",
+        "npm:node_modules/office-ui-fabric-react"
+      ]
+    },
+    {
+      "ref": "external:@microsoft/sp-core-library",
+      "dependsOn": []
+    },
+    {
+      "ref": "external:@microsoft/sp-http",
+      "dependsOn": []
+    },
+    {
+      "ref": "external:@microsoft/sp-webpart-base",
+      "dependsOn": []
+    },
+    {
+      "ref": "external:react",
+      "dependsOn": []
+    },
+    {
+      "ref": "external:react-dom",
+      "dependsOn": []
+    },
+    {
+      "ref": "file:7058b51c-8e23-4f87-8905-a2a042df17dd/WebPart_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:AppManifest.xml",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:ClientSideAssets.xml",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:ClientSideAssets.xml.config.xml",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:ClientSideAssets/reference-finder-web-part_4031675dd17eb7bb1d3c1be4a8e5008c.js",
+      "dependsOn": [
+        "diana:own-code",
+        "external:@microsoft/sp-core-library",
+        "external:@microsoft/sp-http",
+        "external:@microsoft/sp-webpart-base",
+        "external:react",
+        "external:react-dom",
+        "npm:node_modules/@microsoft/load-themed-styles",
+        "npm:node_modules/@uifabric/merge-styles",
+        "npm:node_modules/@uifabric/styling",
+        "npm:node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles",
+        "npm:node_modules/@uifabric/utilities",
+        "npm:node_modules/css-loader",
+        "npm:node_modules/office-ui-fabric-react",
+        "npm:node_modules/process",
+        "npm:node_modules/prop-types",
+        "npm:node_modules/tslib",
+        "npm:node_modules/webpack"
+      ]
+    },
+    {
+      "ref": "file:ClientSideAssets/webpart-referencefinderwebpartstrings_default_1545497eb912a282cd12459a1864f2cb.js",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:[Content_Types].xml",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:_rels/.rels",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:_rels/AppManifest.xml.rels",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:_rels/ClientSideAssets.xml.rels",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:_rels/feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.rels",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "file:feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.config.xml",
+      "dependsOn": [
+        "diana:own-code"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@microsoft/load-themed-styles",
+      "dependsOn": [
+        "npm:node_modules/webpack"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@uifabric/merge-styles",
+      "dependsOn": [
+        "npm:node_modules/tslib"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@uifabric/styling",
+      "dependsOn": [
+        "npm:node_modules/@uifabric/merge-styles",
+        "npm:node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles",
+        "npm:node_modules/@uifabric/utilities",
+        "npm:node_modules/tslib"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@uifabric/styling/node_modules/@microsoft/load-themed-styles",
+      "dependsOn": [
+        "npm:node_modules/webpack"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@uifabric/utilities",
+      "dependsOn": [
+        "external:react",
+        "npm:node_modules/@uifabric/merge-styles",
+        "npm:node_modules/process",
+        "npm:node_modules/prop-types",
+        "npm:node_modules/tslib"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/css-loader",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/office-ui-fabric-react",
+      "dependsOn": [
+        "external:react",
+        "external:react-dom",
+        "npm:node_modules/@microsoft/load-themed-styles",
+        "npm:node_modules/@uifabric/styling",
+        "npm:node_modules/@uifabric/utilities",
+        "npm:node_modules/tslib"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/process",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/prop-types",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/tslib",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/webpack",
+      "dependsOn": []
+    },
+    {
+      "ref": "platform:sharepoint",
+      "dependsOn": [
+        "external:@microsoft/sp-core-library",
+        "external:@microsoft/sp-http",
+        "external:@microsoft/sp-webpart-base",
+        "external:react",
+        "external:react-dom"
+      ]
+    },
+    {
+      "ref": "product",
+      "dependsOn": [
+        "file:7058b51c-8e23-4f87-8905-a2a042df17dd/WebPart_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+        "file:AppManifest.xml",
+        "file:ClientSideAssets.xml",
+        "file:ClientSideAssets.xml.config.xml",
+        "file:ClientSideAssets/reference-finder-web-part_4031675dd17eb7bb1d3c1be4a8e5008c.js",
+        "file:ClientSideAssets/webpart-referencefinderwebpartstrings_default_1545497eb912a282cd12459a1864f2cb.js",
+        "file:[Content_Types].xml",
+        "file:_rels/.rels",
+        "file:_rels/AppManifest.xml.rels",
+        "file:_rels/ClientSideAssets.xml.rels",
+        "file:_rels/feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.rels",
+        "file:feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml",
+        "file:feature_7058b51c-8e23-4f87-8905-a2a042df17dd.xml.config.xml",
+        "platform:sharepoint"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "product"
+      ]
+    }
+  ]
+}

@@ -39,6 +39,21 @@ Zur Gegenprobe: Der Build meldet am Ende `Node version: v8.17.0` und
 `Build tools version: 3.2.7`. Steht dort eine andere Node-Version, lief der Befehl nicht unter
 Node 8.
 
+## SBOM-Evidenz beim Release
+
+Für die Erfassung der Bundle-Evidenz den Pfad zu den gemeinsamen SBOM-Werkzeugen setzen und
+den Release sauber mit `--sbom` bauen:
+
+```powershell
+$env:SPFX_SBOM_TOOLS = '<Pfad zum Ordner SpfxSbomTools>'
+fnm exec --using=8.17.0 -- gulp.cmd clean
+fnm exec --using=8.17.0 -- gulp.cmd bundle --ship --sbom
+fnm exec --using=8.17.0 -- gulp.cmd package-solution --ship
+```
+
+Der Hook ist nur mit `--sbom` aktiv und benötigt `--ship`. Die Erzeugung und Prüfung der SBOM
+aus Paket und Evidenz sind in der README der gemeinsamen Werkzeuge beschrieben.
+
 ## Bereitstellen
 
 1. `reference-finder.sppkg` mit `Add-PnPApp -Publish -Overwrite` in den App-Katalog bringen —

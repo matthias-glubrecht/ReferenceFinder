@@ -1,0 +1,2105 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f006c3a2-3ce7-40e8-9164-4a2420a259dc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-11T20:09:31.668Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "ReferenceFinder WSP evidence inventory"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "product",
+      "name": "ReferenceFinder.wsp",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "35e5241ead8997cdf747e93020cfa6a03d3d34b87d4eac1c10d02e6ab36a0924494368257e5e399dc6aa7f332d2fadad29906b85864e119741e569aa9edfd08c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "ReferenceFinder.wsp",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "35e5241ead8997cdf747e93020cfa6a03d3d34b87d4eac1c10d02e6ab36a0924494368257e5e399dc6aa7f332d2fadad29906b85864e119741e569aa9edfd08c"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:solution-id",
+          "value": "1E994633-083C-4AE5-B754-C1C0944AA52D"
+        },
+        {
+          "name": "referencefinder:version-source",
+          "value": "ReferenceFinder.dll AssemblyFileVersion; WSP manifest has no product version"
+        },
+        {
+          "name": "referencefinder:license-status",
+          "value": "Product license, copyright, and manufacturer not supplied"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "referencefinder:scope",
+        "value": "WSP payload and embedded npm assets; host requirements and Sass build input marked separately"
+      },
+      {
+        "name": "referencefinder:webpack-provenance",
+        "value": "production repeat build with output byte-identical to packaged page-host bundle"
+      },
+      {
+        "name": "referencefinder:assessment",
+        "value": "No vulnerability, license compliance, or regulatory assessment"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "application:reference-finder-code",
+      "name": "ReferenceFinder application code",
+      "version": "1.2.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "referencefinder:license-status",
+          "value": "Product license and copyright not supplied"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "wsp-file:ISAPI/ReferenceFinder/FindReferences.ashx",
+      "name": "ISAPI/ReferenceFinder/FindReferences.ashx",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e26a12e89708ce9cca6c4f3d3e1bdd6618fbc2e1515b5b6644f40a52ac5e0af2e4676710dc3cea4275396087c617759dc01f258f6287df4b1398d384bd183e08"
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:archive-path",
+          "value": "ISAPI/ReferenceFinder/FindReferences.ashx"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "file in ReferenceFinder.wsp"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "wsp-file:ReferenceFinder.dll",
+      "name": "ReferenceFinder.dll",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7739668016e7da3533571cdb65e7facf4e66525ab1e552bab8fb9fe9e92569d3e85509daa61a63ad73d47806afcd5fe236aa2acde21e9e4aedd95aeb0929a4a1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:archive-path",
+          "value": "ReferenceFinder.dll"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "file in ReferenceFinder.wsp"
+        },
+        {
+          "name": "referencefinder:assembly-version",
+          "value": "1.0.0.0"
+        },
+        {
+          "name": "referencefinder:public-key-token",
+          "value": "de52fd6456f504ea"
+        }
+      ],
+      "version": "1.2.0.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "wsp-file:ReferenceFinderSiteLink/Elements.xml",
+      "name": "ReferenceFinderSiteLink/Elements.xml",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "93737b4e393fad5a0682bf2f58a7989c63dfd1206d6ae4ecfc534b8801625788da79230b5b038eafd04010beeeebdfa2ce42dec35f213b99d905bb9bbb444f32"
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:archive-path",
+          "value": "ReferenceFinderSiteLink/Elements.xml"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "file in ReferenceFinder.wsp"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "wsp-file:ReferenceFinderSiteLink/Feature.xml",
+      "name": "ReferenceFinderSiteLink/Feature.xml",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "224d753e523f2032d35a66a419a825eb897b74098b4ec51e0f32d8783e968bc2f46546093ae34e7ba98d62d6905de7e40a5085e7ea9b2d16d7d8a23ff09b69b2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:archive-path",
+          "value": "ReferenceFinderSiteLink/Feature.xml"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "file in ReferenceFinder.wsp"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/Default.aspx",
+      "name": "TEMPLATE/LAYOUTS/ReferenceFinder/Default.aspx",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f410a04c3776973372c07e2af990e97b98a2cb0a6dd2cfa58a2d3c352243316d08a3ed7cae07b8e7c57c12528665827e93a89a3bae8ab2270e3319f21c47abdf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:archive-path",
+          "value": "TEMPLATE/LAYOUTS/ReferenceFinder/Default.aspx"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "file in ReferenceFinder.wsp"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.css",
+      "name": "TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.css",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9e057b84f00c823f053721f62f66a60826b7bb624608b3fce8b0acb2c9cdef881bce9911ad71ef63e50ac98e7aa913d29dd442d7300fcefd645d37e86c2e7dc2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:archive-path",
+          "value": "TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.css"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "file in ReferenceFinder.wsp"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.js",
+      "name": "TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.js",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ef27592f4673aa54c96cc6caa49ea4f086ab25f90c0e556d3c2090f205f6ed5097f2a21fbb283ba54b4b4fb1ce4d4e7ae6f2d0316ca63986227a82127eabb6ba"
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:archive-path",
+          "value": "TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.js"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "file in ReferenceFinder.wsp"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "wsp-file:manifest.xml",
+      "name": "manifest.xml",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "21a96bee47d142eab2f168f564e650298fa7c9641f7710423a23770606b4678f20579d6c296596e8844fb6c3ce61a5e69393541e8645337e6ed6af99e8224250"
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:archive-path",
+          "value": "manifest.xml"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "file in ReferenceFinder.wsp"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/tslib",
+      "name": "tslib",
+      "version": "1.8.1",
+      "purl": "pkg:npm/tslib@1.8.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d77fdf10bf2ba3df759a3035c37e5723f1521c5e1d2362feccdc642499c651c8c51b81edfb7ced06eb0e9a0fc31623a4b3934a257df05d21beabf9ca52685ee6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tslib/-/tslib-1.8.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d77fdf10bf2ba3df759a3035c37e5723f1521c5e1d2362feccdc642499c651c8c51b81edfb7ced06eb0e9a0fc31623a4b3934a257df05d21beabf9ca52685ee6"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/tslib"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/office-ui-fabric-react",
+      "name": "office-ui-fabric-react",
+      "version": "5.21.0",
+      "purl": "pkg:npm/office-ui-fabric-react@5.21.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f4804b2ba254598bdd0ae98acb08e448fee67ff32a4d1a2b3f5a97b5bd9cfb0d9f4091f83647418da9ced33af7edce553f096a7342af3dfe7513db75354ee84e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/office-ui-fabric-react/-/office-ui-fabric-react-5.21.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f4804b2ba254598bdd0ae98acb08e448fee67ff32a4d1a2b3f5a97b5bd9cfb0d9f4091f83647418da9ced33af7edce553f096a7342af3dfe7513db75354ee84e"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/office-ui-fabric-react"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/react",
+      "name": "react",
+      "version": "15.6.2",
+      "purl": "pkg:npm/react@15.6.2",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0c7ca2be89a083690c516b13de67ccb4828dc49c80b65705b4277ebd6be4e2efe602c9d7aab8640d5033651eda492fe493686f012eebc2589aeb3c807098dcb2"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react/-/react-15.6.2.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "0c7ca2be89a083690c516b13de67ccb4828dc49c80b65705b4277ebd6be4e2efe602c9d7aab8640d5033651eda492fe493686f012eebc2589aeb3c807098dcb2"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/react"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/fbjs",
+      "name": "fbjs",
+      "version": "0.8.18",
+      "purl": "pkg:npm/fbjs@0.8.18",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "11069614af9f10f4a889b8cdcbc23152d68538c5dc5ac63425a56b428651f730bc3766207fd8832133d68d44d521ac7de5be88ef8d8914ba804877ec6a0fef28"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fbjs/-/fbjs-0.8.18.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "11069614af9f10f4a889b8cdcbc23152d68538c5dc5ac63425a56b428651f730bc3766207fd8832133d68d44d521ac7de5be88ef8d8914ba804877ec6a0fef28"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/fbjs"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/react-dom",
+      "name": "react-dom",
+      "version": "15.6.2",
+      "purl": "pkg:npm/react-dom@15.6.2",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ab1ad21136e8becc19d315ecd68e7ed68f4d7cd61b2e741652a85e7f7ead0d66feb46adbb078c47a5e4366e9dc58c6ced2b59de5ee00bc2a0904e5a6df1ea9dc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react-dom/-/react-dom-15.6.2.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ab1ad21136e8becc19d315ecd68e7ed68f4d7cd61b2e741652a85e7f7ead0d66feb46adbb078c47a5e4366e9dc58c6ced2b59de5ee00bc2a0904e5a6df1ea9dc"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/react-dom"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@microsoft/load-themed-styles",
+      "name": "@microsoft/load-themed-styles",
+      "version": "1.7.9",
+      "purl": "pkg:npm/%40microsoft/load-themed-styles@1.7.9",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5f10f1bd2765d01b2b177bfe1901b04183c5088f48b470d519d8c827d77640bccbf87447c247f319c67b7e9afb47835e986204cff8d01e0d5ad782385d2dad50"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@microsoft/load-themed-styles/-/load-themed-styles-1.7.9.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5f10f1bd2765d01b2b177bfe1901b04183c5088f48b470d519d8c827d77640bccbf87447c247f319c67b7e9afb47835e986204cff8d01e0d5ad782385d2dad50"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/@microsoft/load-themed-styles"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/object-assign",
+      "name": "object-assign",
+      "version": "4.1.1",
+      "purl": "pkg:npm/object-assign@4.1.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ac98134279149c7d6c170f324fa552537cc3dec5a6bbab19848b1e63c557f8646edcfe85ec5bbe24d0e85df9251256cb2529dcdc55101d57b8714e618fe05c52"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ac98134279149c7d6c170f324fa552537cc3dec5a6bbab19848b1e63c557f8646edcfe85ec5bbe24d0e85df9251256cb2529dcdc55101d57b8714e618fe05c52"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/object-assign"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@uifabric/styling",
+      "name": "@uifabric/styling",
+      "version": "5.37.0",
+      "purl": "pkg:npm/%40uifabric/styling@5.37.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "de10b48ad5bf856483e49e2e00dcd42a4f1754659436453e54b8c48d6b10ea2e65bf014669a9d1e90cb46d39197451aa1563177bdd429011d5ec79ef131eed08"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@uifabric/styling/-/styling-5.37.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "de10b48ad5bf856483e49e2e00dcd42a4f1754659436453e54b8c48d6b10ea2e65bf014669a9d1e90cb46d39197451aa1563177bdd429011d5ec79ef131eed08"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/@uifabric/styling"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@uifabric/merge-styles",
+      "name": "@uifabric/merge-styles",
+      "version": "5.17.1",
+      "purl": "pkg:npm/%40uifabric/merge-styles@5.17.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e3f12d3ba36cee436d2b10bee889d287055078d4040d3e47f04c7b9bf8b83ab4fd8bb72c8dee18c0140f924a66df5a89c04644c83edb6c0c322decc8eb7b0b86"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@uifabric/merge-styles/-/merge-styles-5.17.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e3f12d3ba36cee436d2b10bee889d287055078d4040d3e47f04c7b9bf8b83ab4fd8bb72c8dee18c0140f924a66df5a89c04644c83edb6c0c322decc8eb7b0b86"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/@uifabric/merge-styles"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@uifabric/utilities",
+      "name": "@uifabric/utilities",
+      "version": "5.34.3",
+      "purl": "pkg:npm/%40uifabric/utilities@5.34.3",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e9d11116434d094acf52e346d67c650c3bedec33798716f8d73a7d0262a12b97176536026e59a52c1bdbfeaca27a50a789c7e86a0a00fa5a87f4d827484f2efc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@uifabric/utilities/-/utilities-5.34.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e9d11116434d094acf52e346d67c650c3bedec33798716f8d73a7d0262a12b97176536026e59a52c1bdbfeaca27a50a789c7e86a0a00fa5a87f4d827484f2efc"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/@uifabric/utilities"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/process",
+      "name": "process",
+      "version": "0.11.10",
+      "purl": "pkg:npm/process@0.11.10",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "71d19e7ff76b585a32743d49b0ccee15ff35d349d997e193fb269c7366c471e7797fd463938cfe5ad1544c1bbd3e13a2f63fe37e604fbb498c118e3021d005f0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/process/-/process-0.11.10.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "71d19e7ff76b585a32743d49b0ccee15ff35d349d997e193fb269c7366c471e7797fd463938cfe5ad1544c1bbd3e13a2f63fe37e604fbb498c118e3021d005f0"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/process"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/prop-types",
+      "name": "prop-types",
+      "version": "15.8.1",
+      "purl": "pkg:npm/prop-types@15.8.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a23f3b0a064809dba5528868815011ec08e50b4df6ed4e1e9782fa780bcea827ae74c0d553435384d695f9bf437f87578123f58173139cf7617deff6a831f972"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/prop-types/-/prop-types-15.8.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a23f3b0a064809dba5528868815011ec08e50b4df6ed4e1e9782fa780bcea827ae74c0d553435384d695f9bf437f87578123f58173139cf7617deff6a831f972"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/prop-types"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/react-is",
+      "name": "react-is",
+      "version": "16.13.1",
+      "purl": "pkg:npm/react-is@16.13.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "db87baca71361fe38ab7892ab0ebcd77c901a55eb9ce8c5b038055b04381dc0455590922fc31f3694a02e4ab8e37f06271c0da0824d906e39c7d9b3bd2447c6d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "db87baca71361fe38ab7892ab0ebcd77c901a55eb9ce8c5b038055b04381dc0455590922fc31f3694a02e4ab8e37f06271c0da0824d906e39c7d9b3bd2447c6d"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/react-is"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/create-react-class",
+      "name": "create-react-class",
+      "version": "15.7.0",
+      "purl": "pkg:npm/create-react-class@15.7.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "419bf8b05586f52e5152f9136166df9717995fe246ec2cf44e7df7ad0049f961504ea4df5138cc8e2bfdb677d76b38ec3b9af42a13ecf80a828f2ad05fa8769e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/create-react-class/-/create-react-class-15.7.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "419bf8b05586f52e5152f9136166df9717995fe246ec2cf44e7df7ad0049f961504ea4df5138cc8e2bfdb677d76b38ec3b9af42a13ecf80a828f2ad05fa8769e"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/create-react-class"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/webpack",
+      "name": "webpack",
+      "version": "3.6.0",
+      "purl": "pkg:npm/webpack@3.6.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3ac1d3dc3d16d0a98f3e1eb4b42edab0d9ce9924fa6ca4e247dd14c84753f50628689e0e60de0683b58ad64dd5c472b4ed9a226163ec2af952fe0023c0bfef44"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/webpack/-/webpack-3.6.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "3ac1d3dc3d16d0a98f3e1eb4b42edab0d9ce9924fa6ca4e247dd14c84753f50628689e0e60de0683b58ad64dd5c472b4ed9a226163ec2af952fe0023c0bfef44"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/webpack"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@uifabric/icons",
+      "name": "@uifabric/icons",
+      "version": "5.2.0",
+      "purl": "pkg:npm/%40uifabric/icons@5.2.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3f991f3de8ffc31811f2366dfc6aa753416a61ccfe247d6209c69a61dea9f4bde8a6666dbb8c3976e29eaacf81735bbb2b5eabf34d0441f2e029eefaaede80b8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@uifabric/icons/-/icons-5.2.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "3f991f3de8ffc31811f2366dfc6aa753416a61ccfe247d6209c69a61dea9f4bde8a6666dbb8c3976e29eaacf81735bbb2b5eabf34d0441f2e029eefaaede80b8"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/@uifabric/icons"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "bundle"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "selected active webpack module sources; full npm archive not shipped"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@microsoft/sp-office-ui-fabric-core",
+      "name": "@microsoft/sp-office-ui-fabric-core",
+      "version": "1.4.1",
+      "purl": "pkg:npm/%40microsoft/sp-office-ui-fabric-core@1.4.1",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "742c95e9b41cabad0809b76a77d07fb184815cff8ba3667cf467d1391e89b30c57f89a4420272aa987e7d69052ed7f32b7fb69fa3a26b3c1b5b8a8190d721307"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@microsoft/sp-office-ui-fabric-core/-/sp-office-ui-fabric-core-1.4.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "742c95e9b41cabad0809b76a77d07fb184815cff8ba3667cf467d1391e89b30c57f89a4420272aa987e7d69052ed7f32b7fb69fa3a26b3c1b5b8a8190d721307"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:install-path",
+          "value": "node_modules/@microsoft/sp-office-ui-fabric-core"
+        },
+        {
+          "name": "referencefinder:hash-scope",
+          "value": "npm registry archive integrity from lockfile, not the packaged WSP or bundled module bytes"
+        },
+        {
+          "name": "referencefinder:non-spdx-license-declaration",
+          "value": "SEE LICENSE IN \"EULA\" FOLDER"
+        },
+        {
+          "name": "referencefinder:role",
+          "value": "sass-build-input"
+        },
+        {
+          "name": "referencefinder:delivery",
+          "value": "Sass build input; possible influence on CSS, not established as a shipped package"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-4ac62dd2.woff",
+      "name": "fabric-icons-4ac62dd2.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "71deb38583ca619bc9fab90e429021c3b7ebafee7ffabcfa5182269b6e8d925c61a5a2685e74237d8f22041743d679e483142e00e97c56e8842a6f6b036667f8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-0-8a1666a2.woff",
+      "name": "fabric-icons-0-8a1666a2.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2d3237598847daacfb657ce32b95b4b2ad2763c490faebc9797af17cf03ee504df850d6622adef1401749c399d883f2cfd92b94c617705d5c3ee64e528ef3dad"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-1-a961c249.woff",
+      "name": "fabric-icons-1-a961c249.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "04b5e7770250a5c54b5e4ddb3d24171cd00f5f1b86f47e15b1e7a79505bd4f4bc9a847fda73ba3cb65cac907c1490104a0e97f4deb7c23419e9ac85896b8411c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-2-2be8dca9.woff",
+      "name": "fabric-icons-2-2be8dca9.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "39a694b1ea8b2bf2a8fd0aaed2d8970467f4354a38f61a47a75710ee30fc2954b6303a3ec4c8a4037503a1900b5c2fa3d23ba6c4d8ef3f25274e35921b23f158"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-3-80b6008d.woff",
+      "name": "fabric-icons-3-80b6008d.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3e75cdb6bf03d7a5f6114dcae59d15bd5c67246b7e9f91cc9112736d8d9dbca2429fe04a11a403c78d08c6e89caec027dd491c1c0ba876b8a470348549f3f578"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-4-03329fef.woff",
+      "name": "fabric-icons-4-03329fef.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6b4fb4a6e5f3b75216a80337619f0a5a0f89b28247d40450aaab56b326b9475052da52220c2d53db6ac1e278e34d414286ab5746ad2726ffe495d0e309e36178"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-5-82c8b87c.woff",
+      "name": "fabric-icons-5-82c8b87c.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "705a82080233774a00e51aa4979b197381eb936a73248d5c30bbb238e7e48964b494bb2d0b033a27e24a41fb3eaced4c7bb4e835cff42d59b8d1810c9d980d30"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-6-2ab76fc9.woff",
+      "name": "fabric-icons-6-2ab76fc9.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "51f1f58d6f8ee150058a78ea5b7ee67a5e2e1490067f58f594451d0747c3debceb484aa9d323953a688465825f0df647fa1b9dc2c64cf0629b6f36613ceecc2f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-7-1bae3315.woff",
+      "name": "fabric-icons-7-1bae3315.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c0739f28694b16a47cf878a222af000c04c99ca8da6250d399958d42c82956b7e06c2de7a0438f77fb8dd8cabfcd94c1f748c3c0e478a43520941cdd4b39e83e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-8-bf5c8e0c.woff",
+      "name": "fabric-icons-8-bf5c8e0c.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "91bcf3c1a788fc4aed547cdf6b19cf78a5a0f58a6b4e7a4eaf8f0815e08424b5110c9861ff9f15a9b5f72c697367aaf57db57e5f9d39adb20a2fc6e9ac3d663c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-9-a362212c.woff",
+      "name": "fabric-icons-9-a362212c.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0a429416fcbacbd43638d3238c6f98626ad50865f6673980de959596e473765c6b5700d8cd4e580cf16aa73e2fe0a23040e71229d736c2c4ffb2630f90b69639"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-10-795d6e25.woff",
+      "name": "fabric-icons-10-795d6e25.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ec33c1bd9d1cfad5e8e2ef27bab214a87cb21ff85a19ab64e0580baf5e150e119fe19e1263905cb7b866f7256ecfe2c3bf8fc916bac4246065dc4af2b4f27402"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "embedded-font:fabric-icons-11-c0dbf638.woff",
+      "name": "fabric-icons-11-c0dbf638.woff",
+      "mime-type": "font/woff",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dd10479031cb0e6630671df66ebac959d7299ab5a46f648d3846e87b468165e571dbd40827499621dcfbb1bd1facebb20ef471cb6634e413deb9f084bee1c034"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Fabric Assets License Agreement",
+            "url": "http://aka.ms/fabric-assets-license",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "http://aka.ms/fabric-assets-license",
+          "comment": "The @uifabric/icons LICENSE states that font and icon usage is subject to these terms."
+        }
+      ],
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "WOFF bytes embedded as a data URI in the packaged JavaScript bundle"
+        },
+        {
+          "name": "referencefinder:license-evidence",
+          "value": "Named terms referenced by @uifabric/icons LICENSE; applicability and version not assessed"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "bom-ref": "platform:dotnet-framework",
+      "name": ".NET Framework",
+      "version": "4.8",
+      "scope": "required",
+      "manufacturer": {
+        "name": "Microsoft"
+      },
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "required host platform, not shipped"
+        },
+        {
+          "name": "referencefinder:version-semantics",
+          "value": "project target framework; installed runtime not measured"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "bom-ref": "platform:sharepoint",
+      "name": "SharePoint Server 2019 or Subscription Edition",
+      "scope": "required",
+      "manufacturer": {
+        "name": "Microsoft"
+      },
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "required host platform, not shipped"
+        },
+        {
+          "name": "referencefinder:version-semantics",
+          "value": "supported product family; runtime farm build not measured"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "assembly:Microsoft.SharePoint@16.0.0.0",
+      "name": "Microsoft.SharePoint",
+      "version": "16.0.0.0",
+      "scope": "required",
+      "manufacturer": {
+        "name": "Microsoft"
+      },
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "referenced host assembly, not shipped"
+        },
+        {
+          "name": "referencefinder:public-key-token",
+          "value": "71e9bce111e9429c"
+        },
+        {
+          "name": "referencefinder:version-semantics",
+          "value": "assembly reference identity, not measured host product version"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "assembly:mscorlib@4.0.0.0",
+      "name": "mscorlib",
+      "version": "4.0.0.0",
+      "scope": "required",
+      "manufacturer": {
+        "name": "Microsoft"
+      },
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "referenced host assembly, not shipped"
+        },
+        {
+          "name": "referencefinder:public-key-token",
+          "value": "b77a5c561934e089"
+        },
+        {
+          "name": "referencefinder:version-semantics",
+          "value": "assembly reference identity, not measured host product version"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "assembly:System@4.0.0.0",
+      "name": "System",
+      "version": "4.0.0.0",
+      "scope": "required",
+      "manufacturer": {
+        "name": "Microsoft"
+      },
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "referenced host assembly, not shipped"
+        },
+        {
+          "name": "referencefinder:public-key-token",
+          "value": "b77a5c561934e089"
+        },
+        {
+          "name": "referencefinder:version-semantics",
+          "value": "assembly reference identity, not measured host product version"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "assembly:System.Web@4.0.0.0",
+      "name": "System.Web",
+      "version": "4.0.0.0",
+      "scope": "required",
+      "manufacturer": {
+        "name": "Microsoft"
+      },
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "referenced host assembly, not shipped"
+        },
+        {
+          "name": "referencefinder:public-key-token",
+          "value": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "referencefinder:version-semantics",
+          "value": "assembly reference identity, not measured host product version"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "assembly:System.Web.Extensions@4.0.0.0",
+      "name": "System.Web.Extensions",
+      "version": "4.0.0.0",
+      "scope": "required",
+      "manufacturer": {
+        "name": "Microsoft"
+      },
+      "properties": [
+        {
+          "name": "referencefinder:delivery",
+          "value": "referenced host assembly, not shipped"
+        },
+        {
+          "name": "referencefinder:public-key-token",
+          "value": "31bf3856ad364e35"
+        },
+        {
+          "name": "referencefinder:version-semantics",
+          "value": "assembly reference identity, not measured host product version"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "application:reference-finder-code",
+      "dependsOn": [
+        "npm:node_modules/@uifabric/icons",
+        "npm:node_modules/office-ui-fabric-react",
+        "npm:node_modules/react",
+        "npm:node_modules/react-dom"
+      ]
+    },
+    {
+      "ref": "assembly:Microsoft.SharePoint@16.0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "assembly:System.Web.Extensions@4.0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "assembly:System.Web@4.0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "assembly:System@4.0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "assembly:mscorlib@4.0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-0-8a1666a2.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-1-a961c249.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-10-795d6e25.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-11-c0dbf638.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-2-2be8dca9.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-3-80b6008d.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-4-03329fef.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-4ac62dd2.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-5-82c8b87c.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-6-2ab76fc9.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-7-1bae3315.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-8-bf5c8e0c.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "embedded-font:fabric-icons-9-a362212c.woff",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@microsoft/load-themed-styles",
+      "dependsOn": [
+        "npm:node_modules/webpack"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@microsoft/sp-office-ui-fabric-core",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@uifabric/icons",
+      "dependsOn": [
+        "embedded-font:fabric-icons-0-8a1666a2.woff",
+        "embedded-font:fabric-icons-1-a961c249.woff",
+        "embedded-font:fabric-icons-10-795d6e25.woff",
+        "embedded-font:fabric-icons-11-c0dbf638.woff",
+        "embedded-font:fabric-icons-2-2be8dca9.woff",
+        "embedded-font:fabric-icons-3-80b6008d.woff",
+        "embedded-font:fabric-icons-4-03329fef.woff",
+        "embedded-font:fabric-icons-4ac62dd2.woff",
+        "embedded-font:fabric-icons-5-82c8b87c.woff",
+        "embedded-font:fabric-icons-6-2ab76fc9.woff",
+        "embedded-font:fabric-icons-7-1bae3315.woff",
+        "embedded-font:fabric-icons-8-bf5c8e0c.woff",
+        "embedded-font:fabric-icons-9-a362212c.woff",
+        "npm:node_modules/@uifabric/styling"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@uifabric/merge-styles",
+      "dependsOn": [
+        "npm:node_modules/tslib"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@uifabric/styling",
+      "dependsOn": [
+        "npm:node_modules/@microsoft/load-themed-styles",
+        "npm:node_modules/@uifabric/merge-styles",
+        "npm:node_modules/@uifabric/utilities",
+        "npm:node_modules/tslib"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@uifabric/utilities",
+      "dependsOn": [
+        "npm:node_modules/@uifabric/merge-styles",
+        "npm:node_modules/process",
+        "npm:node_modules/prop-types",
+        "npm:node_modules/react",
+        "npm:node_modules/tslib"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/create-react-class",
+      "dependsOn": [
+        "npm:node_modules/object-assign"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/fbjs",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/object-assign",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/office-ui-fabric-react",
+      "dependsOn": [
+        "npm:node_modules/@microsoft/load-themed-styles",
+        "npm:node_modules/@uifabric/styling",
+        "npm:node_modules/@uifabric/utilities",
+        "npm:node_modules/react",
+        "npm:node_modules/react-dom",
+        "npm:node_modules/tslib"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/process",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/prop-types",
+      "dependsOn": [
+        "npm:node_modules/object-assign",
+        "npm:node_modules/react-is"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/react",
+      "dependsOn": [
+        "npm:node_modules/create-react-class",
+        "npm:node_modules/fbjs",
+        "npm:node_modules/object-assign",
+        "npm:node_modules/prop-types"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/react-dom",
+      "dependsOn": [
+        "npm:node_modules/fbjs",
+        "npm:node_modules/object-assign",
+        "npm:node_modules/process",
+        "npm:node_modules/prop-types",
+        "npm:node_modules/react"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/react-is",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/tslib",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/webpack",
+      "dependsOn": []
+    },
+    {
+      "ref": "platform:dotnet-framework",
+      "dependsOn": [
+        "assembly:System.Web.Extensions@4.0.0.0",
+        "assembly:System.Web@4.0.0.0",
+        "assembly:System@4.0.0.0",
+        "assembly:mscorlib@4.0.0.0"
+      ]
+    },
+    {
+      "ref": "platform:sharepoint",
+      "dependsOn": [
+        "assembly:Microsoft.SharePoint@16.0.0.0"
+      ]
+    },
+    {
+      "ref": "product",
+      "dependsOn": [
+        "platform:dotnet-framework",
+        "platform:sharepoint",
+        "wsp-file:ISAPI/ReferenceFinder/FindReferences.ashx",
+        "wsp-file:ReferenceFinder.dll",
+        "wsp-file:ReferenceFinderSiteLink/Elements.xml",
+        "wsp-file:ReferenceFinderSiteLink/Feature.xml",
+        "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/Default.aspx",
+        "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.css",
+        "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.js",
+        "wsp-file:manifest.xml"
+      ]
+    },
+    {
+      "ref": "wsp-file:ISAPI/ReferenceFinder/FindReferences.ashx",
+      "dependsOn": []
+    },
+    {
+      "ref": "wsp-file:ReferenceFinder.dll",
+      "dependsOn": [
+        "application:reference-finder-code",
+        "assembly:Microsoft.SharePoint@16.0.0.0",
+        "assembly:System.Web.Extensions@4.0.0.0",
+        "assembly:System.Web@4.0.0.0",
+        "assembly:System@4.0.0.0",
+        "assembly:mscorlib@4.0.0.0",
+        "platform:dotnet-framework",
+        "platform:sharepoint"
+      ]
+    },
+    {
+      "ref": "wsp-file:ReferenceFinderSiteLink/Elements.xml",
+      "dependsOn": []
+    },
+    {
+      "ref": "wsp-file:ReferenceFinderSiteLink/Feature.xml",
+      "dependsOn": []
+    },
+    {
+      "ref": "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/Default.aspx",
+      "dependsOn": []
+    },
+    {
+      "ref": "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.css",
+      "dependsOn": [
+        "application:reference-finder-code",
+        "npm:node_modules/@microsoft/sp-office-ui-fabric-core"
+      ]
+    },
+    {
+      "ref": "wsp-file:TEMPLATE/LAYOUTS/ReferenceFinder/reference-finder-page.js",
+      "dependsOn": [
+        "application:reference-finder-code",
+        "embedded-font:fabric-icons-0-8a1666a2.woff",
+        "embedded-font:fabric-icons-1-a961c249.woff",
+        "embedded-font:fabric-icons-10-795d6e25.woff",
+        "embedded-font:fabric-icons-11-c0dbf638.woff",
+        "embedded-font:fabric-icons-2-2be8dca9.woff",
+        "embedded-font:fabric-icons-3-80b6008d.woff",
+        "embedded-font:fabric-icons-4-03329fef.woff",
+        "embedded-font:fabric-icons-4ac62dd2.woff",
+        "embedded-font:fabric-icons-5-82c8b87c.woff",
+        "embedded-font:fabric-icons-6-2ab76fc9.woff",
+        "embedded-font:fabric-icons-7-1bae3315.woff",
+        "embedded-font:fabric-icons-8-bf5c8e0c.woff",
+        "embedded-font:fabric-icons-9-a362212c.woff",
+        "npm:node_modules/@microsoft/load-themed-styles",
+        "npm:node_modules/@uifabric/icons",
+        "npm:node_modules/@uifabric/merge-styles",
+        "npm:node_modules/@uifabric/styling",
+        "npm:node_modules/@uifabric/utilities",
+        "npm:node_modules/create-react-class",
+        "npm:node_modules/fbjs",
+        "npm:node_modules/object-assign",
+        "npm:node_modules/office-ui-fabric-react",
+        "npm:node_modules/process",
+        "npm:node_modules/prop-types",
+        "npm:node_modules/react",
+        "npm:node_modules/react-dom",
+        "npm:node_modules/react-is",
+        "npm:node_modules/tslib",
+        "npm:node_modules/webpack"
+      ]
+    },
+    {
+      "ref": "wsp-file:manifest.xml",
+      "dependsOn": []
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "product"
+      ],
+      "dependencies": [
+        "product"
+      ]
+    }
+  ]
+}
